@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAuth App Setup Guides for agent builders</title>
+<meta name="description" content="How long will it take to get your OAuth app approved? Step-by-step, sourced setup guides for provider OAuth apps, plus an agent that writes a new one live.">
+<style>
+:root{--bg:#fbfbf9;--card:#fff;--ink:#1c1d1f;--mute:#62656b;--line:#e4e4df;--soft:#f3f3ef;--accent:#3b5bdb;
+  --easy:#2b8a3e;--moderate:#b7791f;--hard:#d9480f;--very_hard:#c92a2a;--you:#3b5bdb;--agent:#0c8599;--provider:#ae3ec9}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--card:#1c1d20;--ink:#e9e9e6;--mute:#9a9ca1;--line:#2c2e33;--soft:#24262a;--accent:#7b93ff;
+  --easy:#51cf66;--moderate:#fcc419;--hard:#ff922b;--very_hard:#ff6b6b;--you:#7b93ff;--agent:#3bc9db;--provider:#da77f2}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}main{max-width:1060px;margin:0 auto;padding:28px 20px 80px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+header.top a.home{font-weight:650;text-decoration:none;color:var(--ink)}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:19px;margin:34px 0 12px}h3{font-size:15px;margin:0 0 6px}
+.lede{color:var(--mute);max-width:720px;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.search{display:flex;gap:8px;margin:18px 0 8px}.search input{flex:1;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+button,.btn{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.app{display:block;text-decoration:none;color:inherit}.app:hover{border-color:var(--accent)}
+.app .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.d-easy{color:var(--easy)}.d-moderate{color:var(--moderate)}.d-hard{color:var(--hard)}.d-very_hard{color:var(--very_hard)}
+.w-you{color:var(--you)}.w-agent{color:var(--agent)}.w-provider{color:var(--provider)}
+.tag{font-size:12px;color:var(--mute);background:var(--soft);padding:2px 7px;border-radius:5px;margin-right:4px}
+.explain{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+@media(max-width:760px){.explain{grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi .v{font-size:20px;font-weight:650}.kpi .l{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.banner{border-left:4px solid var(--agent);background:var(--soft);padding:12px 14px;border-radius:6px;margin:12px 0}
+.stages{list-style:none;padding:0;margin:0;counter-reset:s}
+.stage{display:grid;grid-template-columns:32px 1fr;gap:12px;margin-bottom:10px}
+.stage .n{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:650;font-size:13px;cursor:pointer;background:var(--card)}
+.stage.done .n{background:var(--easy);border-color:var(--easy);color:#fff}.stage.done .card{opacity:.65}
+.stage .meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.stage ol{margin:6px 0 0;padding-left:20px}
+.gate{border-left:4px solid var(--provider)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul.clean{padding-left:18px;margin:6px 0}ul.clean li{margin:4px 0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.check input{margin-top:4px}
+.ev{font-size:12px;margin-left:4px;text-decoration:none;white-space:nowrap}.ev.verified,.ev.other_source,.ev.human{color:var(--easy)}.ev.unverified{color:var(--hard)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:12px;text-transform:uppercase}
+.r-pass{color:var(--easy)}.r-fail{color:var(--very_hard)}.r-none,.r-partial{color:var(--moderate)}
+.progress{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 2px}.progress>div{height:100%;background:var(--easy)}
+.log{font:13px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:8px;padding:12px;max-height:420px;overflow:auto}
+.log div{white-space:pre-wrap}.log .k{display:inline-block;width:64px;color:var(--mute)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.corr{border-left:4px solid var(--moderate)}
+.legend span{margin-right:12px}
+@media print{header.top,.actions,.search{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><a class="home" href="#/">OAuth App Setup Guides</a><span class="small muted" id="mode"></span></header>
+<div id="view"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIFF = {easy:'Easy', moderate:'Moderate', hard:'Hard', very_hard:'Very hard'};
+const WHO = {you:'You', agent:'Agent can do', provider:'Provider review'};
+const FOR = {first_connection:'Needed to test', production:'Needed for production', optional:'Optional'};
+let INDEX = [], API = false;
+
+async function boot(){
+  try { API = (await fetch('api/health')).ok } catch(e) { API = false }
+  $('#mode').textContent = API ? 'Live agent: on' : 'Static library (live agent runs locally: see README)';
+  INDEX = await (await fetch('guides/index.json')).json();
+  route(); window.onhashchange = route;
+}
+function route(){
+  const h = location.hash.slice(1) || '/';
+  const [, page, arg] = h.split('/');
+  window.scrollTo(0,0);
+  if (page === 'g') return guidePage(decodeURIComponent(arg));
+  if (page === 'new') return livePage(decodeURIComponent(arg));
+  if (page === 'method') return methodPage();
+  home();
+}
+
+/* ---------------------------------------------------------------- home */
+function home(){
+  const reviewed = INDEX.filter(g => g.review === 'human_reviewed').length;
+  $('#view').innerHTML = `
+  <h1>How long until your users can connect an app to your agent?</h1>
+  <p class="lede">To let users connect their accounts, you register an <b>OAuth app</b> with the provider and, for many providers, get it reviewed.
+  Each guide tells you how hard that is, how long it takes including approval waits, what the provider will ask for, and which steps an agent can do for you.
+  Every claim links to the vendor page it came from.</p>
+  <div class="search"><input id="q" placeholder="App name or website, e.g. Notion, Zoom, linear.app" autocomplete="off"><button class="primary" id="go">Find or generate</button></div>
+  <div class="small muted legend">Difficulty: <span class="d-easy">● Easy: self-serve, no review</span><span class="d-moderate">● Moderate: short review or admin consent</span><span class="d-hard">● Hard: mandatory review, days–weeks</span><span class="d-very_hard">● Very hard: security audit, partner program or paid tier</span></div>
+  <div id="list" class="grid" style="margin-top:16px"></div>
+  <div class="explain">
+    <div class="card"><h3>What is a provider OAuth app?</h3><p class="small muted">A client ID and secret that you register with the provider (Google, Slack...). Your users see its name on the consent screen, and every user connection is issued through it. One OAuth app serves all your users.</p></div>
+    <div class="card"><h3>Do I need my own?</h3><p class="small muted">If Composio manages one for the app, you can launch without registering anything. You need your own for your brand on the consent screen, scopes beyond the managed set, your own rate-limit quota, or apps with no managed option.</p></div>
+    <div class="card"><h3>Why does it take weeks?</h3><p class="small muted">Registering is usually minutes. The wait is the provider's review, required before users outside your own workspace can connect: Google's sensitive-scope verification, Microsoft's publisher verification, Intuit's production questionnaire.</p></div>
+  </div>
+  <p class="small muted">${INDEX.length} guides · ${reviewed} checked by a person against vendor docs and real setup attempts · <a href="#/method">How guides are made and checked</a></p>`;
+  const draw = f => {
+    const rows = INDEX.filter(g => !f || (g.app||'').toLowerCase().includes(f)).sort((a,b) => (b.review==='human_reviewed') - (a.review==='human_reviewed') || a.app.localeCompare(b.app));
+    $('#list').innerHTML = rows.map(card).join('') || `<div class="card">No guide for “${esc(f)}” yet. Press <b>Find or generate</b> and the agent will research it now.</div>`;
+  };
+  draw('');
+  $('#q').oninput = e => draw(e.target.value.trim().toLowerCase());
+  const go = () => { const q = $('#q').value.trim(); if (!q) return;
+    const hit = INDEX.find(g => g.app.toLowerCase() === q.toLowerCase() || g.slug === q.toLowerCase());
+    location.hash = hit ? '#/g/' + hit.slug : '#/new/' + encodeURIComponent(q); };
+  $('#go').onclick = go; $('#q').onkeydown = e => e.key === 'Enter' && go(); $('#q').focus();
+}
+function card(g){
+  const ev = g.evidence ? Math.round(100 * (g.evidence.verified + g.evidence.other_source) / Math.max(1, g.evidence.verified + g.evidence.other_source + g.evidence.unverified)) : null;
+  return `<a class="card app" href="#/g/${g.slug}">
+    <div class="row"><h3>${esc(g.app)}</h3><span class="pill d-${g.difficulty}">${DIFF[g.difficulty]||g.difficulty}</span></div>
+    <div class="small muted" style="margin:4px 0 8px">${esc(g.summary)}</div>
+    <div class="small"><b>To production:</b> ${esc(g.time?.production)}</div>
+    <div style="margin-top:8px">${g.review==='human_reviewed'?'<span class="tag">✓ human-checked</span>':'<span class="tag">agent-generated</span>'}${g.managed?'<span class="tag">Composio-managed available</span>':''}${ev!==null?`<span class="tag">${ev}% quotes verified</span>`:''}</div></a>`;
+}
+
+/* ---------------------------------------------------------------- guide */
+const evLink = (x, g) => { if (!x || !x.src) return '';
+  const s = (g.sources||[]).find(s => s.id === x.src); const label = x.check === 'unverified' ? 'unverified' : 'source';
+  return s ? `<a class="ev ${x.check}" href="${esc(s.url)}" target="_blank" title="${esc(x.quote)}">[${label}]</a>` : ''; };
+const key = (slug, k) => `og:${slug}:${k}`;
+
+async function guidePage(slug){
+  let g; try { g = await (await fetch(`guides/${slug}.json`)).json() } catch(e) { $('#view').innerHTML = `<p>No guide “${esc(slug)}”. <a href="#/new/${esc(slug)}">Generate it</a>.</p>`; return }
+  const stages = g.stages || [], reqs = g.requirements || [];
+  const tot = stages.length + reqs.length;
+  const done = () => stages.filter((_,i) => localStorage[key(slug,'s'+i)]).length + reqs.filter((_,i) => localStorage[key(slug,'r'+i)]).length;
+  const rv = g.review || {};
+  const managed = g.composio?.managed_oauth;
+  $('#view').innerHTML = `
+  <div class="small"><a href="#/">← All guides</a></div>
+  <h1>${esc(g.app)}: set up and approve an OAuth app</h1>
+  <p class="lede">${esc(g.summary)}</p>
+  <div><span class="pill d-${g.difficulty}">${DIFF[g.difficulty]}</span>
+    ${rv.status==='human_reviewed'?`<span class="tag">✓ Checked by a person on ${esc(rv.date)}</span>`:'<span class="tag">Agent-generated, not yet checked by a person</span>'}
+    <span class="tag">Researched ${esc((g.generated_at||'').slice(0,10))}</span></div>
+  <div class="kpis">
+    <div class="card kpi"><div class="l">Your hands-on time</div><div class="v">${esc(g.time?.hands_on)}</div></div>
+    <div class="card kpi"><div class="l">First test connection</div><div class="v">${esc(g.time?.first_connection)}</div></div>
+    <div class="card kpi"><div class="l">Any user can connect</div><div class="v">${esc(g.time?.production)}</div></div>
+    <div class="card kpi"><div class="l">You wait for</div><div class="v" style="font-size:15px">${esc(g.time?.wait_reason)}</div></div>
+  </div>
+  ${managed ? `<div class="banner"><b>Composio already ships a managed OAuth app for ${esc(g.app)}.</b> You can launch on it today and skip everything below. Follow this guide when you need your own name on the consent screen, scopes beyond the managed set, or your own rate-limit quota.</div>`
+   : g.composio?.checked ? `<div class="banner"><b>No Composio-managed OAuth app for ${esc(g.app)}${g.composio.exists===false?' (no Composio toolkit found under that name)':''}.</b> You need your own OAuth app before any user can connect.</div>` : ''}
+  <div class="actions"><button id="share">Copy link</button><button id="md">Copy as Markdown</button><a class="btn" href="guides/${slug}.json" download>Download JSON</a><button onclick="print()">Print / PDF</button></div>
+
+  <h2>Your path</h2>
+  <div class="small muted">Tick steps as you go; progress stays in this browser. <span id="prog"></span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <ol class="stages" style="margin-top:14px">${stages.map((s,i) => `
+    <li class="stage ${localStorage[key(slug,'s'+i)]?'done':''}" data-k="s${i}"><div class="n" title="Mark done">${i+1}</div>
+      <div class="card ${s.who==='provider'?'gate':''}"><h3>${esc(s.title)} ${evLink(s,g)}</h3>
+      <div class="meta"><span class="pill w-${s.who}">${WHO[s.who]||s.who}</span><span class="tag">${esc(s.duration)}</span><span class="tag">${FOR[s.required_for]||s.required_for}</span></div>
+      <ol class="small">${(s.steps||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ol></div></li>`).join('')}
+  </ol>
+
+  ${(g.gates||[]).length ? `<h2>Approval gates</h2><div class="grid">${g.gates.map(x => `<div class="card ${x.required===false?'':'gate'}"><h3>${esc(x.name)} ${evLink(x,g)}</h3><div class="meta"><span class="pill ${x.required===false?'w-agent':'w-provider'}">${x.required===false?'Optional: not needed for users to connect':'Required before other users can connect'}</span></div>
+    <div class="small"><b>When:</b> ${esc(x.trigger)}</div><div class="small"><b>Wait:</b> ${esc(x.wait||'not stated by the provider')}</div><div class="small"><b>They check:</b> ${esc(x.what_they_check)}</div></div>`).join('')}</div>` : ''}
+
+  <h2>What the provider will ask for</h2>
+  <div class="card">${reqs.map((r,i) => `<label class="check"><input type="checkbox" data-k="r${i}" ${localStorage[key(slug,'r'+i)]?'checked':''}><span>${esc(r.item)} <span class="tag">${FOR[r.needed_for]||r.needed_for}</span>${evLink(r,g)}</span></label>`).join('') || '<span class="muted">None found in the sources.</span>'}</div>
+
+  <div class="two" style="margin-top:12px">
+    <div class="card"><h3 class="w-agent">An agent can do</h3><ul class="clean small">${(g.agent_can||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="card"><h3 class="w-you">You have to do</h3><ul class="clean small">${(g.you_must||[]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+
+  ${(g.blockers||[]).length ? `<h2>If you get stuck</h2><table><tr><th>Problem</th><th>What to do</th></tr>${g.blockers.map(b => `<tr><td>${esc(b.issue)} ${evLink(b,g)}</td><td>${esc(b.how_to_proceed)}</td></tr>`).join('')}</table>` : ''}
+
+  <h2>Things that catch people out</h2><ul class="clean">${(g.nuances||[]).map(n => `<li>${esc(n.text)} ${evLink(n,g)}</li>`).join('')}</ul>
+
+  ${(g.scopes||[]).length ? `<h2>Scopes</h2><table><tr><th>Scope</th><th>Notes</th></tr>${g.scopes.map(s => `<tr><td><code>${esc(s.scope)}</code></td><td>${esc(s.note)} ${evLink(s,g)}</td></tr>`).join('')}</table>` : ''}
+
+  <h2>Connect it</h2>
+  <div class="card small">Register this redirect URI in the ${esc(g.app)} app settings if you plug the app into Composio: <code>${esc(g.composio_callback)}</code>.
+    Then create a custom auth config in the Composio dashboard with the client ID and secret.
+    ${g.developer_portal?`<br>Developer portal: <a href="${esc(g.developer_portal)}" target="_blank">${esc(g.developer_portal)}</a>`:''}
+    ${g.authorize_url?`<br>Authorize URL: <code>${esc(g.authorize_url)}</code>`:''}${g.token_url?`<br>Token URL: <code>${esc(g.token_url)}</code>`:''}</div>
+
+  <h2>What was checked, and what is still uncertain</h2>
+  ${rv.attempt ? `<div class="card"><h3>Hands-on setup attempt (${esc(rv.date)})</h3><p class="small">${esc(rv.attempt.summary)}</p>
+     ${(rv.attempt.steps||[]).length?`<table><tr><th>Step</th><th>Result</th><th>Note</th></tr>${rv.attempt.steps.map(s => `<tr><td>${esc(s.step)}</td><td class="r-${s.result}">${esc(s.result)}</td><td class="small">${esc(s.note)}</td></tr>`).join('')}</table>`:''}</div>` : ''}
+  ${(g.critic_changes||[]).length ? `<div class="card" style="margin-top:10px"><h3>The agent's critic step changed its own draft</h3><ul class="clean small">${g.critic_changes.map(c => `<li><b>${esc(c.field)}:</b> ${esc(typeof c.from==='string'?c.from:JSON.stringify(c.from)).slice(0,140)} → ${esc(typeof c.to==='string'?c.to:JSON.stringify(c.to)).slice(0,140)} <span class="muted">(${esc(c.why)})</span> ${evLink(c,g)}</li>`).join('')}</ul></div>` : ''}
+  ${(rv.corrections||[]).length ? `<div class="card corr" style="margin-top:10px"><h3>Corrections a person made to the agent's draft</h3><ul class="clean small">${rv.corrections.map(c => `<li><b>${esc(c.field)}:</b> ${esc(c.change)} <span class="muted">${esc(c.why)}</span> ${c.source?`<a class="ev verified" href="${esc(c.source)}" target="_blank">[source]</a>`:''}</li>`).join('')}</ul></div>` : ''}
+  <table style="margin-top:10px"><tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    ${(g.tests||[]).map(t => `<tr><td>${esc(t.check)}<div class="small muted">${esc(t.by)}</div></td><td class="r-${t.result}">${esc(t.result)}</td><td class="small">${esc(t.detail)}</td></tr>`).join('')}
+    ${g.evidence?`<tr><td>Quotes found on the cited page<div class="small muted">automatic check</div></td><td class="${g.evidence.unverified?'r-partial':'r-pass'}">${g.evidence.verified+g.evidence.other_source} of ${g.evidence.verified+g.evidence.other_source+g.evidence.unverified}</td><td class="small">Hover a [source] link to see the quote. Facts marked [unverified] had no matching quote on the page.</td></tr>`:''}
+  </table>
+  ${(g.uncertain||[]).length ? `<div class="card" style="margin-top:10px"><h3>Not settled by the sources</h3><ul class="clean small">${g.uncertain.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>` : ''}
+
+  <h2>Sources</h2><ol class="small">${(g.sources||[]).map(s => `<li><a href="${esc(s.url)}" target="_blank">${esc(s.title||s.url)}</a> ${s.official?'':'<span class="tag">third-party</span>'}</li>`).join('')}</ol>
+  <p class="small muted">Generated by ${esc(g.generator?.model)} in ${esc(g.generator?.seconds)}s from the pages above. Pricing, review rules and console menus change; check the linked page before you rely on a detail.</p>`;
+
+  const upd = () => { const d = done(); $('#prog').textContent = `${d} of ${tot} done`; $('#bar').style.width = (100*d/Math.max(1,tot)) + '%' };
+  document.querySelectorAll('.stage .n').forEach(n => n.onclick = () => { const li = n.parentElement, k = key(slug, li.dataset.k);
+    localStorage[k] ? localStorage.removeItem(k) : localStorage[k] = 1; li.classList.toggle('done'); upd() });
+  document.querySelectorAll('.check input').forEach(c => c.onchange = () => { const k = key(slug, c.dataset.k); c.checked ? localStorage[k] = 1 : localStorage.removeItem(k); upd() });
+  upd();
+  $('#share').onclick = () => { navigator.clipboard.writeText(location.href); $('#share').textContent = 'Link copied' };
+  $('#md').onclick = () => { navigator.clipboard.writeText(toMarkdown(g)); $('#md').textContent = 'Markdown copied' };
+}
+
+function toMarkdown(g){
+  const src = x => { const s = (g.sources||[]).find(s => s.id === x.src); return s ? ` ([source](${s.url}))` : '' };
+  const L = [`# ${g.app}: OAuth app setup and approval`, '', g.summary, '',
+    `**Difficulty:** ${DIFF[g.difficulty]} · **Hands-on:** ${g.time?.hands_on} · **First test connection:** ${g.time?.first_connection} · **Any user can connect:** ${g.time?.production} · **Wait:** ${g.time?.wait_reason}`, '',
+    '## Steps', ...(g.stages||[]).flatMap((s,i) => [`${i+1}. **${s.title}** (${WHO[s.who]}, ${s.duration}, ${FOR[s.required_for]})${src(s)}`, ...(s.steps||[]).map(t => `   - ${t}`)]), '',
+    '## The provider will ask for', ...(g.requirements||[]).map(r => `- [ ] ${r.item} (${FOR[r.needed_for]})${src(r)}`), ''];
+  if ((g.gates||[]).length) L.push('## Approval gates', ...g.gates.map(x => `- **${x.name}**: ${x.trigger}. Wait: ${x.wait||'not stated'}. They check: ${x.what_they_check}${src(x)}`), '');
+  if ((g.blockers||[]).length) L.push('## If you get stuck', ...g.blockers.map(b => `- ${b.issue}: ${b.how_to_proceed}${src(b)}`), '');
+  L.push('## Gotchas', ...(g.nuances||[]).map(n => `- ${n.text}${src(n)}`), '',
+    '## An agent can do', ...(g.agent_can||[]).map(x => `- ${x}`), '', '## You have to do', ...(g.you_must||[]).map(x => `- ${x}`), '');
+  if ((g.uncertain||[]).length) L.push('## Uncertain', ...g.uncertain.map(x => `- ${x}`), '');
+  L.push(`Redirect URI for Composio: \`${g.composio_callback}\``, '', `Researched ${(g.generated_at||'').slice(0,10)}. ${g.review?.status==='human_reviewed'?'Checked by a person.':'Agent-generated; not yet checked by a person.'}`);
+  return L.join('\n');
+}
+
+/* ---------------------------------------------------------------- live generation */
+function livePage(q){
+  $('#view').innerHTML = `<div class="small"><a href="#/">← All guides</a></div>
+   <h1>Researching ${esc(q)}</h1>
+   <p class="lede">The agent searches the provider's docs, reads the best pages, checks Composio's catalog, writes the guide with a quote for every fact, probes the provider's endpoints, then checks each quote against its page. Usually 1–2 minutes.</p>
+   <div class="log" id="log"></div>`;
+  const log = (k, m) => { const d = document.createElement('div'); d.innerHTML = `<span class="k">${esc(k)}</span>${esc(m)}`; $('#log').append(d); $('#log').scrollTop = 1e9 };
+  if (!API) { log('offline', 'This copy is the static library. Run `python server.py` locally (see README) to generate new guides live.'); return }
+  const es = new EventSource('api/generate?q=' + encodeURIComponent(q));
+  es.onmessage = async e => { const ev = JSON.parse(e.data); log(ev.kind, ev.msg);
+    if (ev.kind === 'done') { es.close(); INDEX = await (await fetch('guides/index.json')).json(); setTimeout(() => location.hash = '#/g/' + ev.slug, 600) }
+    if (ev.kind === 'error') { es.close(); const b = document.createElement('button'); b.textContent = 'Try again'; b.className = 'primary'; b.style.marginTop = '10px'; b.onclick = () => livePage(q); $('#log').after(b) } };
+  es.onerror = () => { es.close(); log('error', 'Connection to the agent closed.') };
+}
+
+/* ---------------------------------------------------------------- method */
+async function methodPage(){
+  $('#view').innerHTML = `<div class="small"><a href="#/">← All guides</a></div><h1>How guides are made and checked</h1>
+  <div id="m"></div>`;
+  const r = await fetch('method.html'); $('#m').innerHTML = r.ok ? await r.text() : '';
+  $('#m').querySelectorAll('script').forEach(o => { const n = document.createElement('script'); n.textContent = o.textContent; o.replaceWith(n) });
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+{
+ "app": "Atlassian Jira",
+ "website": "https://www.atlassian.com/",
+ "summary": "No blocking gate, so any user can connect once sharing is enabled: bucket 0. Difficulty kept moderate because of the unreviewed-app warning.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "30-60 min",
+  "first_connection": "same day",
+  "production": "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+  "wait_reason": "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning"
+ },
+ "developer_portal": "https://developer.atlassian.com/console/myapps/",
+ "authorize_url": "https://auth.atlassian.com/authorize",
+ "token_url": "https://auth.atlassian.com/oauth/token",
+ "stages": [
+  {
+   "title": "Create an OAuth 2.0 integration",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "required": true,
+   "steps": [
+    "Sign in to developer.atlassian.com and select Developer console from your profile icon dropdown.",
+    "Select the Create dropdown and choose OAuth 2.0 integration.",
+    "Enter an app name and choose the OAuth 2.0 (3LO) grant type."
+   ],
+   "src": "S2",
+   "quote": "select your profile icon in the top-right corner, and from the dropdown, select Developer console.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure authorization and redirect URI",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "required": true,
+   "steps": [
+    "In the Developer console, select your app and click Authorization in the left menu.",
+    "Next to OAuth 2.0 (3LO), select Configure.",
+    "Enter the Callback URL, ensuring the exact scheme, domain, and path match your auth requests, then click Save changes."
+   ],
+   "src": "S2",
+   "quote": "Next to OAuth 2.0 (3LO), select Configure. 5. Enter the Callback URL",
+   "check": "verified"
+  },
+  {
+   "title": "Add required API permissions and scopes",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "required": true,
+   "steps": [
+    "Select Permissions in the left menu of the developer console.",
+    "Next to the API you want to add, select Add.",
+    "Choose classic or granular scopes required for your operations."
+   ],
+   "src": "S2",
+   "quote": "Select Permissions in the left menu. 2. Next to the API you want to add, select Add.",
+   "check": "verified"
+  },
+  {
+   "title": "Complete security questionnaires and identity verification",
+   "who": "you",
+   "duration": "1-2 hours",
+   "required_for": "production",
+   "required": true,
+   "steps": [
+    "Complete the app-specific security questionnaire for 3LO apps.",
+    "Complete the partner security questionnaire covering infrastructure and security practices.",
+    "Complete identity information collection and verification for partner KYC/KYB."
+   ],
+   "src": "S5",
+   "quote": "Partners will need to complete two types of security questionnaires to confirm compliance",
+   "check": "verified"
+  },
+  {
+   "title": "Submit app for review and pass vulnerability scans",
+   "who": "provider",
+   "duration": "3-4 weeks",
+   "required_for": "production",
+   "required": true,
+   "steps": [
+    "Submit your app for review, triggering automated vulnerability scanning.",
+    "Address any critical or high severity vulnerabilities reported on the ECOHELP ticket.",
+    "Wait for manual Marketplace team review and approval."
+   ],
+   "src": "S4",
+   "quote": "average waiting time for app approval is 3-4 weeks.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App-specific security questionnaire",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Partners must complete an app-specific security questionnaire that covers",
+   "check": "verified"
+  },
+  {
+   "item": "Partner Security Questionnaire",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Partners must also complete a partner security questionnaire covering security practices",
+   "check": "verified"
+  },
+  {
+   "item": "Identity Information Collection form (KYC/KYB)",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Complete the Identity Information Collection form with business and personal information",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace App Security Review",
+   "trigger": "Submitting a new app or major version update for public distribution",
+   "wait": "3-4 weeks",
+   "required": true,
+   "what_they_check": "Authentication and authorization practices, data security measures, automated dependency/vulnerability scanning, and identity verification.",
+   "src": "S4",
+   "quote": "average waiting time for app approval is 3-4 weeks.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Critical or high severity vulnerabilities detected during automated scanning",
+   "how_to_proceed": "Resolve all reported vulnerabilities, resubmit your app through the vendor portal, and ensure any linked AMS tickets are addressed.",
+   "src": "S5",
+   "quote": "If Critical or certain High severity vulnerabilities are found, the approval process will be blocked",
+   "check": "verified"
+  },
+  {
+   "issue": "Redirect URI mismatch errors during authorization requests",
+   "how_to_proceed": "Ensure the entire URL (scheme://domain/path) requested matches the exact callback URL configured in the developer console.",
+   "src": "S7",
+   "quote": "they are looking at the entire URL (scheme://domain/path) and not just scheme://domain leaving path to be specified",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "OAuth 2.0 (3LO) apps are private by default - only the developer can use them",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Developer console > Distribution > Enable sharing lets any Atlassian user authorize via the authorization URL",
+   "src": "H2",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Users installing an unapproved integration are warned it has not been reviewed by Atlassian",
+   "src": "H3",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Approval follows the 'list a third party integration' process; an informative Marketplace listing is not needed",
+   "src": "H4",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Atlassian uses rotating refresh tokens; each time a refresh token is used, it issues a new refresh token and disables the old one.",
+   "src": "S3",
+   "quote": "Rotating refresh tokens issue a new, limited life refresh token each time they are used.",
+   "check": "verified"
+  },
+  {
+   "text": "Redirect URIs are evaluated against the entire URL including the path, not just the scheme and domain.",
+   "src": "S7",
+   "quote": "confirms that they are looking at the entire URL (scheme://domain/path) and not just scheme://domain",
+   "check": "verified"
+  },
+  {
+   "text": "User permissions constrain app capabilities regardless of granted scopes; for example, a scope to manage projects fails if the user lacks Jira admin permission.",
+   "src": "S2",
+   "quote": "the permissions held by the user an app is acting for always constrain the app, regardless of the app's scopes.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "read:jira-user",
+   "note": "View user information in Jira that the user has access to, including usernames, email addresses, and avatars.",
+   "src": "S1",
+   "quote": "View user information in Jira that the user has access to, including usernames, email addresses, and avatars.",
+   "check": "verified"
+  },
+  {
+   "scope": "read:jira-work",
+   "note": "Read Jira project and issue data, search for issues and objects associated with issues like attachments and worklogs.",
+   "src": "S1",
+   "quote": "Read Jira project and issue data, search for issues and objects associated with issues like attachments and worklogs.",
+   "check": "verified"
+  },
+  {
+   "scope": "write:jira-work",
+   "note": "Create and edit issues in Jira, post comments as the user, create worklogs, and delete issues.",
+   "src": "S1",
+   "quote": "Create and edit issues in Jira, post comments as the user, create worklogs, and delete issues.",
+   "check": "verified"
+  },
+  {
+   "scope": "manage:jira-project",
+   "note": "Create and edit project settings and create new project-level objects (for example, versions and components).",
+   "src": "S1",
+   "quote": "Create and edit project settings and create new project-level objects (for example, versions and components).",
+   "check": "verified"
+  },
+  {
+   "scope": "manage:jira-configuration",
+   "note": "Take Jira administration actions (for example, create projects and custom fields, view workflows, and manage issue link types).",
+   "src": "S1",
+   "quote": "Take Jira administration actions (for example, create projects and custom fields, view workflows, and manage issue link types).",
+   "check": "verified"
+  },
+  {
+   "scope": "manage:jira-webhook",
+   "note": "Fetch, register, refresh, and delete dynamically declared Jira webhooks.",
+   "src": "S1",
+   "quote": "Fetch, register, refresh, and delete dynamically declared Jira webhooks.",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Required during the initial authorization flow to obtain a refresh token.",
+   "src": "S3",
+   "quote": "add offline_access to the scope parameter of the authorization URL.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Draft responses for the app-specific and partner security questionnaires.",
+  "Construct the authorization URL with required parameters including audience, client_id, scope, redirect_uri, and state.",
+  "Exchange authorization codes and refresh tokens for access tokens via POST requests to the token URL.",
+  "Test API calls and handle scope list definitions based on Jira REST API documentation."
+ ],
+ "you_must": [
+  "Sign in to the Atlassian Developer Console to create and configure the OAuth 2.0 integration.",
+  "Complete identity information collection and verification for partner KYC/KYB.",
+  "Submit the app for Marketplace review and manage AMS/ECOHELP security tickets.",
+  "Configure exact redirect URIs in the developer console settings."
+ ],
+ "uncertain": [
+  "Community reports conflict on whether the unreviewed warning actually appears for shared 3LO apps; the 10-15 day figure is for Marketplace approvals generally, not 3LO specifically. If warnings are tolerated, bucket is 0 and difficulty near easy.",
+  "Exact current turnaround times for partner identity verification checks beyond general review windows.",
+  "Whether specific non-critical vulnerability warnings cause manual review rejections."
+ ],
+ "slug": "atlassian-jira",
+ "query": "Atlassian Jira",
+ "generated_at": "2026-12-04T19:41:30+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 84.2,
+  "searches": [
+   "Atlassian Jira OAuth app create client ID redirect URI developer documentation",
+   "Atlassian Jira OAuth app review approval verification publish production",
+   "Atlassian Jira OAuth scopes access token expiry refresh token",
+   "Atlassian Jira app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Atlassian Jira OAuth scopes that require verification security assessment or partner approval",
+   "Atlassian Jira developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Atlassian Jira OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "jira",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ],
+  "managed_oauth": true
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "3-4 weeks",
+   "wait_reason": "Marketplace app review, security checks, and partner identity verification queue."
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "stages[0].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every stage gate must explicitly specify a 'required' boolean property.",
+   "src": "S2",
+   "quote": "select your profile icon in the top-right corner, and from the dropdown, select Developer console."
+  },
+  {
+   "field": "stages[1].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every stage gate must explicitly specify a 'required' boolean property.",
+   "src": "S2",
+   "quote": "Next to OAuth 2.0 (3LO), select Configure. 5. Enter the Callback URL"
+  },
+  {
+   "field": "stages[2].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every stage gate must explicitly specify a 'required' boolean property.",
+   "src": "S2",
+   "quote": "Select Permissions in the left menu. 2. Next to the API you want to add, select Add."
+  },
+  {
+   "field": "stages[3].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every stage gate must explicitly specify a 'required' boolean property.",
+   "src": "S5",
+   "quote": "Partners will need to complete two types of security questionnaires to confirm compliance"
+  },
+  {
+   "field": "stages[4].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every stage gate must explicitly specify a 'required' boolean property.",
+   "src": "S4",
+   "quote": "average waiting time for app approval is 3-4 weeks."
+  },
+  {
+   "field": "gates[0].required",
+   "from": "missing",
+   "to": "true",
+   "why": "Every gate must have 'required' set to true or false based on the validation rules.",
+   "src": "S4",
+   "quote": "average waiting time for app approval is 3-4 weeks."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.atlassian.com/console/myapps/",
+   "status": 200,
+   "final_url": "https://developer.atlassian.com/console/myapps/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://auth.atlassian.com/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to id.atlassian.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://auth.atlassian.com/oauth/token matches the guide",
+   "scopes_supported": [
+    "openid",
+    "profile",
+    "offline_access",
+    "name",
+    "given_name",
+    "family_name",
+    "nickname",
+    "email",
+    "email_verified",
+    "picture",
+    "created_at",
+    "identities",
+    "phone",
+    "address"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 21,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/",
+   "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developer.atlassian.com/cloud/confluence/oauth-2-3lo-apps/",
+   "title": "OAuth 2.0 (3LO) apps",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developer.atlassian.com/cloud/oauth/getting-started/refresh-tokens/",
+   "title": "Implementing the Refresh Token Flow",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://community.developer.atlassian.com/t/how-long-does-it-take-to-get-approval-from-atlassian/42077",
+   "title": "How long does it take to get approval from Atlassian? - Jira Development / Jira Cloud - The Atlassian Developer Community",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/",
+   "title": "New Security Workflow for App Approval Process",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://support.atlassian.com/security-and-access-policies/docs/app-access-rule-coverage-summary-for-jira-cloud/",
+   "title": "Marketplace and custom app access control coverage summary for Jira Cloud | Atlassian Support",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/75982645/jira-oauth2-app-client-id-not-registered-for-redirect-uri",
+   "title": "redirect uri - Jira oauth2 App client_id not registered for redirect_uri - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "H1",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "title": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "official": true
+  },
+  {
+   "id": "H2",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "title": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "official": true
+  },
+  {
+   "id": "H3",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "title": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "official": true
+  },
+  {
+   "id": "H4",
+   "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "title": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "difficulty",
+    "change": "hard → moderate",
+    "why": "No blocking gate, so any user can connect once sharing is enabled: bucket 0. Difficulty kept moderate because of the unreviewed-app warning.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "field": "time.production",
+    "change": "3-4 weeks → minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "Marketplace app review, security checks, and partner identity verification queue. → none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "nuances",
+    "change": "added 4 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ]
+ }
+}

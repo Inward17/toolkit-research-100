@@ -1,0 +1,379 @@
+{
+ "app": "HubSpot",
+ "website": "https://www.hubspot.com",
+ "summary": "Legacy public apps can't be created since June 23, 2026. New marketplace-distribution apps are capped at 25 installs until HubSpot reviews and lists them.",
+ "difficulty": "hard",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "2-6 weeks",
+  "wait_reason": "Marketplace listing review (lifts the 25-install cap)"
+ },
+ "developer_portal": "https://developers.hubspot.com",
+ "authorize_url": "https://app.hubspot.com/oauth/authorize",
+ "token_url": "https://api.hubapi.com/oauth/v3/token",
+ "stages": [
+  {
+   "title": "Create your app in the developer portal",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Create a new app under your developer portal",
+    "Obtain the app's client ID and client secret on the Auth page of your app settings"
+   ],
+   "src": "S3",
+   "quote": "Create a new app. After creating the app, you’ll be able to find the app’s client ID and client secret on the Auth page of your app settings",
+   "check": "verified"
+  },
+  {
+   "title": "Configure redirect URIs and scopes",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to Development, Projects, and click the UID of your app",
+    "Click the Auth tab to review required, conditionally required, and optional scopes",
+    "Edit scopes within the auth property of your app's local app-hsmeta.json file and upload changes using the hs project upload command"
+   ],
+   "src": "S3",
+   "quote": "To update your app’s scopes, edit the corresponding scopes within the auth property of your app’s app-hsmeta.json file locally, then run the hs project upload command",
+   "check": "verified"
+  },
+  {
+   "title": "Build authorization URL and send users to install",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct the authorization URL using client_id, scope, and redirect_uri query parameters",
+    "Send users installing your app to the authorization URL to select their account and grant access"
+   ],
+   "src": "S3",
+   "quote": "Send users installing your app to the authorization URL, where they’ll be presented with a screen that allows them to select their account and grant access",
+   "check": "verified"
+  },
+  {
+   "title": "Exchange authorization code for tokens",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Capture the code query parameter returned in the redirect URL",
+    "Make a URL-form encoded POST request to /oauth/v3/token with code, redirect_uri, client_id, client_secret, and grant_type set to authorization_code"
+   ],
+   "src": "S4",
+   "quote": "make a URL-form encoded POST request to /oauth/v3/token with a request body that includes the code, the redirect_uri, your app’s client_id and client_secret, and a grant_type of authorization_code",
+   "check": "verified"
+  },
+  {
+   "title": "Submit for Marketplace listing",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Submit your app for a Marketplace listing to remove the 25-install cap on marketplace distribution once approved"
+   ],
+   "src": "S5",
+   "quote": "Submit your app for a Marketplace listing, which removes the 25‑install cap on marketplace distribution once your listing is approved.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Client ID",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "An ID that serves as a unique identifier for your app. Get this from your app’s Auth settings page",
+   "check": "verified"
+  },
+  {
+   "item": "Client secret",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "Your app’s client secret will be used in step 4 below, after the user is redirected back to your app",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "The URL visitors will be redirected to after granting access to your app. You’ll also designate this on your app’s Auth settings page",
+   "check": "verified"
+  },
+  {
+   "item": "Scopes",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "A space-separated set of permissions that your app needs access to.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace review to lift the 25-install cap",
+   "required": true,
+   "trigger": "More than 25 installs",
+   "wait": "weeks",
+   "what_they_check": "Listing requirements incl. at least 3 active installs from unaffiliated production accounts",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "name": "Marketplace listing approval",
+   "trigger": "Marketplace distribution apps capped at 25 installs until listed",
+   "wait": "not stated",
+   "what_they_check": "Marketplace listing requirements",
+   "required": true,
+   "src": "S5",
+   "quote": "capped at 25 installs until they are listed on the HubSpot Marketplace",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "App not showing up in Connected Apps list after installation",
+   "how_to_proceed": "Make a request for auth/refresh tokens using the code returned from the installation redirect",
+   "src": "S1",
+   "quote": "It turns out that an App won’t show up in your integrations until a request for auth/refresh tokens is made using the code returned from the installation redirect.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Unreviewed apps show an 'unverified' warning and users must type 'I accept the risk' to continue. Domain verification softens the banner but doesn't remove it.",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Access tokens expire after 30 minutes and require using the refresh token to generate a new access token.",
+   "src": "S4",
+   "quote": "Access tokens are short-lived (30 minutes), and you can check the expires_in parameter when generating an access token to determine its lifetime",
+   "check": "verified"
+  },
+  {
+   "text": "For security reasons, the redirect URL must use https in production, though http can be used when testing on localhost and IP addresses are not supported.",
+   "src": "S3",
+   "quote": "this URL must use https in production. (When testing using localhost, http can be used.) You also must use a domain, as IP addresses are not supported.",
+   "check": "verified"
+  },
+  {
+   "text": "Private distribution apps are capped at 10 customers by default or 100 for Solution Partners.",
+   "src": "S5",
+   "quote": "You can install into up to 10 customer portals by default, or up to 100 customer portals when the app is created in a Solutions Partner portal",
+   "check": "verified"
+  },
+  {
+   "text": "Marketplace distribution apps are capped at 25 installs until they receive approval for the Marketplace listing.",
+   "src": "S5",
+   "quote": "capped at 25 installs until they receive approval for the Marketplace listing.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "contacts",
+   "note": "Allows access to contacts endpoints",
+   "src": "S3",
+   "quote": "crm.objects.contacts.read",
+   "check": "verified"
+  },
+  {
+   "scope": "automation",
+   "note": "Allows access to automation features",
+   "src": "S3",
+   "quote": "contacts%20automation",
+   "check": "unverified"
+  }
+ ],
+ "agent_can": [
+  "Construct the authorization URL using client_id, scope, and redirect_uri parameters",
+  "Exchange the authorization code for access and refresh tokens via POST request to /oauth/v3/token",
+  "Refresh access tokens using the refresh token endpoint"
+ ],
+ "you_must": [
+  {
+   "text": "Create a new app under your developer portal and retrieve the client ID and client secret"
+  },
+  {
+   "text": "Configure app settings and update scopes in the app-hsmeta.json file using the hs project upload command"
+  },
+  {
+   "text": "Submit the app for a Marketplace listing if exceeding private install limits"
+  }
+ ],
+ "uncertain": [
+  "Exact turnaround time for HubSpot Marketplace review approval",
+  "Detailed review criteria for Marketplace listing approval beyond standard requirements"
+ ],
+ "slug": "hubspot",
+ "query": "HubSpot",
+ "generated_at": "2026-12-04T19:32:46+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 61.6,
+  "searches": [
+   "HubSpot OAuth app create client ID redirect URI developer documentation",
+   "HubSpot OAuth app review approval verification publish production",
+   "HubSpot OAuth scopes access token expiry refresh token",
+   "HubSpot app distribute to other users workspaces without marketplace listing unverified app limit",
+   "HubSpot OAuth scopes that require verification security assessment or partner approval",
+   "HubSpot developer changelog 2026 OAuth apps changes deprecation install limit",
+   "HubSpot OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "hubspot",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ],
+  "managed_oauth": true
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "days to weeks",
+   "wait_reason": "Marketplace listing review or approval if exceeding private install limits"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "summary",
+   "from": "Connecting HubSpot is moderate because self-serve app creation and private testing are straightforward, but production distribution requires marketplace listing review or is capped at 10 to 100 customer installs.",
+   "to": "Connecting HubSpot is moderate because self-serve app creation and private testing are straightforward, but production distribution requires marketplace listing review or is capped at 25 to 100 customer installs.",
+   "why": "Updated the text to correctly reflect the 25-install cap for marketplace distribution apps per S5 instead of 10.",
+   "src": "S5",
+   "quote": "capped at 25 installs until they are listed on the HubSpot Marketplace"
+  },
+  {
+   "field": "gates",
+   "from": "Missing required field in gate",
+   "to": "Added \"required\": true to the Marketplace listing approval gate",
+   "why": "Every gate must have an explicit 'required' boolean property.",
+   "src": "S5",
+   "quote": "capped at 25 installs until they are listed on the HubSpot Marketplace"
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developers.hubspot.com",
+   "status": 200,
+   "final_url": "https://developers.hubspot.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://app.hubspot.com/oauth/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://app.hubspot.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 16,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://community.hubspot.com/t/creating-and-integrating-a-private-app-via-oauth-for-webhooks-not-showing-up-in-connected-apps/13475",
+   "title": "Creating and integrating a private app via OAuth (for webhooks). Not showing up in Connected Apps - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://community.hubspot.com/t/question-on-oauth-app-integration/148709",
+   "title": "Question on OAuth App Integration - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "title": "Working with OAuth - HubSpot docs",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.hubspot.com/docs/api-reference/legacy/authentication/manage-oauth-tokens",
+   "title": "Manage OAuth access tokens using the v3 APIs - HubSpot docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+   "title": "New Marketplace Distribution App Install Limits",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://developers.hubspot.com/changelog/february-2026-developer-rollup",
+   "title": "February 2026 Developer Rollup",
+   "official": true
+  },
+  {
+   "id": "S8",
+   "url": "https://nango.dev/blog/hubspot-oauth-bad-refresh-token/",
+   "title": "HubSpot OAuth BAD_REFRESH_TOKEN — What it means & how to fix it | Nango Blog",
+   "official": false
+  },
+  {
+   "id": "H1",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "title": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "difficulty",
+    "change": "moderate → hard",
+    "why": "Legacy public apps can't be created since June 23, 2026. New marketplace-distribution apps are capped at 25 installs until HubSpot reviews and lists them.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+   },
+   {
+    "field": "time.production",
+    "change": "days to weeks → 2-6 weeks",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "Marketplace listing review or approval if exceeding private install limits → Marketplace listing review (lifts the 25-install cap)",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "gates",
+    "change": "added required=True: Marketplace review to lift the 25-install cap",
+    "why": "Missing from the agent's guide."
+   },
+   {
+    "field": "nuances",
+    "change": "added 1 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "id": 14,
+  "app": "Front",
+  "category": "Support and Helpdesk",
+  "one_liner": "Manages customer communications, contacts, and internal collaboration across multiple channels.",
+  "auth_methods": [
+   "oauth2",
+   "bearer_token"
+  ],
+  "auth_note": "OAuth2 for public integrations; API tokens (Bearer) for internal or single-customer use.",
+  "access": "self_serve",
+  "access_note": "Free developer account provides working API credentials for testing, limited to 3 teammates. Public integrations require OAuth and may need app review. API rate limits scale with paid plans.",
+  "api_type": [
+   "rest"
+  ],
+  "api_breadth": "broad",
+  "api_note": "Core API covers CRUD operations for contacts, conversations, comments, tags, and more. Also offers Plugin SDK, Channel API, and MCP Server for AI agents.",
+  "official_mcp": "yes",
+  "mcp_note": "Official MCP server at https://mcp.frontapp.com/mcp. Authenticates with OAuth 2.1 + PKCE compatibility. Available in official Claude and ChatGPT directories.",
+  "verdict": "ready_with_gate",
+  "blocker": "app_review",
+  "blocker_note": "Public integrations require OAuth and are subject to an app review process for listing on the Front App Store. Higher API rate limits require a paid plan.",
+  "evidence": [
+   {
+    "field": "auth_methods",
+    "url": "https://dev.frontapp.com/docs/authentication",
+    "quote": "There are two ways to get a Bearer token \u2014 through API tokens in your settings or through an OAuth implementation."
+   },
+   {
+    "field": "access",
+    "url": "https://dev.frontapp.com/docs/welcome",
+    "quote": "You\u2019ll get access to a free developer environment that will provide everything you need to begin building with our APIs."
+   },
+   {
+    "field": "api_type",
+    "url": "https://dev.frontapp.com/docs/welcome",
+    "quote": "Our primary backend API that allows you to read, create, update, and delete a wide range of data across Front\u2019s various entities"
+   },
+   {
+    "field": "api_breadth",
+    "url": "https://dev.frontapp.com/docs/welcome",
+    "quote": "Our primary backend API that allows you to read, create, update, and delete a wide range of data across Front\u2019s various entities, from Contacts to Comments to Tags."
+   },
+   {
+    "field": "official_mcp",
+    "url": "https://dev.frontapp.com/docs/mcp-server",
+    "quote": "Front's MCP server (`mcp.frontapp.com/mcp`) lets AI agents act on Front conversation data using a single OAuth-authenticated endpoint."
+   },
+   {
+    "field": "verdict",
+    "url": "https://dev.frontapp.com/docs/authentication",
+    "quote": "OAuth is required for public integrations available to all Front customers unless you obtain an exception from us."
+   },
+   {
+    "field": "blocker",
+    "url": "https://dev.frontapp.com/docs/authentication",
+    "quote": "OAuth is required for public integrations available to all Front customers unless you obtain an exception from us."
+   }
+  ],
+  "confidence": "high",
+  "changes": [
+   {
+    "field": "official_mcp",
+    "from": "beta",
+    "to": "yes",
+    "reason": "Documentation and official directory listings for Claude and ChatGPT indicate the MCP server is now generally available.",
+    "url": "https://dev.frontapp.com/docs/mcp-server"
+   }
+  ],
+  "verifier_status": "corrected",
+  "verifier_note": "Confirmed all evidence URLs and quotes. Updated official_mcp to 'yes' based on production status in documentation and directory presence. Access remains self_serve due to free developer accounts."
+ }
+]

@@ -1,0 +1,311 @@
+{
+ "app": "QuickBooks",
+ "website": "https://quickbooks.intuit.com/",
+ "summary": "Moderate difficulty because even unlisted apps require a security questionnaire review taking 5-10 business days before production keys are issued.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "30-60 min",
+  "first_connection": "same day",
+  "production": "1-2 weeks",
+  "wait_reason": "App Assessment Security Questionnaire review"
+ },
+ "developer_portal": "https://developer.intuit.com/dashboard",
+ "authorize_url": "https://appcenter.intuit.com/connect/oauth2",
+ "token_url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-openid-discovery-doc",
+ "stages": [
+  {
+   "title": "Create Developer App",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign in to the Intuit Developer Portal",
+    "Create an app and select the QuickBooks Online Accounting scope"
+   ],
+   "src": "S1",
+   "quote": "Start by signing in to your developer account and creating an app on the Intuit Developer Portal.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URIs",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to the App dashboard",
+    "Select Settings from the left navigation pane",
+    "Select the Redirect URIs tab and add the callback URL"
+   ],
+   "src": "S2",
+   "quote": "Select Settings from the left navigation pane. Select the Redirect URIs tab. Select Add URI to set your sandbox redirect URI.",
+   "check": "verified"
+  },
+  {
+   "title": "Test with Sandbox",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Development section and select Keys & OAuth",
+    "Copy the Client ID and Client Secret",
+    "Connect a sandbox company to verify the OAuth flow"
+   ],
+   "src": "S1",
+   "quote": "If you're implementing authorization for testing with a sandbox company, go to the Development section and select Keys & OAuth",
+   "check": "verified"
+  },
+  {
+   "title": "Submit Security Questionnaire",
+   "who": "you",
+   "duration": "30 min",
+   "required_for": "production",
+   "steps": [
+    "Complete the App Assessment Security Questionnaire for production access"
+   ],
+   "src": "S5",
+   "quote": "Once you submit the App Assessment Security Questionnaire, the standard review time is typically 5–10 business days.",
+   "check": "verified"
+  },
+  {
+   "title": "Obtain Production Keys",
+   "who": "provider",
+   "duration": "5-10 days",
+   "required_for": "production",
+   "steps": [
+    "Wait for questionnaire approval",
+    "Go to the Production section and select Keys & OAuth to get live credentials"
+   ],
+   "src": "S1",
+   "quote": "If you're implementing authorization for a live, in-production app, go to the Production section and select Keys & OAuth",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "HTTPS Redirect URI",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "The Intuit OAuth 2.0 Server can only redirect to URIs beginning with https. IP addresses aren't allowed.",
+   "check": "verified"
+  },
+  {
+   "item": "App Assessment Security Questionnaire",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Once you submit the App Assessment Security Questionnaire, the standard review time is typically 5–10 business days.",
+   "check": "verified"
+  },
+  {
+   "item": "TLS 1.2 Support",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "We're no longer supporting TLS1.0 and TLS1.1 starting June 1st, 2022. We'll only support TLS1.2 or higher going forward.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Security Questionnaire Review",
+   "trigger": "Requesting production keys for an unlisted app",
+   "wait": "5-10 business days",
+   "what_they_check": "Security standards and app assessment",
+   "required": true,
+   "src": "S5",
+   "quote": "Once you submit the App Assessment Security Questionnaire, the standard review time is typically 5–10 business days.",
+   "check": "verified"
+  },
+  {
+   "name": "Full App Store Review",
+   "trigger": "Listing the app publicly on the QuickBooks App Store",
+   "wait": "Up to 45 business days",
+   "what_they_check": "Technical, Security, and Marketing requirements",
+   "required": false,
+   "src": "S4",
+   "quote": "When you list your app on the QuickBooks App Store, it needs to pass a three-part review.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Incomplete Security Questionnaire",
+   "how_to_proceed": "Ensure all details are accurate and respond to clarification emails within two business days.",
+   "src": "S4",
+   "quote": "We'll send you an email to setup a call to go over the requirements within two business days of you submitting",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Localhost is permitted for sandbox redirect URIs but not for production.",
+   "src": "S2",
+   "quote": "You can add localhost (no HTTPS) as a URI for sandbox environments.",
+   "check": "verified"
+  },
+  {
+   "text": "Production connections do not require a public App Store listing.",
+   "src": "S5",
+   "quote": "I understand listing isn't required to connect a production company once we hold production keys.",
+   "check": "verified"
+  },
+  {
+   "text": "Access tokens must be refreshed using a refresh token when they expire.",
+   "src": "S1",
+   "quote": "When access tokens expire, use a refresh token to \"refresh\" the access token.",
+   "check": "verified"
+  },
+  {
+   "text": "The realmID identifies the specific QuickBooks company authorized by the user.",
+   "src": "S1",
+   "quote": "These tokens are tied to your users' now authorized QuickBooks Online company (identified by the realmID).",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "com.intuit.quickbooks.accounting",
+   "note": "Access to QuickBooks Online Accounting data",
+   "src": "S1",
+   "quote": "When you create your app, select the QuickBooks Online Accounting scope.",
+   "check": "verified"
+  },
+  {
+   "scope": "openid",
+   "note": "Implements OpenID Connect for user identity",
+   "src": "S1",
+   "quote": "You may want to use the openID scope to implement OpenID Connect in addition to others.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find the Redirect URIs tab in the Settings menu",
+  "Prepare the space-delimited scope list for the authorization request",
+  "Identify the correct Client ID and Secret fields in the Keys & OAuth section"
+ ],
+ "you_must": [
+  "Sign in to the Intuit Developer Portal and create the app",
+  "Complete the App Assessment Security Questionnaire with business-specific details",
+  "Respond to the technical review consultation call if listing on the App Store"
+ ],
+ "uncertain": [
+  "The exact expiration duration for access and refresh tokens is not specified in the sources.",
+  "The specific questions included in the App Assessment Security Questionnaire are not listed.",
+  "Whether there are any associated costs for the third-party security review is not mentioned."
+ ],
+ "slug": "quickbooks",
+ "query": "QuickBooks",
+ "generated_at": "2026-12-04T18:51:43+00:00",
+ "generator": {
+  "model": "gemini-3-flash-preview",
+  "seconds": 59.5,
+  "searches": [
+   "QuickBooks OAuth app create client ID redirect URI developer documentation",
+   "QuickBooks OAuth app review approval verification publish production",
+   "QuickBooks OAuth scopes access token expiry refresh token",
+   "QuickBooks app distribute to other users workspaces without marketplace listing unverified app limit",
+   "QuickBooks OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "quickbooks",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "1-2 weeks",
+   "wait_reason": "App Assessment Security Questionnaire review"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates.0.required",
+   "from": "missing",
+   "to": "true",
+   "why": "App Assessment Security Questionnaire review is a mandatory production gate for production keys.",
+   "src": "S5",
+   "quote": "Once you submit the App Assessment Security Questionnaire, the standard review time is typically 5–10 business days."
+  },
+  {
+   "field": "gates.1.required",
+   "from": "missing",
+   "to": "false",
+   "why": "Public App Store listing is optional for production connections once keys are obtained.",
+   "src": "S5",
+   "quote": "I understand listing isn't required to connect a production company once we hold production keys."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.intuit.com/dashboard",
+   "status": 200,
+   "final_url": "https://accounts.intuit.com/app/sign-in?redirect_uri=https%3A%2F%2Fdeveloper.intuit.com%2Fdashboard&single_sign_on=false&app_group=ExternalDeveloperPortal&asset_alias=Intuit.devx.devx&partner_uid_button=google&appfabric=true",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://appcenter.intuit.com/connect/oauth2",
+   "status": 301,
+   "result": "pass",
+   "detail": "HTTP 301, redirects to appcenter.intuit.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://appcenter.intuit.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+   "title": "Set up OAuth 2.0 · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/set-redirect-uri",
+   "title": "Set app redirect URIs · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+   "title": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review",
+   "title": "What to expect during the app review process · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://help.developer.intuit.com/s/question/0D5TR00001Rt3gw0AB/app-assessment-to-production-keys-current-turnaround-for-a-private-unlisted-app-and-is-any-review-beyond-the-security-questionnaire-needed-before-a-production-company-can-connect",
+   "title": "App assessment to production keys: current turnaround for a private (unlisted) app, and is any review beyond the security questionnaire needed before a production company can connect?",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

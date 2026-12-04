@@ -1,0 +1,368 @@
+{
+ "app": "Slack",
+ "website": "https://slack.com",
+ "summary": "Connecting Slack for an AI agent is easy because unlisted distributed apps work via self-serve public distribution without requiring a Marketplace review for users outside your organization.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://api.slack.com/apps",
+ "authorize_url": "https://slack.com/oauth/v2/authorize",
+ "token_url": "https://slack.com/api/oauth.v2.access",
+ "stages": [
+  {
+   "title": "Create a new Slack app",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to the app settings page at api.slack.com/apps",
+    "Click Create New App and select Pick features",
+    "Enter your App Name and select the workspace where you will play around and build your app"
+   ],
+   "src": "S3",
+   "quote": "Create a new app by using the button above. Click Create New App. Select Pick features, then click Continue. Enter your App Name and select the workspace where you’ll play around and build your app.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth scopes and redirect URLs",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the App Management page under OAuth & Permissions",
+    "Configure a Redirect URL that uses HTTPS",
+    "Add your required bot and user scopes"
+   ],
+   "src": "S1",
+   "quote": "Alternatively, you can configure a Redirect URL in the App Management page under OAuth & Permissions. A Redirect URL must also use HTTPS.",
+   "check": "verified"
+  },
+  {
+   "title": "Perform first connection",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Open the app dashboard and click Install App to Workspace within the Install App section",
+    "Authorize the app to generate your initial access token for the associated workspace"
+   ],
+   "src": "S2",
+   "quote": "open the app dashboard for your app and click Install App to Workspace within the Install App section.",
+   "check": "verified"
+  },
+  {
+   "title": "Enable public distribution",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Go to your app's dashboard at api.slack.com/apps",
+    "Scroll to Share Your App with Other Workspaces within the Manage Distribution section",
+    "Ensure all items in the supplied checklist are completed and click Activate Public Distribution"
+   ],
+   "src": "S2",
+   "quote": "1. Go to your app's dashboard. 2. Scroll to Share Your App with Other Workspaces within the Manage Distribution section. 3. Ensure all items in the supplied checklist are completed. 4. Click Activate Public Distribution.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App Name",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "Enter your App Name and select the workspace where you’ll play around and build your app.",
+   "check": "verified"
+  },
+  {
+   "item": "HTTPS Redirect URL",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "A Redirect URL must also use HTTPS.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Slack Marketplace Listing Review",
+   "trigger": "Submitting to the Slack Marketplace",
+   "wait": "Up to 10 business days for preliminary feedback and up to 10 weeks for functional review",
+   "what_they_check": "Listing information, documentation, scopes, installation flow, and end-to-end functionality",
+   "src": "S5",
+   "quote": "preliminary part of the review takes up to 10 business days to receive feedback, while the functional review takes up to 10 weeks",
+   "required": false,
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Submitting an app with bugs or poor user experience during Marketplace review",
+   "how_to_proceed": "Develop the app further and ensure it is in a production-ready state before resubmitting",
+   "src": "S5",
+   "quote": "If your app is submitted with bugs, poor user experience, or we repeatedly run into issues of low quality when reviewing, we will return it and ask you to spend more time on it before resubmitting.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Each installation can result in additive scopes, and there is no way to remove scopes from an existing token without revoking it entirely.",
+   "src": "S1",
+   "quote": "Each installation can result in additive scopes. For example, if a user installs your app in a workspace where you request channels:history and then installs your app again where you request channels:read, both channels:history and channels:read will be assigned to the token.",
+   "check": "verified"
+  },
+  {
+   "text": "Token rotation expires access tokens every 12 hours and requires managing refresh tokens.",
+   "src": "S3",
+   "quote": "Without token rotation, the access token never expires. With token rotation, it expires every 12 hours.",
+   "check": "verified"
+  },
+  {
+   "text": "Once token rotation is turned on, it cannot be turned off.",
+   "src": "S3",
+   "quote": "Token rotation may not be turned off once it's turned on",
+   "check": "verified"
+  },
+  {
+   "text": "If you refresh credentials repeatedly within 12 hours, Slack enforces a limit of 2 active tokens and revokes the oldest.",
+   "src": "S3",
+   "quote": "we will enforce a limit of 2 active tokens. If more than 2 tokens exist after the refresh, the oldest additional token will be revoked.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "incoming-webhook",
+   "note": "Post messages to specific channels in Slack",
+   "src": "S4",
+   "quote": "Post messages to specific channels in Slack",
+   "check": "verified"
+  },
+  {
+   "scope": "commands",
+   "note": "Add shortcuts and slash commands that people can use",
+   "src": "S4",
+   "quote": "Add shortcuts and slash commands that people can use",
+   "check": "verified"
+  },
+  {
+   "scope": "chat:write",
+   "note": "Send messages as your Slack app",
+   "src": "S4",
+   "quote": "Send messages as your Slack app",
+   "check": "verified"
+  },
+  {
+   "scope": "assistant:write",
+   "note": "Allow your Slack app to act as an App Agent",
+   "src": "S4",
+   "quote": "Allow your Slack app to act as an App Agent",
+   "check": "verified"
+  },
+  {
+   "scope": "channels:history",
+   "note": "View messages and other content in public channels that your Slack app has been added to",
+   "src": "S4",
+   "quote": "View messages and other content in public channels that your Slack app has been added to",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find OAuth authorization and token URLs",
+  "Prepare scope lists and review justifications",
+  "Configure app manifest settings for token rotation and optional scopes"
+ ],
+ "you_must": [
+  "Sign in to the Slack developer portal at api.slack.com/apps",
+  "Click Activate Public Distribution in the app management dashboard"
+ ],
+ "uncertain": [
+  "Exact pricing or fees associated with Marketplace listing approvals beyond standard developer account creation"
+ ],
+ "slug": "slack",
+ "query": "Slack",
+ "generated_at": "2026-12-04T19:01:04+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 56.9,
+  "searches": [
+   "Slack OAuth app create client ID redirect URI developer documentation",
+   "Slack OAuth app review approval verification publish production",
+   "Slack OAuth scopes access token expiry refresh token",
+   "Slack app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Slack OAuth scopes that require verification security assessment or partner approval",
+   "Slack developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Slack OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "slack",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "up to 10 weeks",
+   "wait_reason": "Slack Marketplace functional review and preliminary queue time"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "Marketplace listing is optional; unlisted distributed apps can be connected by users outside the developer's org via self-serve public distribution without a review.",
+   "src": "S2",
+   "quote": "By default, a newly built Slack app can only be installed in its associated workspace as mentioned above. Installing your app on other workspaces means that you'll need to set up an OAuth 2.0 flow. Once you've done that, your app will be able to generate access tokens for each workspace and user."
+  },
+  {
+   "field": "time.production",
+   "from": "up to 10 weeks",
+   "to": "same day",
+   "why": "The multi-week Marketplace review is optional for production distribution; unlisted distributed apps work immediately after activating public distribution.",
+   "src": "S2",
+   "quote": "If you think your app is ready to be distributed, follow these steps: 1. Go to your app's dashboard. 2. Scroll to Share Your App with Other Workspaces within the Manage Distribution section. 3. Ensure all items in the supplied checklist are completed. 4. Click Activate Public Distribution."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "Slack Marketplace functional review and preliminary queue time",
+   "to": "none",
+   "why": "Without a mandatory Marketplace gate for production distribution, there is no wait time required for basic production deployment.",
+   "src": "S2",
+   "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers"
+  },
+  {
+   "field": "stages",
+   "from": "Includes 'Submit to the Slack Marketplace'",
+   "to": "Removed 'Submit to the Slack Marketplace' stage as it is optional for production distribution",
+   "why": "Marketplace submission is optional and not a production gate for unlisted distributed apps.",
+   "src": "S2",
+   "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+  },
+  {
+   "field": "requirements",
+   "from": "Included test account credentials and short video demo required for production",
+   "to": "Removed test account credentials and video demo requirements as they apply specifically to Marketplace submissions",
+   "why": "These requirements are only needed for Marketplace review, which is optional.",
+   "src": "S5",
+   "quote": "provide us with test account credentials needed to access your service (or any third party service your app connects with) in order to install and fully test your app submission."
+  },
+  {
+   "field": "gates",
+   "from": "Two unweighted gates (Marketplace Installation Threshold and Preliminary and Functional Review)",
+   "to": "Single optional Marketplace listing review gate with required: false",
+   "why": "Marketplace listing is optional; therefore, the review and installation threshold gates are not required production gates.",
+   "src": "S2",
+   "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers; however, apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+  },
+  {
+   "field": "blockers",
+   "from": "Included marketplace submission blockers",
+   "to": "Removed marketplace submission blockers since marketplace submission is optional",
+   "why": "Blockers related to marketplace review do not apply to unlisted distributed apps.",
+   "src": "S2",
+   "quote": "Distributing your unlisted app is perfect for when you want to test out your app by running a pilot for early customers"
+  },
+  {
+   "field": "you_must",
+   "from": "Included signing in, activating distribution, providing test credentials/demo video, and submitting to marketplace",
+   "to": "Removed test credential/demo video and marketplace submission steps",
+   "why": "Marketplace-specific steps are not mandatory for general production distribution.",
+   "src": "S2",
+   "quote": "If you think your app is ready to be distributed, follow these steps: 1. Go to your app's dashboard. 2. Scroll to Share Your App with Other Workspaces within the Manage Distribution section. 3. Ensure all items in the supplied checklist are completed. 4. Click Activate Public Distribution."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://api.slack.com/apps",
+   "status": 200,
+   "final_url": "https://api.slack.com/apps",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://slack.com/oauth/v2/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://slack.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://slack.com/api/openid.connect.token (differs from the guide's token URL: check it)",
+   "scopes_supported": [
+    "openid",
+    "profile",
+    "email"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://docs.slack.dev/authentication/installing-with-oauth",
+   "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://docs.slack.dev/app-management/distribution",
+   "title": "App lifecycle & distribution | Slack Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://docs.slack.dev/authentication/using-token-rotation",
+   "title": "Using token rotation | Slack Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.slack.dev/reference/scopes",
+   "title": "Scopes | Slack Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
+   "title": "Slack Marketplace review process | Slack Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://slack.dev/changelog-july-sept-2026/",
+   "title": "Slack Developer Changelog Recap: July - September 2026 | Blog | Slack Developers",
+   "official": true
+  },
+  {
+   "id": "S8",
+   "url": "https://nango.dev/blog/how-to-get-slack-user-access-token-oauth/",
+   "title": "How to get a Slack OAuth user access token | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "app": "Microsoft Outlook",
+ "website": "https://outlook.com",
+ "summary": "Easy difficulty because multi-tenant app registration and using the Microsoft Graph API generally require no verification process unless publishing to a Microsoft store or utilizing specific restricted capabilities.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://go.microsoft.com/fwlink/?linkid=2083908",
+ "authorize_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+ "token_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+ "stages": [
+  {
+   "title": "Register App in Azure Portal",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to the Microsoft Entra admin center app registrations experience",
+    "Create a new app registration to obtain an Application (client) ID"
+   ],
+   "src": "S4",
+   "quote": "The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URI",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add a redirect URI that supports auth code flow with PKCE and CORS",
+    "Update the redirect URI type to spa using the application manifest editor if building a single-page app"
+   ],
+   "src": "S4",
+   "quote": "Add a redirect URI that supports auth code flow with PKCE and CORS: Follow the steps in How to add a redirect URI to your application.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Application (client) ID",
+   "needed_for": "first_connection",
+   "src": "S4",
+   "quote": "The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Verified Publisher Requirement",
+   "trigger": "Publishing an app such as Teams app or Outlook add-in to the relevant Microsoft store",
+   "wait": "Days to weeks",
+   "what_they_check": "Publisher verification status and Microsoft Entra tenant association",
+   "required": false,
+   "src": "S1",
+   "quote": "If you plan to publish app such as Teams app, Outlook add-in to the relevant Microsoft store, there will be verification process, during this process, you might be asked to provide reason for using graph Api, mostly permissions, scopes.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "CORS policy blocking token requests from single-page applications",
+   "how_to_proceed": "Visit your app registration and update the redirect URI for your app to use the spa type",
+   "src": "S4",
+   "quote": "If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console: access to XMLHttpRequest at ... has been blocked by CORS policy",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Access tokens are valid for around one hour.",
+   "src": "S5",
+   "quote": "The access token is valid for around one hour.",
+   "check": "verified"
+  },
+  {
+   "text": "Refresh tokens have a longer expiry than access tokens and are typically valid for 90 days.",
+   "src": "S5",
+   "quote": "The refresh token has a longer expiry than the access token and is typically valid for 90 days.",
+   "check": "verified"
+  },
+  {
+   "text": "If any delegated permission is granted, offline_access is implicitly granted.",
+   "src": "S5",
+   "quote": "If any delegated permission is granted, offline_access is implicitly granted.",
+   "check": "verified"
+  },
+  {
+   "text": "There are no limitations in the number of users any given app can be accessed with.",
+   "src": "S3",
+   "quote": "There are no limitations in the number of users any given app can be accessed with.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://graph.microsoft.com/mail.read",
+   "note": "Read user mail access",
+   "src": "S4",
+   "quote": "https%3A%2F%2Fgraph.microsoft.com%2Fmail.read",
+   "check": "verified"
+  },
+  {
+   "scope": "openid",
+   "note": "Sign you in and get unique identifier",
+   "src": "S5",
+   "quote": "The openid scope appears on the work account consent page as the Sign you in permission.",
+   "check": "verified"
+  },
+  {
+   "scope": "email",
+   "note": "Access to the user's primary email address",
+   "src": "S5",
+   "quote": "It gives the app access to the user's primary email address in the form of the email claim.",
+   "check": "verified"
+  },
+  {
+   "scope": "profile",
+   "note": "Access to user given name, surname, preferred username, and object ID",
+   "src": "S5",
+   "quote": "It gives the app access to a large amount of information about the user. The information it can access includes, but not limited to, the user's given name, surname, preferred username, and object ID.",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Access to resources on behalf of the user for an extended time (refresh tokens)",
+   "src": "S5",
+   "quote": "The offline_access scope gives your app access to resources on behalf of the user for an extended time.",
+   "check": "verified"
+  },
+  {
+   "scope": "User.Read.All",
+   "note": "Read all user's full profiles (admin-restricted)",
+   "src": "S5",
+   "quote": "User.Read.All: Read all user's full profiles",
+   "check": "verified"
+  },
+  {
+   "scope": "Directory.ReadWrite.All",
+   "note": "Write data to an organization's directory (admin-restricted)",
+   "src": "S5",
+   "quote": "Directory.ReadWrite.All: Write data to an organization's directory",
+   "check": "verified"
+  },
+  {
+   "scope": "Group.Read.All",
+   "note": "Group.Read.All: Read all groups in an organization's directory (admin-restricted)",
+   "src": "S5",
+   "quote": "Group.Read.All: Read all groups in an organization's directory",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Prepare scope lists and justifications",
+  "Generate configuration details for Azure App registrations"
+ ],
+ "you_must": [
+  "Sign in to the Microsoft Entra admin center",
+  "Accept legal terms and configure app ownership"
+ ],
+ "uncertain": [
+  "Exact timeline for publisher verification approval",
+  "Specific business verification documents required beyond Microsoft Partner Network requirements"
+ ],
+ "slug": "microsoft-outlook",
+ "query": "Microsoft Outlook",
+ "generated_at": "2026-12-04T19:10:11+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 54.3,
+  "searches": [
+   "Microsoft Outlook OAuth app create client ID redirect URI developer documentation",
+   "Microsoft Outlook OAuth app review approval verification publish production",
+   "Microsoft Outlook OAuth scopes access token expiry refresh token",
+   "Microsoft Outlook app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Microsoft Outlook OAuth scopes that require verification security assessment or partner approval",
+   "Microsoft Outlook developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Microsoft Outlook OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "microsoftoutlook",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "publisher verification process"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "Marketplace listings and publisher verification are only required if publishing to a Microsoft store; general multi-tenant usage requires no review.",
+   "src": "S1",
+   "quote": "If you plan to publish app such as Teams app, Outlook add-in to the relevant Microsoft store, there will be verification process..."
+  },
+  {
+   "field": "time.production",
+   "from": "2-6 weeks",
+   "to": "same day",
+   "why": "Unpublished multi-tenant apps do not require a mandatory waiting period for production use.",
+   "src": "S1",
+   "quote": "otherwise, generally no verification process required to use Microsoft Graph API."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "publisher verification process",
+   "to": "none",
+   "why": "No wait reason is necessary since store publishing is optional and self-serve app registration has no production gate.",
+   "src": "S1",
+   "quote": "otherwise, generally no verification process required to use Microsoft Graph API."
+  },
+  {
+   "field": "stages",
+   "from": "Includes Complete Publisher Verification stage",
+   "to": "Removed Complete Publisher Verification stage",
+   "why": "Publisher verification is only a gate for store publishing, not a required step for standard app deployment.",
+   "src": "S1",
+   "quote": "If you plan to publish app such as Teams app, Outlook add-in to the relevant Microsoft store, there will be verification process"
+  },
+  {
+   "field": "gates",
+   "from": "Verified Publisher Requirement with required: true implicitly",
+   "to": "Verified Publisher Requirement with required: false",
+   "why": "Marketplace or store listings are optional, so this gate is not a production gate for non-store distributed apps.",
+   "src": "S1",
+   "quote": "If you plan to publish app such as Teams app, Outlook add-in to the relevant Microsoft store, there will be verification process"
+  },
+  {
+   "field": "you_must",
+   "from": "Complete the verified publisher process",
+   "to": "Removed complete the verified publisher process",
+   "why": "Publisher verification is optional unless submitting to a Microsoft store.",
+   "src": "S1",
+   "quote": "If you plan to publish app such as Teams app, Outlook add-in to the relevant Microsoft store, there will be verification process"
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://go.microsoft.com/fwlink/?linkid=2083908",
+   "status": 200,
+   "final_url": "https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1519673/is-there-a-review-process-for-publishing-web-apps",
+   "title": "Is There a Review Process for Publishing Web Apps Developed with Microsoft Graph API? - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://learn.microsoft.com/en-us/questions/6048874/im-seeing-unauthorised-oauth-app-consent-activity",
+   "title": "I'm seeing unauthorised OAuth/app-consent activity and mailbox modification despite having already recovered the account. - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1647747/user-count-limitation-for-unverified-app",
+   "title": "User count limitation for unverified app - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
+   "title": "Scopes and permissions in the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/5984480/older-versions-of-outlook-mail-will-be-retired-aug",
+   "title": "Older versions of Outlook mail will be retired August 27, 2026 - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/61152489/how-do-i-get-refresh-token-from-microsoft-graph",
+   "title": "javascript - How do I get refresh token from microsoft graph - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

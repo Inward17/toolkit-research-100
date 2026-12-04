@@ -1,0 +1,67 @@
+[
+ {
+  "id": 41,
+  "app": "Shopify",
+  "category": "Ecommerce",
+  "one_liner": "Build, extend, and manage custom commerce experiences on Shopify.",
+  "auth_methods": [
+   "oauth2",
+   "api_key"
+  ],
+  "auth_note": "OAuth 2.0 for Admin, Customer Account, and Partner APIs; public/private access tokens (API keys) for Storefront API.",
+  "access": "self_serve",
+  "access_note": "Developers can create free development stores via the Shopify Partner program to get API credentials immediately. Custom apps (for single stores) do not require review, while public app store apps require approval.",
+  "api_type": [
+   "rest",
+   "graphql"
+  ],
+  "api_breadth": "broad",
+  "api_note": "Extensive GraphQL and REST Admin APIs for store management (Products, Orders, Customers, etc.); Storefront API for commerce; and specialized APIs for Payments, Partners, and Functions.",
+  "official_mcp": "yes",
+  "mcp_note": "@shopify/dev-mcp (official) provides developer resource access; a merchant-facing Shopify MCP for store management is currently 'coming soon'.",
+  "verdict": "ready",
+  "blocker": "none",
+  "blocker_note": "none",
+  "evidence": [
+   {
+    "field": "auth_methods",
+    "url": "https://shopify.dev/docs/api/usage/authentication",
+    "quote": "GraphQL Admin API | Your app, on behalf of a merchant | OAuth, usually token exchange"
+   },
+   {
+    "field": "access",
+    "url": "https://shopify.dev/docs/api",
+    "quote": "Dev stores are stores with test data that you build and test against."
+   },
+   {
+    "field": "official_mcp",
+    "url": "https://shopify.dev/docs/api/ai-toolkit",
+    "quote": "If you prefer MCP, you can connect to Shopify's developer resources through the Dev MCP server. ... npx -y @shopify/dev-mcp@latest"
+   },
+   {
+    "field": "api_type",
+    "url": "https://shopify.dev/docs/api/admin-graphql",
+    "quote": "The GraphQL Admin API helps you build apps that extend the functionality of Shopify"
+   }
+  ],
+  "confidence": "high",
+  "changes": [
+   {
+    "field": "mcp_note",
+    "from": "Shopify Dev Dashboard (dev.shopify.com/dashboard)",
+    "to": "@shopify/dev-mcp (official) provides developer resource access; a merchant-facing Shopify MCP for store management is currently 'coming soon'.",
+    "reason": "The Dev Dashboard is a management UI, not an MCP server. Shopify has a specific official MCP server (@shopify/dev-mcp) and a separate merchant-facing one in development.",
+    "url": "https://shopify.dev/docs/api/ai-toolkit"
+   },
+   {
+    "field": "official_mcp",
+    "from": "yes",
+    "to": "yes",
+    "reason": "Confirmed existence of an official developer-facing MCP server and an upcoming merchant-facing one.",
+    "url": "https://shopify.dev/docs/api/shopify-mcp"
+   }
+  ],
+  "verifier_status": "corrected",
+  "verifier_note": "The original record incorrectly identified the Dev Dashboard as the MCP server. I corrected this to point to the actual @shopify/dev-mcp server and updated the evidence to link to the AI Toolkit documentation."
+ }
+]

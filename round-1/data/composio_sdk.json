@@ -1,0 +1,472 @@
+{
+ "1": {
+  "slug": "salesforce",
+  "tools_count": 556,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "2": {
+  "slug": "hubspot",
+  "tools_count": 354,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "3": {
+  "slug": "pipedrive",
+  "tools_count": 404,
+  "auth_schemes": []
+ },
+ "4": {
+  "slug": "attio",
+  "tools_count": 105,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "5": {
+  "slug": "twenty",
+  "tools_count": 23,
+  "auth_schemes": []
+ },
+ "6": {
+  "slug": "podio",
+  "tools_count": 143,
+  "auth_schemes": []
+ },
+ "7": {
+  "slug": "zoho",
+  "tools_count": 115,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "8": {
+  "slug": "close",
+  "tools_count": 75,
+  "auth_schemes": []
+ },
+ "9": {
+  "slug": "copper",
+  "tools_count": 65,
+  "auth_schemes": []
+ },
+ "10": null,
+ "11": {
+  "slug": "zendesk",
+  "tools_count": 483,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "12": {
+  "slug": "intercom",
+  "tools_count": 138,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "13": {
+  "slug": "freshdesk",
+  "tools_count": 184,
+  "auth_schemes": []
+ },
+ "14": {
+  "slug": "front",
+  "tools_count": 180,
+  "auth_schemes": []
+ },
+ "15": null,
+ "16": null,
+ "17": {
+  "slug": "plain",
+  "tools_count": 119,
+  "auth_schemes": []
+ },
+ "18": {
+  "slug": "help_scout",
+  "tools_count": 129,
+  "auth_schemes": []
+ },
+ "19": {
+  "slug": "gorgias",
+  "tools_count": 51,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "20": null,
+ "21": {
+  "slug": "slack",
+  "tools_count": 165,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "22": {
+  "slug": "twilio",
+  "tools_count": 452,
+  "auth_schemes": []
+ },
+ "23": {
+  "slug": "zoho_cliq",
+  "tools_count": 162,
+  "auth_schemes": []
+ },
+ "24": {
+  "slug": "lark",
+  "tools_count": 451,
+  "auth_schemes": []
+ },
+ "25": {
+  "slug": "pumble",
+  "tools_count": 9,
+  "auth_schemes": []
+ },
+ "26": {
+  "slug": "discord",
+  "tools_count": 23,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "27": {
+  "slug": "telegram",
+  "tools_count": 18,
+  "auth_schemes": []
+ },
+ "28": {
+  "slug": "whatsapp",
+  "tools_count": 127,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "29": {
+  "slug": "aircall",
+  "tools_count": 48,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "30": null,
+ "31": {
+  "slug": "googleads",
+  "tools_count": 78,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "32": {
+  "slug": "metaads",
+  "tools_count": 99,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "33": {
+  "slug": "linkedin",
+  "tools_count": 31,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "34": {
+  "slug": "highlevel",
+  "tools_count": 0,
+  "auth_schemes": []
+ },
+ "35": {
+  "slug": "mailchimp",
+  "tools_count": 275,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "36": {
+  "slug": "klaviyo",
+  "tools_count": 233,
+  "auth_schemes": []
+ },
+ "37": null,
+ "38": {
+  "slug": "pinterest",
+  "tools_count": 27,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "39": {
+  "slug": "threads",
+  "tools_count": 24,
+  "auth_schemes": []
+ },
+ "40": {
+  "slug": "sendgrid",
+  "tools_count": 359,
+  "auth_schemes": []
+ },
+ "41": {
+  "slug": "shopify",
+  "tools_count": 386,
+  "auth_schemes": []
+ },
+ "42": null,
+ "43": {
+  "slug": "bigcommerce",
+  "tools_count": 532,
+  "auth_schemes": []
+ },
+ "44": null,
+ "45": null,
+ "46": null,
+ "47": null,
+ "48": {
+  "slug": "gumroad",
+  "tools_count": 13,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "49": {
+  "slug": "amazon",
+  "tools_count": 0,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "50": null,
+ "51": {
+  "slug": "dataforseo",
+  "tools_count": 354,
+  "auth_schemes": []
+ },
+ "52": null,
+ "53": {
+  "slug": "ahrefs",
+  "tools_count": 46,
+  "auth_schemes": []
+ },
+ "54": {
+  "slug": "mrscraper",
+  "tools_count": 11,
+  "auth_schemes": []
+ },
+ "55": {
+  "slug": "apify",
+  "tools_count": 184,
+  "auth_schemes": []
+ },
+ "56": {
+  "slug": "firecrawl",
+  "tools_count": 245,
+  "auth_schemes": []
+ },
+ "57": {
+  "slug": "brightdata",
+  "tools_count": 167,
+  "auth_schemes": []
+ },
+ "58": null,
+ "59": null,
+ "60": {
+  "slug": "clay",
+  "tools_count": 15,
+  "auth_schemes": []
+ },
+ "61": {
+  "slug": "github",
+  "tools_count": 883,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "62": {
+  "slug": "vercel",
+  "tools_count": 399,
+  "auth_schemes": []
+ },
+ "63": null,
+ "64": {
+  "slug": "cloudflare",
+  "tools_count": 171,
+  "auth_schemes": []
+ },
+ "65": {
+  "slug": "supabase",
+  "tools_count": 230,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "66": {
+  "slug": "neo4j",
+  "tools_count": 21,
+  "auth_schemes": []
+ },
+ "67": {
+  "slug": "snowflake",
+  "tools_count": 16,
+  "auth_schemes": []
+ },
+ "68": {
+  "slug": "mongodb",
+  "tools_count": 496,
+  "auth_schemes": []
+ },
+ "69": {
+  "slug": "datadog",
+  "tools_count": 255,
+  "auth_schemes": []
+ },
+ "70": {
+  "slug": "sentry",
+  "tools_count": 210,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "71": {
+  "slug": "notion",
+  "tools_count": 59,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "72": {
+  "slug": "airtable",
+  "tools_count": 26,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "73": {
+  "slug": "linear",
+  "tools_count": 47,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "74": {
+  "slug": "jira",
+  "tools_count": 166,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "75": {
+  "slug": "asana",
+  "tools_count": 247,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "76": {
+  "slug": "monday",
+  "tools_count": 122,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "77": {
+  "slug": "clickup",
+  "tools_count": 163,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "78": {
+  "slug": "coda",
+  "tools_count": 109,
+  "auth_schemes": []
+ },
+ "79": {
+  "slug": "smartsheet",
+  "tools_count": 180,
+  "auth_schemes": []
+ },
+ "80": {
+  "slug": "harvest",
+  "tools_count": 60,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "81": {
+  "slug": "stripe",
+  "tools_count": 428,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "82": {
+  "slug": "plaid",
+  "tools_count": 70,
+  "auth_schemes": []
+ },
+ "83": null,
+ "84": null,
+ "85": null,
+ "86": {
+  "slug": "quickbooks",
+  "tools_count": 119,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "87": {
+  "slug": "xero",
+  "tools_count": 109,
+  "auth_schemes": []
+ },
+ "88": {
+  "slug": "brex",
+  "tools_count": 84,
+  "auth_schemes": []
+ },
+ "89": {
+  "slug": "ramp",
+  "tools_count": 186,
+  "auth_schemes": []
+ },
+ "90": {
+  "slug": "pitchbook",
+  "tools_count": 130,
+  "auth_schemes": []
+ },
+ "91": null,
+ "92": null,
+ "93": {
+  "slug": "fathom",
+  "tools_count": 10,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "94": {
+  "slug": "consensus",
+  "tools_count": 1,
+  "auth_schemes": []
+ },
+ "95": null,
+ "96": null,
+ "97": {
+  "slug": "higgsfield",
+  "tools_count": 13,
+  "auth_schemes": []
+ },
+ "98": null,
+ "99": {
+  "slug": "youtube",
+  "tools_count": 67,
+  "auth_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "100": {
+  "slug": "grain",
+  "tools_count": 17,
+  "auth_schemes": []
+ }
+}

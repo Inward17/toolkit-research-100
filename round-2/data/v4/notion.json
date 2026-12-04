@@ -1,0 +1,301 @@
+{
+ "app": "Notion",
+ "website": "https://www.notion.so",
+ "summary": "Moderately difficult because you must create an integration in the developer portal, configure OAuth settings and capabilities upfront, and ensure you select the correct installation scope since it cannot be changed later.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "dependent on marketplace review",
+  "wait_reason": "Marketplace submission or review if listing publicly"
+ },
+ "developer_portal": "https://app.notion.com/developers/connections",
+ "authorize_url": "https://api.notion.com/v1/oauth/authorize",
+ "token_url": "https://api.notion.com/v1/oauth/token",
+ "stages": [
+  {
+   "title": "Open the Developer portal",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to Developer connections in the Developer portal and select New connection."
+   ],
+   "src": "S1",
+   "quote": "Go to Developer connections in the Developer portal and select New connection.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure your integration",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Enter the connection name.",
+    "Under Authentication method, choose OAuth, and add your redirect URIs.",
+    "In Installable in, choose Or select 1 or more workspaces and select the workspaces.",
+    "Select Create connection."
+   ],
+   "src": "S1",
+   "quote": "Enter the connection name. Under Authentication method, choose OAuth, and add your redirect URIs. In Installable in, choose Or select 1 or more workspaces and select the workspaces. Then select Create connection.",
+   "check": "verified"
+  },
+  {
+   "title": "Get your OAuth credentials",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Choose the capabilities your app needs on the Configuration tab.",
+    "Copy your OAuth client ID and OAuth client secret from the same tab."
+   ],
+   "src": "S1",
+   "quote": "Choose the capabilities your app needs on the Configuration tab. Then copy your OAuth client ID and OAuth client secret from the same tab.",
+   "check": "verified"
+  },
+  {
+   "title": "Implement authorization flow",
+   "who": "agent",
+   "duration": "15 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Direct the user to the connection's authorization URL.",
+    "Exchange the temporary code for an access token via POST request to the token endpoint."
+   ],
+   "src": "S2",
+   "quote": "Navigate the user to the connection’s authorization URL. This URL is provided in the Developer portal.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Connection name",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "Enter the connection name.",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "add your redirect URIs",
+   "check": "verified"
+  },
+  {
+   "item": "OAuth client ID and client secret",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "copy your OAuth client ID and OAuth client secret from the same tab.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace Listing",
+   "trigger": "Listing on the Marketplace to make your app available to any workspace",
+   "required": true,
+   "wait": "not stated",
+   "what_they_check": "Marketplace listing details such as descriptions, categories, and images",
+   "src": "S2",
+   "quote": "Marketplace listing details (such as descriptions, categories, and images) are managed separately through the Listings section.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Installation scope cannot be changed after creation",
+   "how_to_proceed": "If you later need to make the app available to any workspace, create a new integration.",
+   "src": "S1",
+   "quote": "Installation scope cannot be changed after creation. If you later need to make the app available to any workspace, create a new integration.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Installation scope cannot be changed after creation.",
+   "src": "S1",
+   "quote": "Installation scope cannot be changed after creation.",
+   "check": "verified"
+  },
+  {
+   "text": "The workspace you are in becomes the integration's development workspace and cannot be changed later.",
+   "src": "S1",
+   "quote": "The workspace you’re in becomes the integration’s development workspace. It’s always one of the workspaces that can install the integration, and it can’t be changed later.",
+   "check": "verified"
+  },
+  {
+   "text": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.",
+   "src": "S1",
+   "quote": "If multiple members in a workspace want to use the same OAuth integration, each user needs to complete the authorization flow individually.",
+   "check": "verified"
+  },
+  {
+   "text": "The page picker only displays pages or databases to which a user has full access.",
+   "src": "S2",
+   "quote": "The page picker only displays pages or databases to which a user has full access, because a user needs full access to a resource in order to be able to share it with a connection.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "user-analytics:read",
+   "note": "Allows creating and downloading user activity analytics reports",
+   "src": "S3",
+   "quote": "user-analytics:read",
+   "check": "verified"
+  },
+  {
+   "scope": "content-analytics:read",
+   "note": "Allows creating and downloading content pages analytics reports",
+   "src": "S3",
+   "quote": "content-analytics:read",
+   "check": "verified"
+  },
+  {
+   "scope": "ai-analytics:read",
+   "note": "Allows creating and downloading AI usage analytics reports",
+   "src": "S3",
+   "quote": "ai-analytics:read",
+   "check": "verified"
+  },
+  {
+   "scope": "skills-analytics:read",
+   "note": "Allows creating and downloading skills analytics reports",
+   "src": "S3",
+   "quote": "skills-analytics:read",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Navigate users to the authorization URL",
+  "Expose redirect URIs and exchange authorization codes for access tokens",
+  "Call the token exchange and refresh APIs"
+ ],
+ "you_must": [
+  "Go to Developer connections in the Developer portal and select New connection",
+  "Choose the installation scope and capabilities on the Configuration tab",
+  "Manage marketplace listing details through the Listings section"
+ ],
+ "uncertain": [
+  "Exact review duration for Marketplace submissions",
+  "Specific fees or security assessment requirements for public listings"
+ ],
+ "slug": "notion",
+ "query": "Notion",
+ "generated_at": "2026-12-04T19:24:12+00:00",
+ "generator": {
+  "model": "gemini-flash-lite-latest",
+  "seconds": 77.6,
+  "searches": [
+   "Notion OAuth app create client ID redirect URI developer documentation",
+   "Notion OAuth app review approval verification publish production",
+   "Notion OAuth scopes access token expiry refresh token",
+   "Notion app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Notion OAuth scopes that require verification security assessment or partner approval",
+   "Notion developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Notion OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "notion",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "dependent on marketplace review",
+   "wait_reason": "Marketplace submission or review if listing publicly"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates[0].required",
+   "from": "undefined",
+   "to": true,
+   "why": "Every gate must explicitly specify a 'required' boolean. Since the marketplace submission rules apply for public listing, 'required' defaults to true per rule 1.",
+   "src": "S2",
+   "quote": "Marketplace listing details (such as descriptions, categories, and images) are managed separately through the Listings section."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://app.notion.com/developers/connections",
+   "status": 200,
+   "final_url": "https://app.notion.com/developers/connections",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://api.notion.com/v1/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to app.notion.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://api.notion.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+   "title": "Create a Notion OAuth integration for selected workspaces",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.notion.com/guides/authorization/overview",
+   "title": "Notion API authorization",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.notion.com/page/changelog",
+   "title": "Changelog - Notion Docs",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.notion.com/reference/refresh-a-token",
+   "title": "Refresh a token - Notion Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://developers.notion.com/workers/guides/oauth",
+   "title": "OAuth - Notion Docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://community.notionapps.com/t/some-difficulties-with-sharing-between-users/157",
+   "title": "Some difficulties with sharing between users - Ask for Help from Community - NotionApps Community",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

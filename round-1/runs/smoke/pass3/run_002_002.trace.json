@@ -1,0 +1,22 @@
+{
+ "model": "gemini-3-flash-preview",
+ "seconds": 36,
+ "tool_calls": [
+  {
+   "tool": "web_search",
+   "arg": "HubSpot API authentication methods 2024 2025"
+  },
+  {
+   "tool": "web_search",
+   "arg": "HubSpot API limits free tier official documentation"
+  },
+  {
+   "tool": "web_search",
+   "arg": "HubSpot official MCP server github"
+  },
+  {
+   "tool": "web_search",
+   "arg": "HubSpot API access private app tokens vs oauth"
+  }
+ ]
+}

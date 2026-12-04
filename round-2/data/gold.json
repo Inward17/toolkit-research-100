@@ -1,0 +1,371 @@
+[
+ {
+  "app": "GitHub (OAuth App)",
+  "difficulty": "easy",
+  "production_time": "minutes",
+  "required_gate": "none",
+  "optional_listing": "GitHub Marketplace",
+  "paid_required": false,
+  "key_facts": [
+   "Register under Settings > Developer settings > OAuth Apps; registration completes immediately, no review.",
+   "Any GitHub user can authorize the app.",
+   "A user or organization can own up to 100 OAuth apps; up to 10 callback URLs.",
+   "Per-org caveat (not a GitHub gate): if an organization has an OAuth app access policy active, an org owner must approve the app before it can reach that org's resources.",
+   "GitHub recommends GitHub Apps over OAuth apps (fine-grained permissions, short-lived tokens)."
+  ],
+  "sources": [
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "quote": "A user or organization can own up to 100 OAuth apps."
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+    "quote": "users authorize OAuth apps, which gives the app the ability to act as the authenticated user."
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+    "quote": "An organization owner must approve or deny the request."
+   }
+  ],
+  "slug": "github",
+  "gate_required": false,
+  "production_bucket": 0
+ },
+ {
+  "app": "Slack",
+  "difficulty": "easy",
+  "production_time": "minutes",
+  "required_gate": "none",
+  "optional_listing": "Slack Marketplace",
+  "paid_required": false,
+  "key_facts": [
+   "Apps start installable only in their home workspace; click 'Activate Public Distribution' under Manage Distribution (after completing a checklist incl. OAuth redirect URL) to get an Add to Slack button / shareable install URL for any workspace. No review.",
+   "Marketplace review is only for listing; Slack recommends it for commercial distribution.",
+   "Important limit: since May 29, 2025, new non-Marketplace (unlisted) commercially distributed apps get conversations.history and conversations.replies limited to 1 request/minute and 15 objects per request unless approved for the Marketplace.",
+   "Workspace admins may still require app approval per workspace (admin setting, not a Slack gate)."
+  ],
+  "sources": [
+   {
+    "url": "https://docs.slack.dev/app-management/distribution",
+    "quote": "Unlike unlisted distributed apps, apps listed in the Slack Marketplace are reviewed"
+   },
+   {
+    "url": "https://docs.slack.dev/app-management/distribution",
+    "quote": "Click Activate Public Distribution."
+   },
+   {
+    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+    "quote": "limited to 1 request per minute, unless they are approved for the Slack Marketplace."
+   }
+  ],
+  "uncertain": "Whether the 1 req/min history limit should push difficulty to 'moderate' for message-reading use cases; access itself is ungated.",
+  "slug": "slack",
+  "gate_required": false,
+  "production_bucket": 0
+ },
+ {
+  "app": "Google Gmail API",
+  "difficulty": "very_hard",
+  "production_time": "several weeks to several months (restricted scopes); days-weeks for sensitive-only",
+  "required_gate": "OAuth app verification (sensitive/restricted scopes) + annual CASA security assessment for restricted scopes",
+  "optional_listing": "Google Workspace Marketplace",
+  "paid_required": true,
+  "key_facts": [
+   "gmail.readonly, gmail.compose and gmail.modify are RESTRICTED; gmail.send is SENSITIVE; gmail.labels is non-sensitive.",
+   "Apps requesting sensitive or restricted scopes must complete OAuth app verification; until then users see an 'unverified app' screen and the app is limited to 100 new users total.",
+   "Verification needs Search Console domain ownership, privacy policy on the app's domain, and a demo video of the OAuth flow.",
+   "Restricted scopes additionally require an annual security assessment (CASA, via App Defense Alliance) by a Google-empanelled assessor, resulting in a Letter of Validation; re-verification is annual.",
+   "Per Gmail docs, the security assessment applies if you store or transmit restricted-scope data on servers.",
+   "Exempt: testing/in-development apps, Internal apps (same Workspace org), Personal-mode apps (single user).",
+   "Google says verification 'might require several months' depending on data sensitivity."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/cloud/answer/13463073",
+    "quote": "Apps that request access to scopes categorized as sensitive or restricted must complete Google's OAuth app verification"
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/7454865",
+    "quote": "100 new users in total, after the app presents the unverified app screen"
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/7454865",
+    "quote": "verification might require several months for the app to complete."
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/13465431",
+    "quote": "applications requesting access to restricted scopes must undergo an annual security assessment."
+   },
+   {
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+    "quote": "If you store restricted scope data on servers (or transmit), then you must go through a security assessment."
+   }
+  ],
+  "uncertain": "paid_required=true is based on CASA assessors charging fees (Google docs fetched do not state amounts); exact verification turnaround not stated in fetched docs.",
+  "slug": "google-gmail",
+  "gate_required": true,
+  "production_bucket": 3
+ },
+ {
+  "app": "Microsoft Outlook / Microsoft Graph (Entra multi-tenant)",
+  "difficulty": "moderate",
+  "production_time": "minutes (unverified) / 1-5 days for publisher verification incl. CPP enrollment",
+  "required_gate": "none strictly; publisher verification effectively needed where risk-based step-up consent applies",
+  "optional_listing": "Microsoft commercial marketplace / AppSource",
+  "paid_required": false,
+  "key_facts": [
+   "Register a multitenant app in Entra; by default users in other tenants can consent to delegated permissions that don't require admin consent (e.g. Mail.Read).",
+   "Unverified apps show an 'unverified' consent prompt; with risk-based step-up consent enabled, users can't consent to most newly registered (post Nov 8 2020) multitenant apps that aren't publisher verified and request beyond basic sign-in/profile.",
+   "Microsoft recommends tenants allow user consent only for verified-publisher apps (built-in policy microsoft-user-default-low); tenants with that or with user consent disabled require admin consent.",
+   "Publisher verification needs a verified Microsoft AI Cloud Partner Program (CPP, formerly MPN) Partner One ID, app registered with a work/school account (not personal MSA), publisher domain set and matching the CPP verification email domain.",
+   "Microsoft charges nothing for publisher verification; no license required.",
+   "Admin-consent-only permissions (e.g. application permissions, some *.All scopes) always need tenant admin consent regardless of verification."
+  ],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+    "quote": "users can't consent to most newly registered multitenant apps that aren't publisher verified."
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+    "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account"
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+    "quote": "Microsoft doesn't charge developers for publisher verification."
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+    "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent."
+   }
+  ],
+  "uncertain": "Share of real-world tenants that disable user consent is not documented; CPP verification turnaround not stated in fetched docs.",
+  "slug": "microsoft-outlook",
+  "gate_required": true,
+  "production_bucket": 1,
+  "adjudication": "Unverified multi-tenant apps work, but risk-based step-up consent and \"verified publishers only\" tenant policies block many enterprise users; scored as needing publisher verification (1-5 days)."
+ },
+ {
+  "app": "Salesforce (External Client App / Connected App)",
+  "difficulty": "hard",
+  "production_time": "1-3 weeks (2GP packaging + per-org install); longer if AppExchange listing",
+  "required_gate": "Packaging the ECA in a second-generation managed package and having each customer org admin install it",
+  "optional_listing": "AppExchange (requires AppExchange security review)",
+  "paid_required": false,
+  "key_facts": [
+   "Since Spring '26, new Connected Apps can't be created (UI or API) unless Salesforce Support enables it; External Client Apps (ECAs) are the replacement.",
+   "Legacy connected apps were 'open by default': usable by any org without installation. ECAs are 'closed by default' and can't be used in another org until installed there.",
+   "ECA distribution state must be 'Packageable' (not 'Local') and the app packaged (2GP managed package) to deploy to other orgs; subscriber org admins control policies (allowed users, token validity).",
+   "Existing connected apps keep working and can still be installed in new orgs via package."
+  ],
+  "sources": [
+   {
+    "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+    "quote": "Salesforce is disabling the ability for customers to create connected apps."
+   },
+   {
+    "url": "https://developer.salesforce.com/blogs/2025/01/secure-your-org-with-external-client-apps",
+    "quote": "it can be used by any other org without installation. ECAs flip this model"
+   },
+   {
+    "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+    "quote": "Only packaged apps can be deployed to other orgs."
+   }
+  ],
+  "uncertain": "Not confirmed from official docs whether an unlisted 2GP managed package containing an ECA can be installed by external orgs without passing AppExchange security review (believed yes; review believed only for listing). Also unconfirmed whether Support still grants connected-app creation for ISVs. Difficulty could be 'very_hard' if security review turns out to be required.",
+  "slug": "salesforce",
+  "gate_required": true,
+  "production_bucket": 2
+ },
+ {
+  "app": "LinkedIn",
+  "difficulty": "easy",
+  "production_time": "minutes (open permissions); weeks+ for partner APIs",
+  "required_gate": "none for open permissions (OpenID Connect profile/email, w_member_social); partner program approval for Marketing/Community Management, Sales (SNAP), Talent APIs",
+  "optional_listing": "none (LinkedIn partner directories only for approved partners)",
+  "paid_required": false,
+  "key_facts": [
+   "Open Permissions are self-serve via Developer Portal > Products tab: 'Sign in with LinkedIn using OpenID Connect' (profile, email) and 'Share on LinkedIn' (w_member_social).",
+   "Most other permissions (Advertising, Community Management, SNAP, Talent) require explicit LinkedIn approval; Compliance is closed.",
+   "Community Management API requires an access request form reviewed and vetted by LinkedIn.",
+   "Creating an app requires associating it with a LinkedIn company Page."
+  ],
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "quote": "Open Permissions are the only permissions that are available to all developers without special approval."
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+    "quote": "Most permissions and partner programs require explicit approval from LinkedIn."
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+    "quote": "every developer must complete an access request form(s) which LinkedIn will review and vet"
+   }
+  ],
+  "uncertain": "Company Page association requirement not quoted from official docs here. Difficulty is 'hard'/'very_hard' if the integration needs anything beyond profile/email/w_member_social (e.g. reading posts, company pages).",
+  "slug": "linkedin",
+  "gate_required": false,
+  "production_bucket": 0,
+  "adjudication": "Scored for the open permissions an agent typically uses (profile, email, posting); partner APIs are a separate, much harder path."
+ },
+ {
+  "app": "QuickBooks Online (Intuit)",
+  "difficulty": "hard",
+  "production_time": "days to ~1-2 weeks",
+  "required_gate": "App Assessment Questionnaire (compliance) approval to unlock production keys",
+  "optional_listing": "QuickBooks App Store (Intuit App Partner Program)",
+  "paid_required": false,
+  "key_facts": [
+   "Development keys only connect to sandbox companies; production Client ID/Secret are hidden until the App Assessment Questionnaire is approved.",
+   "Before the questionnaire: fill in app details incl. End User License Agreement and Privacy Policy URLs and regulated-industry selection.",
+   "After approval the app is live for any QuickBooks Online company via its connect URL; App Store listing is optional.",
+   "Assessment can restrict scope of approval (community reports of approvals with write access off).",
+   "Intuit App Partner Program (Builder tier free; paid tiers relate to API usage) available to partners in US, UK, AU, CA."
+  ],
+  "sources": [
+   {
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+    "quote": "The switch appears only after the App Assessment Questionnaire is approved."
+   },
+   {
+    "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app",
+    "quote": "If you want to use your app privately, it's now live and functional."
+   },
+   {
+    "url": "https://help.developer.intuit.com/s/question/0D5TR00001VKWtT0AX/i-am-looking-for-production-keys-for-connecting-an-app-to-our-quick-books-production-environment-but-it-is-asking-a-number-of-questions-before-unmasking-the-keys-how-do-we-get-the-keys",
+    "quote": "You can only access Production keys (Client ID & Client Secret) after completing the mandatory App Assessment Questionnaire"
+   }
+  ],
+  "uncertain": "Review turnaround not stated in official docs fetched (Intuit help FAQ page failed to render). Builder-tier free / CorePlus metering details not verified this session. Could be 'moderate' if turnaround is consistently <1 week.",
+  "slug": "quickbooks",
+  "gate_required": true,
+  "production_bucket": 2
+ },
+ {
+  "app": "Zoom",
+  "difficulty": "hard",
+  "production_time": "1-4 weeks",
+  "required_gate": "Zoom Marketplace app review (required even for Published-Unlisted apps)",
+  "optional_listing": "Zoom App Marketplace public listing (Published-Listed vs Published-Unlisted)",
+  "paid_required": false,
+  "key_facts": [
+   "Unpublished apps work only for users in the developer's own Zoom account.",
+   "Beta apps: sharing the authorization URL externally requires Zoom approval, is limited to a limited number of external users, for 4 weeks (two 4-week extensions possible).",
+   "Published (Unlisted) apps reach all external Zoom users via direct install link but still go through app review and need full metadata.",
+   "Published (Listed) apps go through a 'rigorous quality and security review'."
+  ],
+  "sources": [
+   {
+    "url": "https://developers.zoom.us/docs/build-flow/before-you-build/",
+    "quote": "The app will fail app review if it doesn't have the required meta data."
+   },
+   {
+    "url": "https://developers.zoom.us/docs/build-flow/before-you-build/",
+    "quote": "Unlisted apps can still be installed by anyone who has the direct installation link"
+   },
+   {
+    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/",
+    "quote": "You must get approval from Zoom to share the authorization URL outside your account."
+   }
+  ],
+  "uncertain": "Typical review turnaround not verified from official docs.",
+  "slug": "zoom",
+  "gate_required": true,
+  "production_bucket": 2
+ },
+ {
+  "app": "HubSpot",
+  "difficulty": "hard",
+  "production_time": "2-6 weeks (Marketplace listing review)",
+  "required_gate": "HubSpot Marketplace listing approval (Ecosystem Quality review) to lift the 25-install cap",
+  "optional_listing": "none separate - the Marketplace listing is itself the gate",
+  "paid_required": false,
+  "key_facts": [
+   "Legacy public apps can no longer be created as of June 23, 2026; new apps use the Developer Platform with 'marketplace' or allowlisted distribution.",
+   "Marketplace-distribution apps are capped at 25 installs until reviewed by HubSpot's Ecosystem Quality team and listed.",
+   "Listing requires at least three active unique installs from unaffiliated production accounts (achievable within the 25 cap).",
+   "Unreviewed apps show an 'unverified' warning and users must type 'I accept the risk'; domain verification (DNS TXT) softens the banner but doesn't remove the not-reviewed notice."
+  ],
+  "sources": [
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+    "quote": "Until your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, you'll be limited to 25 installs."
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+    "quote": "As of June 23, 2026, legacy public apps can no longer be created."
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+    "quote": "your app must have at least three active, unique installs."
+   }
+  ],
+  "uncertain": "Review turnaround not verified. Existing legacy public apps created before the cutoff may still have no install cap.",
+  "slug": "hubspot",
+  "gate_required": true,
+  "production_bucket": 3
+ },
+ {
+  "app": "Notion",
+  "difficulty": "easy",
+  "production_time": "minutes",
+  "required_gate": "none",
+  "optional_listing": "Notion Marketplace / integrations gallery",
+  "paid_required": false,
+  "key_facts": [
+   "Create a public (OAuth) integration with installation scope 'Any workspace'; authorization works as soon as client credentials and redirect URI are configured.",
+   "Marketplace listing is optional and reviewed by Notion; integrations limited to selected workspaces aren't eligible to list.",
+   "Public integrations require company/contact info such as privacy policy and terms URLs in settings."
+  ],
+  "sources": [
+   {
+    "url": "https://developers.notion.com/guides/authorization/overview",
+    "quote": "Marketplace submission or review is not required."
+   },
+   {
+    "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+    "quote": "Listing on the Marketplace is optional and helps your connection reach a wider audience."
+   }
+  ],
+  "uncertain": "Required privacy/terms fields not quoted from fetched docs.",
+  "slug": "notion",
+  "gate_required": false,
+  "production_bucket": 0
+ },
+ {
+  "app": "X (Twitter)",
+  "difficulty": "very_hard",
+  "production_time": "minutes (self-serve) once credits are purchased",
+  "required_gate": "none (no review), but prepaid pay-per-use API credits are required",
+  "optional_listing": "none",
+  "paid_required": true,
+  "key_facts": [
+   "Self-serve: sign in at console.x.com, accept Developer Agreement, describe use case, create app; no approval step documented.",
+   "X API v2 is pay-per-usage: credits purchased upfront in the Developer Console and deducted per request (e.g. post create $0.015, post read $0.005/resource, user read $0.010/resource).",
+   "No free tier described; promotional credits only (e.g. $20 after saving a card and first purchase).",
+   "OAuth 2.0 is required for new apps; OAuth 1.0a is disabled for newly created apps.",
+   "Pay-per-usage capped at 3 million Post reads per monthly billing cycle; above that Enterprise."
+  ],
+  "sources": [
+   {
+    "url": "https://docs.x.com/x-api/getting-started/pricing",
+    "quote": "Purchase credits upfront in the Developer Console."
+   },
+   {
+    "url": "https://docs.x.com/x-api/getting-started/about-x-api",
+    "quote": "X API v2 uses pay-per-usage pricing"
+   },
+   {
+    "url": "https://docs.x.com/x-api/getting-started/getting-access",
+    "quote": "OAuth 1.0a is disabled for newly created apps."
+   }
+  ],
+  "uncertain": "Rated very_hard purely because payment is mandatory per the rubric; operationally it is self-serve with no review (would be 'easy' ignoring cost).",
+  "slug": "x-twitter",
+  "gate_required": false,
+  "production_bucket": 0,
+  "adjudication": "No review gate; difficulty comes from mandatory prepaid credits."
+ }
+]

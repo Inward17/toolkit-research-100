@@ -1,0 +1,225 @@
+{
+ "app": "HubSpot",
+ "website": "https://www.hubspot.com",
+ "summary": "Moderate difficulty because you must create a developer account, register an app, configure required scopes, and handle token exchanges properly before real users can connect.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "30-60 min",
+  "first_connection": "same day",
+  "production": "dependent on review or app distribution setup",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://developers.hubspot.com/",
+ "authorize_url": "https://app.hubspot.com/oauth/authorize",
+ "token_url": "https://api.hubapi.com/oauth/v1/token",
+ "stages": [
+  {
+   "title": "Create a new app",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Create a new app under your developer portal to get your client ID and client secret."
+   ],
+   "src": "S4",
+   "quote": "Create a new app. After creating the app, you’ll be able to find the app’s client ID and client secret on the Auth page of your app settings",
+   "check": "verified"
+  },
+  {
+   "title": "Configure scopes",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to Development in your HubSpot account",
+    "Click Projects and select the name of the project configured with OAuth authentication",
+    "Click the UID of your app under Project Components",
+    "Click the Auth tab and review your app's required, conditionally required, and optional scopes"
+   ],
+   "src": "S4",
+   "quote": "In your HubSpot account, navigate to Development. In the left sidebar menu, click Projects. Click the name of the project configured with OAuth authentication. Under Project Components, click the UID of your app. Click the Auth tab",
+   "check": "verified"
+  },
+  {
+   "title": "Build the authorization URL",
+   "who": "agent",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct the authorization URL using client_id, scope, and redirect_uri query parameters."
+   ],
+   "src": "S4",
+   "quote": "The following query parameters are required when building an authorization URL for your app: client_id, redirect_uri, scope",
+   "check": "verified"
+  },
+  {
+   "title": "Run a first test connection",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Send a user to the authorization URL, grant access, and handle the redirect containing the code parameter."
+   ],
+   "src": "S4",
+   "quote": "Send users installing your app to the authorization URL, where they’ll be presented with a screen that allows them to select their account and grant access to your integration.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Client ID",
+   "needed_for": "first_connection",
+   "src": "S4",
+   "quote": "An ID that serves as a unique identifier for your app.",
+   "check": "verified"
+  },
+  {
+   "item": "Client secret",
+   "needed_for": "first_connection",
+   "src": "S4",
+   "quote": "Your app’s client secret will be used in step 4 below, after the user is redirected back to your app",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S4",
+   "quote": "The URL visitors will be redirected to after granting access to your app.",
+   "check": "verified"
+  }
+ ],
+ "gates": [],
+ "blockers": [
+  {
+   "issue": "App does not show up as a Connected App in a user's account",
+   "how_to_proceed": "Make sure you generate the refresh token and initial access token using the code returned from the installation redirect.",
+   "src": "S2",
+   "quote": "It turns out that an App won’t show up in your integrations until a request for auth/refresh tokens is made using the code returned from the installation redirect.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "For security reasons, the redirect URI must use https in production, though http can be used when testing using localhost, and IP addresses are not supported.",
+   "src": "S4",
+   "quote": "For security reasons, this URL must use https in production. (When testing using localhost, http can be used.) You also must use a domain, as IP addresses are not supported.",
+   "check": "verified"
+  },
+  {
+   "text": "Any scopes checked off in app settings are treated as required, and omitting them from the authorization request parameter will cause an error.",
+   "src": "S4",
+   "quote": "Any scopes that you’ve checked off in your app’s _Auth_ settings will be treated as required, and you’ll need to include them in this parameter or the authorization page will display an error.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "crm.lists.read",
+   "note": "Allows fetching contact lists from a HubSpot account",
+   "src": "S3",
+   "quote": "we are only going to require a single scope `crm.lists.read` so we can fetch contact lists from a HubSpot account",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Build the authorization URL with appropriate query parameters",
+  "Prepare scope lists and redirect configurations",
+  "Draft config files such as app-hsmeta.json"
+ ],
+ "you_must": [
+  "Create the app in the HubSpot developer portal",
+  "Accept terms and configure authentication settings",
+  "Perform the initial manual test connection flow"
+ ],
+ "uncertain": [
+  "Exact production review timelines and verification processes for public marketplace apps versus private apps without further official documentation."
+ ],
+ "slug": "hubspot",
+ "query": "HubSpot",
+ "generated_at": "2026-12-04T18:26:57+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 40.6,
+  "searches": [
+   "HubSpot OAuth app create client ID redirect URI developer documentation",
+   "HubSpot OAuth app review approval verification publish production",
+   "HubSpot OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "hubspot",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developers.hubspot.com/",
+   "status": 200,
+   "final_url": "https://developers.hubspot.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://app.hubspot.com/oauth/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://app.hubspot.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 11,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://community.hubspot.com/t/verification-process-for-making-oauth-app-public/90758",
+   "title": "Verification process for making oauth app public - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://community.hubspot.com/t/creating-and-integrating-a-private-app-via-oauth-for-webhooks-not-showing-up-in-connected-apps/13475",
+   "title": "Creating and integrating a private app via OAuth (for webhooks). Not showing up in Connected Apps - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.hubspot.com/blog/the-scalable-way-to-implement-hubspot-oauth-in-public-apps",
+   "title": "The Scalable Way to Implement HubSpot OAuth in Public Apps",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "title": "Working with OAuth - HubSpot docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://nango.dev/blog/hubspot-oauth-bad-refresh-token/",
+   "title": "HubSpot OAuth BAD_REFRESH_TOKEN — What it means & how to fix it | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "app": "Salesforce",
+ "website": "https://www.salesforce.com",
+ "summary": "Salesforce OAuth integration setup is easy because any user can connect with self-serve configuration of an external client app in Salesforce Setup with no marketplace review required.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://help.salesforce.com",
+ "authorize_url": "https://login.salesforce.com/services/oauth2/authorize",
+ "token_url": "https://login.salesforce.com/services/oauth2/token",
+ "stages": [
+  {
+   "title": "Create External Client App",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Create your external client app, and complete its basic information."
+   ],
+   "src": "S1",
+   "quote": "Create your external client app, and complete its basic information.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth Settings",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "In the OAuth Settings area of the page, select Enable OAuth.",
+    "Enter the callback URL (endpoint) that Salesforce calls back to your application during OAuth.",
+    "Select the OAuth scopes to apply to the external client app."
+   ],
+   "src": "S1",
+   "quote": "In the OAuth Settings area of the page, select Enable OAuth.",
+   "check": "verified"
+  },
+  {
+   "title": "Manage OAuth Access Policies",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "From Setup, enter Connected Apps in the Quick Find box, then select Manage Connected Apps.",
+    "Click Edit next to the connected app that you are configuring access for.",
+    "Under OAuth Policies, click the Permitted Users dropdown menu and select one of the following options."
+   ],
+   "src": "S3",
+   "quote": "From Setup, enter Connected Apps in the Quick Find box, then select Manage Connected Apps.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Callback URL",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "Enter the callback URL (endpoint) that Salesforce calls back to your application during OAuth.",
+   "check": "verified"
+  }
+ ],
+ "gates": [],
+ "blockers": [
+  {
+   "issue": "Refreshing tokens getting expired access/refresh token errors due to access grant limits per application",
+   "how_to_proceed": "Be aware that applications have limits on active access grants and older refresh tokens may be revoked.",
+   "src": "S6",
+   "quote": "I believe this issue is that you can only have 5 access grants per applications. After this it starts revoking refresh tokens from the oldest one.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "The Callback URL field has a limit of 2000 characters, cumulatively. Separate multiple callback URLs with line breaks.",
+   "src": "S1",
+   "quote": "The Callback URL field has a limit of 2000 characters, cumulatively. Separate multiple callback URLs with line breaks.",
+   "check": "verified"
+  },
+  {
+   "text": "Salesforce requires a 30-day limit to the idle refresh token TTL (time-to-live).",
+   "src": "S1",
+   "quote": "Salesforce requires a 30-day limit to the idle refresh token TTL (time-to-live).",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "openid",
+   "note": "Allow access to your unique identifier",
+   "src": "S1",
+   "quote": "Allow access to your unique identifier (openid)",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Prepare scope lists",
+  "Run a test connection"
+ ],
+ "you_must": [
+  "Configure external client app settings in Salesforce Setup",
+  "Manage OAuth access policies"
+ ],
+ "uncertain": [
+  "Exact official review times for public AppExchange listings if not using self-install orgs"
+ ],
+ "slug": "salesforce",
+ "query": "Salesforce",
+ "generated_at": "2026-12-04T18:50:42+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 111.9,
+  "searches": [
+   "Salesforce OAuth app create client ID redirect URI developer documentation",
+   "Salesforce OAuth app review approval verification publish production",
+   "Salesforce OAuth scopes access token expiry refresh token",
+   "Salesforce app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Salesforce OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "salesforce",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "same day",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "summary",
+   "from": "Salesforce OAuth integration setup is moderate because it requires configuring an external client app or connected app in Salesforce Setup and managing OAuth scopes and access policies.",
+   "to": "Salesforce OAuth integration setup is easy because any user can connect with self-serve configuration of an external client app in Salesforce Setup with no marketplace review required.",
+   "why": "Marketplace listings are optional for self-install/external client apps, making this a self-serve integration without an external review gate.",
+   "src": "S1",
+   "quote": "Create your external client app, and complete its basic information."
+  },
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "No required reviews or external gates exist for connecting an external client app beyond standard self-serve Salesforce Setup config.",
+   "src": "S1",
+   "quote": "Available in: Professional, Performance, Unlimited, and Developer Editions"
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://help.salesforce.com",
+   "status": 200,
+   "final_url": "https://help.salesforce.com/s/?language=en_US",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.salesforce.com/services/oauth2/authorize",
+   "status": 400,
+   "result": "pass",
+   "detail": "HTTP 400 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.salesforce.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://login.salesforce.com/services/oauth2/token matches the guide",
+   "scopes_supported": [
+    "cdp_ingest_api",
+    "custom_permissions",
+    "cdp_segment_api",
+    "content",
+    "cdp_api",
+    "chatbot_api",
+    "cdp_identityresolution_api",
+    "interaction_api",
+    "wave_api",
+    "web",
+    "cdp_calculated_insight_api",
+    "einstein_gpt_api",
+    "offline_access",
+    "id",
+    "api",
+    "data_cloud_user_claims",
+    "eclair_api",
+    "email",
+    "pardot_api",
+    "lightning"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 8,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.configure_external_client_app_oauth_settings.htm&type=5",
+   "title": "Configure the External Client App OAuth Settings | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developer.salesforce.com/docs/revenue/placeorder-rest-api/guide/intro-oauth-and-connected-apps.html",
+   "title": "Authorization Through External Client Apps or Connected Apps and OAuth 2.0 | Place Order REST API Developer Guide | Salesforce Developers",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.connected_app_manage_oauth.htm&type=5",
+   "title": "Manage OAuth Access Policies for a Connected App | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=remoteaccess_oauth_web_server_flow.htm&type=5",
+   "title": "OAuth 2.0 Web Server Flow for Web App Integration | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&type=5",
+   "title": "OAuth 2.0 Client Credentials Flow for Server-to-Server Integration | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/10455031/salesforce-refresh-token-oauth",
+   "title": "Salesforce Refresh Token OAuth - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S7",
+   "url": "https://dev.to/xkit/when-do-salesforce-access-tokens-expire-1ih9?comments_sort=oldest",
+   "title": "When do Salesforce access tokens expire? - DEV Community",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

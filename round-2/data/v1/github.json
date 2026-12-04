@@ -1,0 +1,237 @@
+{
+ "app": "GitHub",
+ "website": "https://github.com",
+ "summary": "GitHub OAuth app setup is easy and self-serve for basic usage, though organization-level permissions may require owner review and publisher verification is needed for paid marketplace apps.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "varies",
+  "wait_reason": "publisher verification or organization owner approval if restrictions apply"
+ },
+ "developer_portal": "https://github.com",
+ "authorize_url": "none",
+ "token_url": "none",
+ "stages": [
+  {
+   "title": "Access Organization Settings for Verification",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "In the upper-right corner of GitHub, click your profile picture, then click Organizations.",
+    "Select an organization by clicking it.",
+    "Under your organization name, click Settings."
+   ],
+   "src": "S4",
+   "quote": "1. In the upper-right corner of GitHub, click your profile picture, then click Organizations. 2. Select an organization by clicking it. 3. Under your organization name, click Settings.",
+   "check": "verified"
+  },
+  {
+   "title": "Navigate to Publisher Verification",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "At the bottom of the left sidebar, click Developer settings.",
+    "Under Developer settings, click Publisher Verification."
+   ],
+   "src": "S4",
+   "quote": "4. At the bottom of the left sidebar, click Developer settings. 5. Under \"Developer settings\", click Publisher Verification.",
+   "check": "verified"
+  },
+  {
+   "title": "Complete Publisher Verification Checklist",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Ensure that your basic profile information is present and accurate and include the best email address for support and updates from GitHub.",
+    "Ensure that Two-factor authentication is enabled for your organization.",
+    "Submit a verified domain and ensure that a Verified badge displays on your organization's profile page.",
+    "Click Request Verification."
+   ],
+   "src": "S4",
+   "quote": "Ensure that your basic profile information is present and accurate. Also, make sure that you've enabled two-factor authentication for your organization.",
+   "check": "verified"
+  },
+  {
+   "title": "Review Authorized OAuth Apps",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "In the upper-right corner of any page on GitHub, click your profile picture, then click Settings.",
+    "In the Integrations section of the sidebar, click Applications.",
+    "Click the Authorized OAuth Apps tab."
+   ],
+   "src": "S2",
+   "quote": "1. In the upper-right corner of any page on GitHub, click your profile picture, then click Settings. 2. In the \"Integrations\" section of the sidebar, click Applications. 3. Click the Authorized OAuth Apps tab.",
+   "check": "verified"
+  },
+  {
+   "title": "Request Organization Approval for OAuth Apps",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Navigate to Organization Settings.",
+    "In the Third-party Access section of the sidebar, click OAuth app policy.",
+    "Next to the application you'd like to approve, click Review.",
+    "Click Grant access."
+   ],
+   "src": "S3",
+   "quote": "4. In the \"Third-party Access\" section of the sidebar, click OAuth app policy. 5. Next to the application you'd like to approve, click Review. 6. After you review the information about the requested application, click Grant access.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Two-factor authentication enabled for your organization",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "Ensure that two-factor authentication is enabled for your organization.",
+   "check": "verified"
+  },
+  {
+   "item": "Verified domain",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "Submit a verified domain and ensure that a \"Verified\" badge displays on your organization's profile page.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Organization Approval",
+   "trigger": "OAuth app access restrictions are enabled when accessing organization resources",
+   "wait": "dependent on organization owner review",
+   "what_they_check": "information about the requested application",
+   "src": "S3",
+   "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators must request approval from an organization owner before they can authorize an OAuth app",
+   "check": "verified"
+  },
+  {
+   "name": "Publisher Verification",
+   "trigger": "To offer paid plans for your app or to include a marketplace badge in your app listing",
+   "wait": "not stated",
+   "what_they_check": "basic profile information, support email, two-factor authentication, and verified domain",
+   "src": "S4",
+   "quote": "To offer paid plans for your app or to include a marketplace badge in your app listing, you must complete the publisher verification process for your organization.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "App owned by a personal account when trying to offer paid plans",
+   "how_to_proceed": "Transfer the ownership of the app to an organization.",
+   "src": "S4",
+   "quote": "If your app is currently owned by a personal account, you'll need to transfer the ownership of the app to an organization.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year.",
+   "src": "S6",
+   "quote": "GitHub will automatically revoke an OAuth token or personal access token when the token hasn't been used in one year.",
+   "check": "verified"
+  },
+  {
+   "text": "An OAuth token does not expire until the person who authorized the OAuth App revokes the token.",
+   "src": "S6",
+   "quote": "An OAuth token does not expire until the person who authorized the OAuth App revokes the token.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [],
+ "agent_can": [
+  "Draft review answers and documentation",
+  "Prepare configuration parameters"
+ ],
+ "you_must": [
+  "Enable two-factor authentication for your organization",
+  "Submit a verified domain",
+  "Click Request Verification",
+  "Grant access as an organization owner"
+ ],
+ "uncertain": [
+  "Exact authorization and token URLs",
+  "Specific list of all available OAuth scopes and their exact descriptions",
+  "Exact review duration times for publisher verification"
+ ],
+ "slug": "github",
+ "query": "GitHub",
+ "generated_at": "2026-12-04T18:20:58+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 50.8,
+  "searches": [
+   "GitHub OAuth app create client ID redirect URI developer documentation",
+   "GitHub OAuth app review approval verification publish production",
+   "GitHub OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "github",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://github.com",
+   "status": 200,
+   "final_url": "https://github.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": ":///.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 12,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S2",
+   "url": "https://docs.github.com/en/enterprise-server@3.23/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+   "title": "Reviewing your authorized OAuth apps - GitHub Enterprise Server 3.23 Docs",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization",
+   "title": "Approving OAuth apps for your organization - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+   "title": "Applying for publisher verification for your organization - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/26902600/whats-the-lifetime-of-github-oauth-api-access-token",
+   "title": "whats the lifetime of Github OAuth API access token - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "app": "Discord",
+ "website": "https://discord.com",
+ "summary": "Integrating Discord OAuth is easy because app registration and basic code exchange are self-serve, and users outside the developer's organization can connect with no listing review required.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://discord.com/developers/applications",
+ "authorize_url": "https://discord.com/oauth2/authorize",
+ "token_url": "https://api.discord.com/api/oauth2/token",
+ "stages": [
+  {
+   "title": "Register Developer Application",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Open the Developer Portal and select your application",
+    "Retrieve your client ID and client secret"
+   ],
+   "src": "S2",
+   "quote": "The first step in implementing OAuth2 is registering a developer application and retrieving your client ID and client secret.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URI",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Open the Developer Portal and select your application",
+    "Go to the OAuth2 section in the left sidebar",
+    "Under Redirects, add the URL on your site that will handle the OAuth2 callback",
+    "Save your changes"
+   ],
+   "src": "S6",
+   "quote": "1. Open the Developer Portal and select your application\n2. Go to the OAuth2 section in the left sidebar\n3. Under Redirects, add the URL on your site that will handle the OAuth2 callback (e.g., https://yoursite.com/auth/discord/callback)\n4. Save your changes",
+   "check": "verified"
+  },
+  {
+   "title": "Run First Test Connection",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct the authorization URL with your client ID, redirect URI, and scopes",
+    "Redirect the user to Discord to authorize the application",
+    "Handle the callback and exchange the authorization code for tokens server-side"
+   ],
+   "src": "S6",
+   "quote": "The flow is built on standard OAuth2. You redirect the player to Discord to authorize your application, Discord sends them back to your site with a code, and you exchange that code for the player’s Discord user ID.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Client ID",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "registering a developer application and retrieving your client ID and client secret",
+   "check": "verified"
+  },
+  {
+   "item": "Client Secret",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "registering a developer application and retrieving your client ID and client secret",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI allowlist",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "A redirect URI added to the OAuth2 redirect URI allowlist in the Developer Portal",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Scope Approval",
+   "trigger": "Requesting certain restricted scopes",
+   "wait": "days to weeks",
+   "what_they_check": "Justification for restricted scopes",
+   "required": false,
+   "src": "S2",
+   "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Using non-HTTPS redirect URIs in production",
+   "how_to_proceed": "Ensure all production redirect URIs use HTTPS.",
+   "src": "S6",
+   "quote": "HTTP redirect URIs are not permitted in production.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "The access token returned during linking expires after 7 days (expires_in: 604800).",
+   "src": "S6",
+   "quote": "The access token returned during linking expires after 7 days (expires_in: 604800).",
+   "check": "verified"
+  },
+  {
+   "text": "Every authorization response that Discord redirects to your redirect_uri includes an iss parameter set to https://discord.com.",
+   "src": "S2",
+   "quote": "Every authorization response that Discord redirects to your redirect_uri includes an iss parameter set to https://discord.com.",
+   "check": "verified"
+  },
+  {
+   "text": "The token and token revocation URLs will only accept a content type of application/x-www-form-urlencoded.",
+   "src": "S2",
+   "quote": "In accordance with the relevant RFCs, the token and token revocation URLs will only accept a content type of application/x-www-form-urlencoded.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "identify",
+   "note": "Allows /users/@me without email",
+   "src": "S1",
+   "quote": "Identify: identify\n\nAllows /users/@me without email",
+   "check": "verified"
+  },
+  {
+   "scope": "email",
+   "note": "Enables /users/@me to return an email",
+   "src": "S1",
+   "quote": "Email: email\n\nEnables /users/@me to return an email",
+   "check": "verified"
+  },
+  {
+   "scope": "guilds",
+   "note": "Allows /users/@me/guilds to return basic information about all of a user's guilds",
+   "src": "S1",
+   "quote": "Guilds: guilds\n\nAllows /users/@me/guilds to return basic information about all of a user's guilds",
+   "check": "verified"
+  },
+  {
+   "scope": "bot",
+   "note": "For oauth2 bots, this puts the bot in the user's selected guild by default",
+   "src": "S1",
+   "quote": "Bot: bot\n\nFor oauth2 bots, this puts the bot in the user's selected guild by default",
+   "check": "verified"
+  },
+  {
+   "scope": "connections",
+   "note": "Allows /users/@me/connections to return linked third-party accounts",
+   "src": "S1",
+   "quote": "Connections: connections\n\nAllows /users/@me/connections to return linked third-party accounts",
+   "check": "verified"
+  },
+  {
+   "scope": "dm_channels.read",
+   "note": "Allows your app to see information about the user's DMs and group DMs - requires Discord approval",
+   "src": "S1",
+   "quote": "DMChannelsRead: dm_channels.read\n\nAllows your app to see information about the user's DMs and group DMs - requires Discord approval",
+   "check": "verified"
+  },
+  {
+   "scope": "voice",
+   "note": "Allows your app to connect to voice on user's behalf and see all the voice members - requires Discord approval",
+   "src": "S1",
+   "quote": "Voice: voice\n\nAllows your app to connect to voice on user's behalf and see all the voice members - requires Discord approval",
+   "check": "verified"
+  },
+  {
+   "scope": "webhook.incoming",
+   "note": "This generates a webhook that is returned in the oauth token response for authorization code grants",
+   "src": "S1",
+   "quote": "WebhookIncoming: webhook.incoming\n\nThis generates a webhook that is returned in the oauth token response for authorization code grants",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Prepare scope lists and justifications",
+  "Draft config parameters like client ID and redirect URIs",
+  "Run a test connection using the generated auth flow"
+ ],
+ "you_must": [
+  "Sign in to the Discord Developer Portal",
+  "Create the application and obtain the client secret",
+  "Configure the redirect URI allowlist in the Developer Portal"
+ ],
+ "uncertain": [
+  "Exact review duration numbers for restricted scope approvals",
+  "Specific verification form questions outside of general team transfer rules"
+ ],
+ "slug": "discord",
+ "query": "Discord",
+ "generated_at": "2026-12-04T19:14:14+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 59.3,
+  "searches": [
+   "Discord OAuth app create client ID redirect URI developer documentation",
+   "Discord OAuth app review approval verification publish production",
+   "Discord OAuth scopes access token expiry refresh token",
+   "Discord app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Discord OAuth scopes that require verification security assessment or partner approval",
+   "Discord developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Discord OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "discord",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "Discord review for specific scopes or verified app features"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "Marketplace listings and basic user connections are self-serve without a required review gate for standard scopes, matching the 'easy' difficulty definition.",
+   "src": "S6",
+   "quote": "The flow is built on standard OAuth2. You redirect the player to Discord to authorize your application, Discord sends them back to your site with a code, and you exchange that code for the player’s Discord user ID."
+  },
+  {
+   "field": "time.production",
+   "from": "2-6 weeks",
+   "to": "same day",
+   "why": "Fix inconsistent production timeline since marketplace listings and basic auth do not require a mandatory review gate, allowing same-day production deployment.",
+   "src": "S6",
+   "quote": "The flow is built on standard OAuth2. You redirect the player to Discord to authorize your application, Discord sends them back to your site with a code, and you exchange that code for the player’s Discord user ID."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "Discord review for specific scopes or verified app features",
+   "to": "none",
+   "why": "Remove wait reason inconsistency since standard production deployment has no mandatory review gate.",
+   "src": "S6",
+   "quote": "The flow is built on standard OAuth2. You redirect the player to Discord to authorize your application, Discord sends them back to your site with a code, and you exchange that code for the player’s Discord user ID."
+  },
+  {
+   "field": "gates",
+   "from": "[{\"name\": \"Scope Approval\", \"trigger\": \"Requesting certain scopes that require approval from Discord\", \"wait\": \"days to weeks\", \"what_they_check\": \"Justification for restricted scopes\", \"src\": \"S2\", \"quote\": \"Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow.\"}]",
+   "to": "[{\"name\": \"Scope Approval\", \"trigger\": \"Requesting certain restricted scopes\", \"wait\": \"days to weeks\", \"what_they_check\": \"Justification for restricted scopes\", \"required\": false, \"src\": \"S2\", \"quote\": \"Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow.\"}]",
+   "why": "Added required: false to the gate because standard core scopes (like identify, guilds) do not require a listing review, making optional scope reviews non-blocking for basic production setups.",
+   "src": "S2",
+   "quote": "Some scopes require approval from Discord to use. Requesting them from a user without approval from Discord may cause errors or undocumented behavior in the OAuth2 flow."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://discord.com/developers/applications",
+   "status": 200,
+   "final_url": "https://discord.com/developers/applications",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://discord.com/oauth2/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://discord.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://discord.com/api/oauth2/token (differs from the guide's token URL: check it)",
+   "scopes_supported": [],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 19,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://discord-api-types.dev/api/discord-api-types-v9/enum/OAuth2Scopes",
+   "title": "OAuth2Scopes | API | discord-api-types documentation",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://docs.discord.com/developers/topics/oauth2",
+   "title": "OAuth2 - Documentation - Discord",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://support-dev.discord.com/hc/en-us/articles/26576097154199-What-are-Verified-and-Unverified-Activities",
+   "title": "What are Verified and Unverified Activities? – Developers",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://support-dev.discord.com/hc/en-us/articles/43187479884951-Self-Serve-Verified-Ownership-Transfers",
+   "title": "Self Serve Verified Ownership Transfers – Developers",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://docs.discord.com/developers/discord-social-sdk/core-concepts/oauth2-scopes",
+   "title": "OAuth2 Scopes for the Social SDK - Documentation - Discord",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-web",
+   "title": "Account Linking on Web - Documentation - Discord",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/37625567/discord-oauth2-redirect-uri-how-to",
+   "title": "oauth 2.0 - Discord OAuth2 redirect URI how-to - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

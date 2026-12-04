@@ -1,0 +1,276 @@
+{
+ "app": "QuickBooks",
+ "website": "https://developer.intuit.com",
+ "summary": "QuickBooks setup is moderate difficulty because it requires creating an app, configuring scopes, and completing an app assessment questionnaire before production API access is granted.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "3-5 business days",
+  "wait_reason": "App assessment questionnaire review by Intuit Developer Support"
+ },
+ "developer_portal": "https://developer.intuit.com/dashboard",
+ "authorize_url": "https://appcenter.intuit.com/connect/oauth2",
+ "token_url": "https://oauth.platform.intuit.com/oauth2/v1/tokens/bearer",
+ "stages": [
+  {
+   "title": "Create your app on the Intuit Developer Portal",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign in to your developer account on the Intuit Developer Portal",
+    "Create an app that configures the Accounting, and optionally the Payments, data source",
+    "Select the QuickBooks Online Accounting scope"
+   ],
+   "src": "S3",
+   "quote": "Create an Intuit Developer account or sign on to your existing account. Create an app if you haven’t already done so that configures the Accounting, and optionally the Payments, data source.",
+   "check": "verified"
+  },
+  {
+   "title": "Get your app's credentials",
+   "who": "you",
+   "duration": "2 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Development section and select Keys & OAuth to get your credentials for sandbox testing",
+    "Go to the Production section and select Keys & OAuth to get your credentials for a live, in-production app"
+   ],
+   "src": "S1",
+   "quote": "If you're implementing authorization for a live, in-production app, go to the Production section and select Keys & OAuth to get your credentials. If you're implementing authorization for testing with a sandbox company, go to the Development section and select Keys & OAuth to get your credentials.",
+   "check": "verified"
+  },
+  {
+   "title": "Add your app's redirect URIs",
+   "who": "you",
+   "duration": "3 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to your app keys section",
+    "Add at least one redirect URI for your app"
+   ],
+   "src": "S1",
+   "quote": "Add at least one redirect URI for your app.",
+   "check": "verified"
+  },
+  {
+   "title": "Complete App Assessment questionnaire for production",
+   "who": "you",
+   "duration": "10-15 min",
+   "required_for": "production",
+   "steps": [
+    "Submit your app assessment questionnaire for QuickBooks Online production API access"
+   ],
+   "src": "S4",
+   "quote": "We received confirmation that our app assessment questionnaire for QuickBooks Online production API access was submitted.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Intuit Developer account",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "Create an Intuit Developer account or sign on to your existing account.",
+   "check": "verified"
+  },
+  {
+   "item": "App assessment questionnaire",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "app assessment questionnaire for QuickBooks Online production API access",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "App Assessment / Compliance review",
+   "trigger": "Required in order to obtain production credentials",
+   "wait": "3-5 business days",
+   "what_they_check": "Production API access assessment questionnaire approval",
+   "src": "S5",
+   "quote": "Before completing the App Assessment, your app will not have production credentials. Without production credentials, your app cannot connect to any production QBO companies. You will need to complete the App Assessment first in order to obtain production credentials.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Missing redirect URI configuration when attempting authorization in the OAuth2 Playground",
+   "how_to_proceed": "Use the link in the playground to set your redirect URI or navigate to your app keys section and set the Redirect URI to https://developer.intuit.com/v2/OAuth2Playground/RedirectUrl",
+   "src": "S3",
+   "quote": "One common issue people face when using the OAuth2 Playground is that their App does not have the proper redirect URI set.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "All refresh tokens now have a maximum validity period of five years.",
+   "src": "S6",
+   "quote": "For enhanced security, the maximum refresh token lifetime is now limited to five years.",
+   "check": "verified"
+  },
+  {
+   "text": "The redirect value must match the URI you listed in Step 7, including casing, http scheme, and trailing slash.",
+   "src": "S1",
+   "quote": "The redirect value must match the URI you listed in Step 7, including casing, http scheme, and trailing \"/.\"",
+   "check": "verified"
+  },
+  {
+   "text": "Without production credentials obtained via App Assessment, your app cannot connect to any production QBO companies.",
+   "src": "S5",
+   "quote": "Without production credentials, your app cannot connect to any production QBO companies. You will need to complete the App Assessment first in order to obtain production credentials.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "com.intuit.quickbooks.accounting",
+   "note": "QuickBooks Online Accounting scope",
+   "src": "S1",
+   "quote": "QuickBooks Online Accounting scope",
+   "check": "verified"
+  },
+  {
+   "scope": "openID",
+   "note": "Implement OpenID Connect in addition to others",
+   "src": "S1",
+   "quote": "openID scope",
+   "check": "unverified"
+  },
+  {
+   "scope": "com.intuit.quickbooks.payment",
+   "note": "Intuit Payments data source",
+   "src": "S1",
+   "quote": "com.intuit.quickbooks.payment",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find developer portal URLs",
+  "Prepare scope lists",
+  "Generate config parameters"
+ ],
+ "you_must": [
+  "Sign in to the Intuit Developer account",
+  "Create the app on the Intuit Developer Portal",
+  "Submit the app assessment questionnaire for production API access"
+ ],
+ "uncertain": [
+  "Exact pricing or fees associated with partner programs beyond general mentions",
+  "Detailed specific requirements for the 3-part marketplace review beyond general technical, security, and marketing descriptions"
+ ],
+ "slug": "quickbooks",
+ "query": "QuickBooks",
+ "generated_at": "2026-12-04T19:04:36+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 75.3,
+  "searches": [
+   "QuickBooks OAuth app create client ID redirect URI developer documentation",
+   "QuickBooks OAuth app review approval verification publish production",
+   "QuickBooks OAuth scopes access token expiry refresh token",
+   "QuickBooks app distribute to other users workspaces without marketplace listing unverified app limit",
+   "QuickBooks OAuth scopes that require verification security assessment or partner approval",
+   "QuickBooks developer changelog 2026 OAuth apps changes deprecation install limit",
+   "QuickBooks OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "quickbooks",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "3-5 business days",
+   "wait_reason": "App assessment questionnaire review by Intuit Developer Support"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.intuit.com/dashboard",
+   "status": 200,
+   "final_url": "https://accounts.intuit.com/app/sign-in?redirect_uri=https%3A%2F%2Fdeveloper.intuit.com%2Fdashboard&single_sign_on=false&app_group=ExternalDeveloperPortal&asset_alias=Intuit.devx.devx&partner_uid_button=google&appfabric=true",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://appcenter.intuit.com/connect/oauth2",
+   "status": 301,
+   "result": "pass",
+   "detail": "HTTP 301, redirects to appcenter.intuit.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://appcenter.intuit.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 13,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+   "title": "Set up OAuth 2.0 · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review",
+   "title": "What to expect during the app review process · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://help.developer.intuit.com/s/article/Configuring-the-Oauth-2-0-Playground-for-QuickBooks-Online",
+   "title": "Configuring the Oauth 2.0 Playground for QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://help.developer.intuit.com/s/question/0D5TR00001ZZFuG0AX/buildertier-app-assessment-review-timing-and-followup",
+   "title": "Builder-tier app assessment: review timing and follow-up?",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://help.developer.intuit.com/s/question/0D5TR00001WfHLQ0A3/production-connection-limit-for-an-unlisted-app-before-app-assessment",
+   "title": "Production connection limit for an unlisted app before App Assessment",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/release-notes/general-release-notes.html",
+   "title": "https://static.developer.intuit.com/output_html/qbo/docs/release-notes/general-release-notes.html",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://medium.com/intuitdev/upcoming-changes-to-apis-and-tools-that-may-impact-your-application-df4680ae3535",
+   "title": "Upcoming changes to APIs and tools that may impact your application | by Intuit Developer | Intuit Developer | Medium",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

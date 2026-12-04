@@ -1,0 +1,308 @@
+{
+ "app": "Dropbox",
+ "website": "https://www.dropbox.com",
+ "summary": "Setting up Dropbox OAuth requires registering an app in the Developer Console, selecting permissions, and choosing content access, which is moderately easy with self-serve configuration.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day for first 50 users; production approval review after that (duration not published, typically days)",
+  "wait_reason": "Production status approval (Apply for production in App Console)"
+ },
+ "developer_portal": "https://www.dropbox.com/developers/console/apps",
+ "authorize_url": "https://www.dropbox.com/oauth2/authorize",
+ "token_url": "https://api.dropbox.com/oauth2/token",
+ "stages": [
+  {
+   "title": "Register App in Developer Console",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Developer Console at https://www.dropbox.com/developers/console/apps",
+    "Create a new app, select permissions, and obtain an app key and secret (client_id and client_secret)"
+   ],
+   "src": "S1",
+   "quote": "register your app with Dropbox by creating a new app in the Developer Console",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Permissions and Content Access",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Choose from different scopes in the Permissions tab",
+    "Select the scope of file access (App Folder or Full Dropbox)"
+   ],
+   "src": "S1",
+   "quote": "you’ll choose from different scopes in the ‘Permissions’ tab",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URIs",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add your redirect URIs under Redirect URIs in the OAuth 2 section of the Settings tab"
+   ],
+   "src": "S1",
+   "quote": "Add them under **Redirect URIs** in the OAuth 2 section of the Settings tab.",
+   "check": "verified"
+  },
+  {
+   "title": "Generate Test Access Token",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Open the app in the Developer Console, go to the Settings tab, and click Generate access token in the OAuth 2 section"
+   ],
+   "src": "S1",
+   "quote": "Open the app, go to the Settings tab, and click **Generate access token** in the OAuth 2 section.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App key and secret (client_id and client_secret)",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "obtaining an app key and secret (a.k.a. client_id and client_secret)",
+   "check": "verified"
+  }
+ ],
+ "gates": [],
+ "blockers": [],
+ "nuances": [
+  {
+   "text": "New apps start in development status; only the owner can link until additional users are enabled, up to 500 total users",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Once the app links 50 users, there is a two-week window to apply for production; otherwise new linking is frozen",
+   "src": "H2",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Review normally happens only after 50 linked users; early review can be requested with justification",
+   "src": "H3",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Must add an app icon (Branding tab), follow branding guidelines, and request least-privilege scopes (e.g. files.content.read/write)",
+   "src": "H4",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Dropbox checks that the specified redirect_uri parameter in your Authorization URL matches one of the registered values at authorization time.",
+   "src": "S1",
+   "quote": "Dropbox checks that the specified `redirect_uri` parameter in your Authorization URL matches one of the registered values at authorization time.",
+   "check": "verified"
+  },
+  {
+   "text": "If your app uses team scopes and you are not a team admin, Generate access token is disabled.",
+   "src": "S1",
+   "quote": "If your app uses team scopes and you are not a team admin, **Generate access token** is disabled.",
+   "check": "verified"
+  },
+  {
+   "text": "The redirect_uri is optional with the code flow - if unspecified, the authorization code is displayed on dropbox.com for the user to copy and paste to your app.",
+   "src": "S1",
+   "quote": "The `redirect_uri` is _optional_ with the code flow - if unspecified, the authorization code is displayed on dropbox.com for the user to copy and paste to your app.",
+   "check": "verified"
+  },
+  {
+   "text": "The owner of the app can change the scopes enabled on an app, but doing so doesn't affect the scopes that have already been granted by a particular user.",
+   "src": "S3",
+   "quote": "the owner of the app can change the scopes enabled on an app, but doing so doesn't affect the scopes that have already been granted by a particular user.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "account_info.read",
+   "note": "Account Info read access",
+   "src": "S1",
+   "quote": "Account Info",
+   "check": "unverified"
+  },
+  {
+   "scope": "files.content.read",
+   "note": "Files and Folders content read access",
+   "src": "S3",
+   "quote": "files.content.read",
+   "check": "verified"
+  },
+  {
+   "scope": "files.metadata.read",
+   "note": "Files and Folders metadata read access",
+   "src": "S3",
+   "quote": "files.metadata.read",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Construct a Dropbox authorization URL with client_id and redirect_uri",
+  "Call the /oauth2/token endpoint to exchange the authorization code for an access token"
+ ],
+ "you_must": [
+  "Register the app in the Dropbox Developer Console",
+  "Select scopes and content access in the Permissions tab",
+  "Keep the client_secret secure"
+ ],
+ "uncertain": [
+  "Official docs give no review SLA; bucket 1 is an estimate. Could be argued 'easy' for small deployments (<50 users need no review)."
+ ],
+ "slug": "dropbox",
+ "query": "Dropbox",
+ "generated_at": "2026-12-04T19:35:39+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 70.5,
+  "searches": [
+   "Dropbox OAuth app create client ID redirect URI developer documentation",
+   "Dropbox OAuth app review approval verification publish production",
+   "Dropbox OAuth scopes access token expiry refresh token",
+   "Dropbox app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Dropbox OAuth scopes that require verification security assessment or partner approval",
+   "Dropbox developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Dropbox OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "dropbox",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ],
+  "managed_oauth": true
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "self-serve",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://www.dropbox.com/developers/console/apps",
+   "status": 200,
+   "final_url": "https://www.dropbox.com/login?cont=%2Fdevelopers%2Fconsole%2Fapps",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://www.dropbox.com/oauth2/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to /oauth2/authorize_error?client_id=guide-agent-probe&error_de for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://www.dropbox.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://api.dropboxapi.com/oauth2/token (differs from the guide's token URL: check it)",
+   "scopes_supported": [
+    "openid",
+    "profile",
+    "email"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 11,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/oauth",
+   "title": "OAuth | Dropbox API Documentation",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://dropbox.tech/developers/customizing-scopes-in-oauth-flow",
+   "title": "Customizing scopes in the OAuth app authorization flow - Dropbox",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://dropbox.tech/tag-results.announcements",
+   "title": "Tag Results - Dropbox",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/67481026/dropbox-oauth2-api-always-prompts-user-for-permission-when-a-refresh-token-is-re",
+   "title": "oauth 2.0 - Dropbox OAuth2 API always prompts user for permission when a refresh token is requested - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "H1",
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "title": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "official": true
+  },
+  {
+   "id": "H2",
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "title": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "official": true
+  },
+  {
+   "id": "H3",
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "title": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "official": true
+  },
+  {
+   "id": "H4",
+   "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "title": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "time.production",
+    "change": "self-serve → same day for first 50 users; production approval review after that (duration not published, typically days)",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "none → Production status approval (Apply for production in App Console)",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "nuances",
+    "change": "added 4 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ]
+ }
+}

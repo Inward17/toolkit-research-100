@@ -1,0 +1,306 @@
+{
+ "app": "QuickBooks",
+ "website": "https://developer.intuit.com/",
+ "summary": "The process is hard because production access for real users requires a mandatory three-part review including a technical, marketing, and a 30-day security scan.",
+ "difficulty": "hard",
+ "time": {
+  "hands_on": "1-2 hours",
+  "first_connection": "same day",
+  "production": "6-10 weeks",
+  "wait_reason": "Technical review (10 days), Security review (30 days), and Marketing review (5 days)."
+ },
+ "developer_portal": "https://developer.intuit.com/dashboard",
+ "authorize_url": "https://appcenter.intuit.com/connect/oauth2",
+ "token_url": "null",
+ "stages": [
+  {
+   "title": "Create Developer App",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign in to the Intuit Developer Portal",
+    "Select 'Create an app'",
+    "Select the 'QuickBooks Online Accounting' scope"
+   ],
+   "src": "S1",
+   "quote": "Start by signing in to your developer account and creating an app on the Intuit Developer Portal.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URIs",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to 'App dashboard' > 'Settings' > 'Redirect URIs'",
+    "Add 'https://backend.composio.dev/api/v3/toolkits/auth/callback' to the Redirect URIs tab"
+   ],
+   "src": "S2",
+   "quote": "Select the Redirect URIs tab. Select Add URI to set your sandbox redirect URI.",
+   "check": "verified"
+  },
+  {
+   "title": "Obtain Sandbox Credentials",
+   "who": "agent",
+   "duration": "2 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the 'Development' section",
+    "Select 'Keys & OAuth' to copy the Client ID and Client Secret"
+   ],
+   "src": "S1",
+   "quote": "If you're implementing authorization for testing with a sandbox company, go to the Development section and select Keys & OAuth.",
+   "check": "verified"
+  },
+  {
+   "title": "Perform First Connection",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Use the OAuth Playground or your app to trigger the consent flow",
+    "Authorize the connection to a sandbox company"
+   ],
+   "src": "S1",
+   "quote": "Check out the OAuth Playground to preview each step of the authorization flow.",
+   "check": "verified"
+  },
+  {
+   "title": "Submit for Production Review",
+   "who": "you",
+   "duration": "30 min",
+   "required_for": "production",
+   "steps": [
+    "Provide a demo video link",
+    "Submit test environment credentials for the review team",
+    "Outline steps to test data flow in a support ticket"
+   ],
+   "src": "S4",
+   "quote": "Submit a support ticket outlining the steps we should follow to test the data flow between your app and QuickBooks.",
+   "check": "verified"
+  },
+  {
+   "title": "Complete Security and Marketing Reviews",
+   "who": "provider",
+   "duration": "45 days",
+   "required_for": "production",
+   "steps": [
+    "Attend the initial consultation call",
+    "Wait for the 3rd-party security diagnosis scan",
+    "Remediate any issues found in the security report"
+   ],
+   "src": "S4",
+   "quote": "When your app has passed the technical review, a 3rd-party security review team will complete a detailed security diagnosis of your app.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "TLS 1.2 or higher",
+   "needed_for": "first_connection",
+   "src": "S1",
+   "quote": "We're no longer supporting TLS1.0 and TLS1.1 starting June 1st, 2022. We'll only support TLS1.2 or higher going forward.",
+   "check": "verified"
+  },
+  {
+   "item": "HTTPS Redirect URI",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "The Intuit OAuth 2.0 Server can only redirect to URIs beginning with https. IP addresses aren't allowed.",
+   "check": "verified"
+  },
+  {
+   "item": "Demo Video",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "Link to a video which shows how to use your app",
+   "check": "verified"
+  },
+  {
+   "item": "Test Account Credentials",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "Set up a test environment and credentials for your app so our review team can use them.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Technical Review",
+   "trigger": "Submitting app for App Store listing",
+   "wait": "10 business days",
+   "what_they_check": "Quality, functionality, and data flow between the app and QuickBooks.",
+   "src": "S4",
+   "quote": "Following the initial consultation with the technical review team, the response period is 10 business days.",
+   "check": "verified"
+  },
+  {
+   "name": "Security Review",
+   "trigger": "Passing technical review",
+   "wait": "30 business days",
+   "what_they_check": "Detailed security diagnosis performed by a 3rd-party vendor.",
+   "src": "S4",
+   "quote": "Up to 30 business days from the start of the scan, following completion of setup.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Region Restrictions",
+   "how_to_proceed": "Ensure your business is based in the US, UK, Australia, or Canada.",
+   "src": "S2",
+   "quote": "The Intuit App Partner Program is available for partners based in the US, UK, Australia, and Canada (excluding Quebec).",
+   "check": "verified"
+  },
+  {
+   "issue": "Medium-priority technical issues",
+   "how_to_proceed": "Resolve issues and resubmit the app for review.",
+   "src": "S4",
+   "quote": "If any medium-priority or higher issues were found, you'll need to resolve them and resubmit your app.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Localhost is permitted for sandbox redirect URIs but not for production.",
+   "src": "S2",
+   "quote": "You can add localhost (no HTTPS) as a URI for sandbox environments.",
+   "check": "verified"
+  },
+  {
+   "text": "Redirect URIs must match exactly, including trailing slashes and casing.",
+   "src": "S1",
+   "quote": "The redirect value must match the URI you listed in Step 7, including casing, http scheme, and trailing \"/.\"",
+   "check": "verified"
+  },
+  {
+   "text": "Apps must undergo an annual compliance review to remain listed.",
+   "src": "S4",
+   "quote": "Intuit reviews all published apps on an annual basis, or more frequently at Intuit's discretion.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "com.intuit.quickbooks.accounting",
+   "note": "Access to QuickBooks Online Accounting data.",
+   "src": "S1",
+   "quote": "When you create your app, select the QuickBooks Online Accounting scope.",
+   "check": "verified"
+  },
+  {
+   "scope": "com.intuit.quickbooks.payment",
+   "note": "Access to QuickBooks Payments data.",
+   "src": "S1",
+   "quote": "scope => \"com.intuit.quickbooks.accounting or com.intuit.quickbooks.payment\"",
+   "check": "verified"
+  },
+  {
+   "scope": "openid",
+   "note": "Implements OpenID Connect for user identity.",
+   "src": "S1",
+   "quote": "You may want to use the openID scope to implement OpenID Connect in addition to others.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find the correct Redirect URI configuration menus",
+  "Prepare the list of required scopes for the authorization request",
+  "Draft the step-by-step guide for the technical review team",
+  "Generate the configuration object for the OAuth client"
+ ],
+ "you_must": [
+  "Sign in to the Intuit Developer Portal and create the app",
+  "Accept the legal terms and conditions for the Partner Program",
+  "Attend the initial consultation call with the technical review team",
+  "Record and provide a demo video of the app's integration"
+ ],
+ "uncertain": [
+  "The specific Token URL is not explicitly listed in the text, as it is provided via discovery documents.",
+  "The exact cost of the 3rd-party security review is not stated.",
+  "The specific duration of the refresh token is not mentioned."
+ ],
+ "slug": "quickbooks",
+ "query": "QuickBooks",
+ "generated_at": "2026-12-04T18:26:14+00:00",
+ "generator": {
+  "model": "gemini-3-flash-preview",
+  "seconds": 225.1,
+  "searches": [
+   "QuickBooks OAuth app create client ID redirect URI developer documentation",
+   "QuickBooks OAuth app review approval verification publish production",
+   "QuickBooks OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "quickbooks",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.intuit.com/dashboard",
+   "status": 200,
+   "final_url": "https://accounts.intuit.com/app/sign-in?redirect_uri=https%3A%2F%2Fdeveloper.intuit.com%2Fdashboard&single_sign_on=false&app_group=ExternalDeveloperPortal&asset_alias=Intuit.devx.devx&partner_uid_button=google&appfabric=true",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://appcenter.intuit.com/connect/oauth2",
+   "status": 301,
+   "result": "pass",
+   "detail": "HTTP 301, redirects to appcenter.intuit.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://appcenter.intuit.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 20,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/oauth-2.0",
+   "title": "Set up OAuth 2.0 · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/set-redirect-uri",
+   "title": "Set app redirect URIs · QuickBooks Online",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+   "title": "https://static.developer.intuit.com/output_html/qbo/docs/develop/authentication-and-authorization/oauth-2.0.html",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developer.intuit.com/app/developer/qbo/docs/go-live/list-on-the-app-store/what-to-expect-during-the-review",
+   "title": "What to expect during the app review process · QuickBooks Online",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

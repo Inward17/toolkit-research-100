@@ -1,0 +1,53 @@
+[
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "category": "CRM and Sales",
+  "one_liner": "Marketing, sales, and customer service platform with a comprehensive API.",
+  "auth_methods": [
+   "oauth2",
+   "api_key"
+  ],
+  "auth_note": "OAuth is required for apps distributing to multiple accounts (marketplace or private distribution up to 10 accounts). Static auth (private app access tokens) and service keys are used for single authorized accounts. Developer API keys and client credentials are for specific app features.",
+  "access": "self_serve",
+  "access_note": "API access is bundled with all HubSpot subscription plans, including the free tier. Free accounts provide 250,000 API calls/day. Some API functionality may be limited to higher subscription tiers (Professional, Enterprise).",
+  "api_type": [
+   "rest"
+  ],
+  "api_breadth": "broad",
+  "api_note": "Broad API covering CRM objects (contacts, deals, engagements), marketing, sales, and service functionalities. API availability may vary by subscription tier.",
+  "official_mcp": "beta",
+  "mcp_note": "HubSpot offers a remote MCP server in public beta for connecting AI tools to CRM data (https://developers.hubspot.com/ai-tools/mcp). It supports OAuth 2.0.",
+  "verdict": "ready",
+  "blocker": "none",
+  "blocker_note": "none",
+  "evidence": [
+   {
+    "field": "auth_methods",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+    "quote": "There are two authentication types available based on how you plan to distribute your app: OAuth is required for multiple accounts, while static auth access tokens are used for installing in a single account at a time."
+   },
+   {
+    "field": "access",
+    "url": "https://pipeline.zoominfo.com/sales/hubspot-api",
+    "quote": "HubSpot bundles API access into all subscription plans, including the free tier. There is no separate API access fee."
+   },
+   {
+    "field": "api_type",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview#service-keys",
+    "quote": "Service keys provide a way to query HubSpot\u2019s REST APIs directly without having to use the CLI or other platform developer tools first."
+   },
+   {
+    "field": "official_mcp",
+    "url": "https://developers.hubspot.com/changelog/mcp-server-beta",
+    "quote": "The HubSpot MCP server is now available in public beta."
+   },
+   {
+    "field": "verdict",
+    "url": "https://pipeline.zoominfo.com/sales/hubspot-api",
+    "quote": "A free account gives you 250,000 API calls/day and 100 req/10 sec, enough to build and test a production integration."
+   }
+  ],
+  "confidence": "high"
+ }
+]

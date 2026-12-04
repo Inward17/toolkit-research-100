@@ -1,0 +1,143 @@
+{
+ "app": "X Twitter",
+ "website": "https://developer.x.com",
+ "summary": "No review, but there is no free tier: API credits must be bought upfront and are charged per request.",
+ "difficulty": "very_hard",
+ "time": {
+  "hands_on": "uncertain",
+  "first_connection": "uncertain",
+  "production": "minutes once credits are purchased",
+  "wait_reason": "none; the blocker is cost"
+ },
+ "developer_portal": "uncertain",
+ "authorize_url": "uncertain",
+ "token_url": "uncertain",
+ "stages": [],
+ "requirements": [],
+ "gates": [],
+ "blockers": [],
+ "nuances": [
+  {
+   "text": "X API v2 is pay-per-usage with credits bought upfront in the Developer Console. OAuth 1.0a is disabled for new apps, so use OAuth 2.0.",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  }
+ ],
+ "scopes": [],
+ "agent_can": [],
+ "you_must": [],
+ "uncertain": [
+  "The provided source pages contain documentation for Google Identity, Google Workspace Marketplace, and Google Cloud, but do not contain any information about X Twitter OAuth setup, developer portals, or requirements."
+ ],
+ "slug": "x-twitter",
+ "query": "X Twitter",
+ "generated_at": "2026-12-04T19:33:16+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 27.9,
+  "searches": [
+   "X Twitter OAuth app create client ID redirect URI developer documentation",
+   "X Twitter OAuth app review approval verification publish production",
+   "X Twitter OAuth scopes access token expiry refresh token",
+   "X Twitter app distribute to other users workspaces without marketplace listing unverified app limit",
+   "X Twitter OAuth scopes that require verification security assessment or partner approval",
+   "X Twitter developer changelog 2026 OAuth apps changes deprecation install limit",
+   "X Twitter OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "twitter",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [],
+  "managed_oauth": false
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "uncertain",
+   "first_connection": "uncertain",
+   "production": "uncertain",
+   "wait_reason": "uncertain"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "uncertain",
+   "result": "fail",
+   "detail": "MissingSchema",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": ":///.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 0,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "title": "Restricted scope verification  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+   "title": "App review process and requirements for the Google Workspace Marketplace  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+   "title": "Submitting your app for verification - Google Cloud Platform Console Help",
+   "official": true
+  },
+  {
+   "id": "H1",
+   "url": "https://docs.x.com/x-api/getting-started/about-x-api",
+   "title": "https://docs.x.com/x-api/getting-started/about-x-api",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "difficulty",
+    "change": "hard → very_hard",
+    "why": "No review, but there is no free tier: API credits must be bought upfront and are charged per request.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing"
+   },
+   {
+    "field": "time.production",
+    "change": "uncertain → minutes once credits are purchased",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "uncertain → none; the blocker is cost",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "nuances",
+    "change": "added 1 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ]
+ }
+}

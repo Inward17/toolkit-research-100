@@ -1,0 +1,30 @@
+{
+ "model": "gemini-3-flash-preview",
+ "seconds": 62,
+ "tool_calls": [
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/authentication"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/welcome"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/mcp-server"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front app API pricing requirements for production"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front official MCP server release date status"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front app GraphQL API support"
+  }
+ ]
+}

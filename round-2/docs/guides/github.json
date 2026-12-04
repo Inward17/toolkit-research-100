@@ -1,0 +1,406 @@
+{
+ "app": "GitHub",
+ "website": "https://github.com",
+ "summary": "Easy self-serve app registration for OAuth apps on GitHub with no initial review required for basic connection.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "minutes",
+  "wait_reason": "none (an organization may require its owner to approve the app before it can read that org's data)"
+ },
+ "developer_portal": "https://github.com/settings/apps",
+ "authorize_url": "https://github.com/login/oauth/authorize",
+ "token_url": "https://github.com/login/oauth/access_token",
+ "stages": [
+  {
+   "title": "Navigate to developer settings",
+   "who": "you",
+   "duration": "2 min",
+   "required_for": "first_connection",
+   "steps": [
+    "In the upper-right corner of any page on GitHub, click your profile picture, then click Settings.",
+    "Navigate to your account settings.",
+    "In the left sidebar, click Developer settings."
+   ],
+   "src": "S4",
+   "quote": "In the upper-right corner of any page on GitHub, click your profile picture. Navigate to your account settings.",
+   "check": "verified"
+  },
+  {
+   "title": "Register OAuth App",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to your application settings at https://github.com/settings/apps",
+    "Register a new OAuth app by providing application name, homepage URL, and callback URL."
+   ],
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URI",
+   "who": "you",
+   "duration": "3 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Set the callback URL ensuring it complies with redirect URI rules and does not contain URL fragments."
+   ],
+   "src": "S3",
+   "quote": "After the enforcement of the deprecation, developers will no longer be able to register or use a redirect URI that contains a URL fragment.",
+   "check": "verified"
+  },
+  {
+   "title": "Run first test connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Plug the client ID and client secret into your auth layer and initiate the authorization flow with desired scopes."
+   ],
+   "src": "S1",
+   "quote": "Your OAuth app can request the scopes in the initial authorization request. You can specify multiple scopes by separating them with a space using %20",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Application name",
+   "needed_for": "first_connection",
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "required": true,
+   "check": "verified"
+  },
+  {
+   "item": "Homepage URL",
+   "needed_for": "first_connection",
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "required": true,
+   "check": "verified"
+  },
+  {
+   "item": "Authorization callback URL",
+   "needed_for": "first_connection",
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "required": true,
+   "check": "verified"
+  }
+ ],
+ "gates": [],
+ "blockers": [
+  {
+   "issue": "Using a redirect URI containing a URL fragment",
+   "how_to_proceed": "Remove the URL fragment from your callback URL to avoid rejection and warnings starting February 1, 2027.",
+   "src": "S3",
+   "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "The registration form rejects an empty extra redirect-URI row with 'Callback URL can't be blank'. Delete unused rows. Up to 10 redirect URIs are allowed.",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "New apps show users 'Created less than a day ago' and 'Fewer than 10 GitHub users' on the consent screen, which can lower conversion; a recognizable name and homepage help.",
+   "src": "H2",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "GitHub recommends GitHub Apps over OAuth apps (fine-grained permissions, short-lived tokens). OAuth app scopes like 'repo' grant all private repositories.",
+   "src": "H3",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "src": "S3",
+   "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "check": "verified"
+  },
+  {
+   "text": "When requesting multiple scopes, the token is saved with a normalized list of scopes, discarding those implicitly included.",
+   "src": "S1",
+   "quote": "When requesting multiple scopes, the token is saved with a normalized list of scopes, discarding those that are implicitly included by another requested scope.",
+   "check": "verified"
+  },
+  {
+   "text": "Users can edit their token scopes after the OAuth flow is completed, granting less access.",
+   "src": "S1",
+   "quote": "users can edit token scopes after the OAuth flow is completed. You should be aware of this possibility and adjust your application's behavior accordingly.",
+   "check": "verified"
+  },
+  {
+   "text": "Requesting the offline_access scope requests an expiring access token and a refresh token.",
+   "src": "S1",
+   "quote": "Requests an expiring access token and a refresh token, even if your OAuth app is not configured to use expiring tokens.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "repo",
+   "note": "Grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks.",
+   "src": "S1",
+   "quote": "Grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks.",
+   "check": "verified"
+  },
+  {
+   "scope": "public_repo",
+   "note": "Limits access to public repositories including read/write access to code, commit statuses, repository projects, collaborators, and deployment statuses.",
+   "src": "S1",
+   "quote": "Limits access to public repositories. That includes read/write access to code, commit statuses, repository projects, collaborators, and deployment statuses for public repositories and organizations.",
+   "check": "verified"
+  },
+  {
+   "scope": "user",
+   "note": "Grants read/write access to profile info only, including user:email and user:follow.",
+   "src": "S1",
+   "quote": "Grants read/write access to profile info only. Note that this scope includes user:email and user:follow.",
+   "check": "verified"
+  },
+  {
+   "scope": "read:user",
+   "note": "Grants access to read a user's profile data.",
+   "src": "S1",
+   "quote": "Grants access to read a user's profile data.",
+   "check": "verified"
+  },
+  {
+   "scope": "user:email",
+   "note": "Grants read access to a user's email addresses.",
+   "src": "S1",
+   "quote": "Grants read access to a user's email addresses.",
+   "check": "verified"
+  },
+  {
+   "scope": "gist",
+   "note": "Grants write access to gists.",
+   "src": "S1",
+   "quote": "Grants write access to gists.",
+   "check": "verified"
+  },
+  {
+   "scope": "notifications",
+   "note": "Grants read access to a user's notifications, mark as read access to threads, watch and unwatch access to a repository, and read, write, and delete access to thread subscriptions.",
+   "src": "S1",
+   "quote": "Grants: read access to a user's notifications mark as read access to threads watch and unwatch access to a repository, and read, write, and delete access to thread subscriptions.",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Requests an expiring access token and a refresh token, even if your OAuth app is not configured to use expiring tokens.",
+   "src": "S1",
+   "quote": "Requests an expiring access token and a refresh token, even if your OAuth app is not configured to use expiring tokens.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Prepare scope lists and parameter strings for the authorization URL",
+  "Draft config and structure the OAuth integration parameters",
+  "Run a test connection using the client credentials and redirect URI"
+ ],
+ "you_must": [
+  "Sign in to GitHub and navigate to developer settings",
+  "Register the OAuth app in the GitHub developer portal",
+  "Configure the valid redirect URI and client secret securely"
+ ],
+ "uncertain": [],
+ "slug": "github",
+ "query": "GitHub",
+ "generated_at": "2026-12-04T19:25:02+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 48.1,
+  "searches": [
+   "GitHub OAuth app create client ID redirect URI developer documentation",
+   "GitHub OAuth app review approval verification publish production",
+   "GitHub OAuth scopes access token expiry refresh token",
+   "GitHub app distribute to other users workspaces without marketplace listing unverified app limit",
+   "GitHub OAuth scopes that require verification security assessment or partner approval",
+   "GitHub developer changelog 2026 OAuth apps changes deprecation install limit",
+   "GitHub OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "github",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ],
+  "managed_oauth": true
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "easy",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "same day",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Hands-on setup attempt",
+   "by": "person, 2026-12-05",
+   "result": "pass",
+   "detail": "Registered an OAuth app ('Guide test (delete me)') in a personal account with Composio's redirect URI, then opened the authorize URL with repo + read:user scopes. Total about 2 minutes, no review, no payment."
+  },
+  {
+   "check": "Developer portal reachable",
+   "url": "https://github.com/settings/apps",
+   "status": 200,
+   "final_url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fapps",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://github.com/login/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to github.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://github.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 20,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+   "title": "Scopes for OAuth apps - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+   "title": "Reviewing your authorized OAuth apps - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/",
+   "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps - GitHub Changelog",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+   "title": "Refreshing user access tokens - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://docs.github.com/en/enterprise-server@3.22/apps/sharing-github-apps",
+   "title": "Sharing GitHub Apps - GitHub Enterprise Server 3.22 Docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://github.com/orgs/community/discussions/210534",
+   "title": "How long does the GitHub Marketplace app review process typically take? · community · Discussion #210534 · GitHub",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/54262925/what-redirect-url-to-use-when-logging-in-with-github-with-oauth2",
+   "title": "ios - What redirect URL to use when logging in with GitHUB with OAuth2? - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S8",
+   "url": "https://nango.dev/blog/github-app-vs-github-oauth/",
+   "title": "GitHub App vs. GitHub OAuth: When to Use Which? | Nango Blog",
+   "official": false
+  },
+  {
+   "id": "H1",
+   "url": "https://github.com/settings/applications/new",
+   "title": "https://github.com/settings/applications/new",
+   "official": true
+  },
+  {
+   "id": "H2",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+   "title": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+   "official": true
+  },
+  {
+   "id": "H3",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+   "title": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "time.production",
+    "change": "same day → minutes",
+    "why": "Confirmed hands-on: consent screen worked for an external account straight after registration.",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "none → none (an organization may require its owner to approve the app before it can read that org's data)",
+    "why": "Org OAuth app access policy is per-org, not a GitHub review.",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization"
+   },
+   {
+    "field": "nuances",
+    "change": "added 3 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ],
+  "attempt": {
+   "summary": "Registered an OAuth app ('Guide test (delete me)') in a personal account with Composio's redirect URI, then opened the authorize URL with repo + read:user scopes. Total about 2 minutes, no review, no payment.",
+   "steps": [
+    {
+     "step": "Open Settings > Developer settings > OAuth Apps > New OAuth app",
+     "result": "pass",
+     "note": "Required: app name, homepage URL, at least one redirect URI."
+    },
+    {
+     "step": "Register with an empty second redirect row",
+     "result": "fail",
+     "note": "'Callback URL can't be blank'. Deleting the empty row fixed it."
+    },
+    {
+     "step": "Register application",
+     "result": "pass",
+     "note": "Client ID issued immediately; Marketplace listing offered as optional."
+    },
+    {
+     "step": "Open authorize URL with the real client ID",
+     "result": "pass",
+     "note": "Consent screen shown at once: 'Authorize Guide test (delete me)', redirect to backend.composio.dev, trust warnings for a new app. Authorization not completed (no token needed)."
+    }
+   ]
+  }
+ }
+}

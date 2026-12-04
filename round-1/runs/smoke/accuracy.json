@@ -1,0 +1,122 @@
+{
+ "pass2": {
+  "accuracy": 0.722,
+  "correct": 13,
+  "total": 18,
+  "per_field": {
+   "auth_methods": 0.333,
+   "access": 1.0,
+   "api_type": 1.0,
+   "official_mcp": 0.667,
+   "verdict": 0.667,
+   "blocker": 0.667
+  },
+  "misses": [
+   {
+    "id": 2,
+    "app": "HubSpot",
+    "field": "auth_methods",
+    "got": [
+     "oauth2",
+     "api_key"
+    ],
+    "gold": [
+     "oauth2"
+    ]
+   },
+   {
+    "id": 2,
+    "app": "HubSpot",
+    "field": "official_mcp",
+    "got": "beta",
+    "gold": [
+     "yes"
+    ]
+   },
+   {
+    "id": 14,
+    "app": "Front",
+    "field": "verdict",
+    "got": "ready_with_gate",
+    "gold": [
+     "ready"
+    ]
+   },
+   {
+    "id": 14,
+    "app": "Front",
+    "field": "blocker",
+    "got": "app_review",
+    "gold": [
+     "none"
+    ]
+   },
+   {
+    "id": 41,
+    "app": "Shopify",
+    "field": "auth_methods",
+    "got": [
+     "oauth2",
+     "api_key"
+    ],
+    "gold": [
+     "oauth2"
+    ]
+   }
+  ]
+ },
+ "pass3": {
+  "accuracy": 0.778,
+  "correct": 14,
+  "total": 18,
+  "per_field": {
+   "auth_methods": 0.667,
+   "access": 1.0,
+   "api_type": 1.0,
+   "official_mcp": 0.667,
+   "verdict": 0.667,
+   "blocker": 0.667
+  },
+  "misses": [
+   {
+    "id": 2,
+    "app": "HubSpot",
+    "field": "official_mcp",
+    "got": "beta",
+    "gold": [
+     "yes"
+    ]
+   },
+   {
+    "id": 14,
+    "app": "Front",
+    "field": "verdict",
+    "got": "ready_with_gate",
+    "gold": [
+     "ready"
+    ]
+   },
+   {
+    "id": 14,
+    "app": "Front",
+    "field": "blocker",
+    "got": "app_review",
+    "gold": [
+     "none"
+    ]
+   },
+   {
+    "id": 41,
+    "app": "Shopify",
+    "field": "auth_methods",
+    "got": [
+     "oauth2",
+     "api_key"
+    ],
+    "gold": [
+     "oauth2"
+    ]
+   }
+  ]
+ }
+}

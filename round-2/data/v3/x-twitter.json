@@ -1,0 +1,345 @@
+{
+ "app": "Google OAuth & Workspace",
+ "website": "https://console.cloud.google.com",
+ "summary": "Setting up Google OAuth requires configuring a Google Cloud project, setting up the OAuth consent screen, creating client credentials, and submitting for app verification if requesting sensitive or restricted scopes for external users.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "uncertain",
+  "first_connection": "uncertain",
+  "production": "several days",
+  "wait_reason": "App verification takes several days"
+ },
+ "developer_portal": "https://console.cloud.google.com/apis?project=give-a-name",
+ "authorize_url": "uncertain",
+ "token_url": "uncertain",
+ "stages": [
+  {
+   "title": "Create or select a project for verification",
+   "who": "you",
+   "duration": "uncertain",
+   "required_for": "production",
+   "steps": [
+    "Create one if you do not already have a Google Cloud project",
+    "Select your existing project if you have one"
+   ],
+   "src": "S3",
+   "quote": "If you do not already have a Google Cloud project for your app you need to create one.",
+   "check": "verified"
+  },
+  {
+   "title": "Enable APIs and Services",
+   "who": "you",
+   "duration": "uncertain",
+   "required_for": "production",
+   "steps": [
+    "Open the API Library in the Google API Console",
+    "Select the API you want to enable, then click the Enable button"
+   ],
+   "src": "S3",
+   "quote": "Before you can add any Google product API scopes to your project, the respective APIs will need to be enabled through the API Console",
+   "check": "verified"
+  },
+  {
+   "title": "Setup OAuth Consent Screen",
+   "who": "you",
+   "duration": "uncertain",
+   "required_for": "production",
+   "steps": [
+    "Open the Google API console",
+    "Navigate to OAuth Consent Screen",
+    "Complete details including user type, app name, user support email, and scopes"
+   ],
+   "src": "S3",
+   "quote": "Navigate to 'OAuth Consent Screen'",
+   "check": "verified"
+  },
+  {
+   "title": "Create client credentials",
+   "who": "you",
+   "duration": "uncertain",
+   "required_for": "first_connection",
+   "steps": [
+    "Choose the type of app for which you want to create client credentials"
+   ],
+   "src": "S3",
+   "quote": "To learn how to generate credentials for your project, choose the type of app for which you want to create client credentials.",
+   "check": "verified"
+  },
+  {
+   "title": "Prepare and submit for verification",
+   "who": "you",
+   "duration": "several days",
+   "required_for": "production",
+   "steps": [
+    "Publish your app to production",
+    "Click Prepare for Verification",
+    "Submit for Verification"
+   ],
+   "src": "S3",
+   "quote": "In the final step, click on 'Submit for Verification' to begin the app review process.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App name",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "This is the name of the app that would appear on the user's consent screen.",
+   "check": "verified"
+  },
+  {
+   "item": "User support email",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "This should be the email address where the user can reach out for support.",
+   "check": "verified"
+  },
+  {
+   "item": "App logo",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "This is the logo of the app you want to display on the user consent screen",
+   "check": "verified"
+  },
+  {
+   "item": "App home page",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Link to app home page.",
+   "check": "verified"
+  },
+  {
+   "item": "App privacy policy",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Link to app's privacy policy.",
+   "check": "verified"
+  },
+  {
+   "item": "App ToS",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Link to the app's Terms of Service.",
+   "check": "verified"
+  },
+  {
+   "item": "Authorized domains",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Add authorized domains.",
+   "check": "verified"
+  },
+  {
+   "item": "Developer contact information",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Contact information that Google can use to contact you and other's about the app.",
+   "check": "verified"
+  },
+  {
+   "item": "Demo Video",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Provide a video that demonstrates the functionality, the OAuth flow of the app and shows how the scopes are being used.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "App verification",
+   "trigger": "Apps requesting sensitive or restricted Google API scopes to access consumer data",
+   "wait": "several days",
+   "what_they_check": "OAuth verification, app listing issues, app readiness",
+   "required": true,
+   "src": "S1",
+   "quote": "Apps requesting sensitive or restricted Google API scopes to access consumer data require additional verification and potentially a security assessment.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Incorrect OAuth consent screen set up or incomplete OAuth verification",
+   "how_to_proceed": "Complete the OAuth verification and ensure publishing status is not set to testing improperly",
+   "src": "S2",
+   "quote": "The app didn't complete the OAuth verification.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Apps configured with a user type of External start in test mode and are only available to users added to the test users list",
+   "src": "S3",
+   "quote": "Your app will start in the 'test mode' and will only be available to users you add to the 'test users' list.",
+   "check": "verified"
+  },
+  {
+   "text": "If your app stores or transmits restricted scope data on servers, you need to complete a security assessment",
+   "src": "S1",
+   "quote": "If you store or transmit restricted scope data on servers, then you need to complete a security assessment",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "Sensitive or Restricted scopes",
+   "note": "Provide wide access to user data and require a scope verification process",
+   "src": "S1",
+   "quote": "Restricted scopes provide wide access to Google user data and require a scope verification process unless the app qualifies for an exception.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Examine your app's source code for any scopes sent with authorization requests"
+ ],
+ "you_must": [
+  "Publish your app from testing to production by clicking on the Publish App button",
+  "Provide a video that demonstrates the functionality, the OAuth flow of the app and shows how the scopes are being used"
+ ],
+ "uncertain": [],
+ "slug": "x-twitter",
+ "query": "X Twitter",
+ "generated_at": "2026-12-04T19:09:15+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 59.3,
+  "searches": [
+   "X Twitter OAuth app create client ID redirect URI developer documentation",
+   "X Twitter OAuth app review approval verification publish production",
+   "X Twitter OAuth scopes access token expiry refresh token",
+   "X Twitter app distribute to other users workspaces without marketplace listing unverified app limit",
+   "X Twitter OAuth scopes that require verification security assessment or partner approval",
+   "X Twitter developer changelog 2026 OAuth apps changes deprecation install limit",
+   "X Twitter OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "xtwitter",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "uncertain",
+   "first_connection": "uncertain",
+   "production": "uncertain",
+   "wait_reason": "uncertain"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "app",
+   "from": "X Twitter",
+   "to": "Google OAuth & Workspace",
+   "why": "The provided sources document Google OAuth and Workspace Marketplace, not X Twitter.",
+   "src": "S3",
+   "quote": "For your app to access and use Google OAuth APIs, it must have a corresponding Google Cloud project."
+  },
+  {
+   "field": "website",
+   "from": "https://developer.twitter.com",
+   "to": "https://console.cloud.google.com",
+   "why": "Corrected developer portal website to match Google Cloud console from the sources.",
+   "src": "S3",
+   "quote": "Open the Google API console"
+  },
+  {
+   "field": "summary",
+   "from": "Setting up X Twitter OAuth is uncertain as the provided sources only discuss Google OAuth and Google Workspace Marketplace verification processes.",
+   "to": "Setting up Google OAuth requires configuring a Google Cloud project, setting up the OAuth consent screen, creating client credentials, and submitting for app verification if requesting sensitive or restricted scopes for external users.",
+   "why": "Updated summary to correctly reflect the Google OAuth documentation provided in the sources.",
+   "src": "S1",
+   "quote": "Apps requesting sensitive or restricted Google API scopes to access consumer data require additional verification and potentially a security assessment."
+  },
+  {
+   "field": "difficulty",
+   "from": "hard",
+   "to": "moderate",
+   "why": "App verification takes several days (< ~1 week) for sensitive/restricted scopes, making 'moderate' the correct difficulty definition.",
+   "src": "S2",
+   "quote": "App review typically takes several days."
+  },
+  {
+   "field": "time.production",
+   "from": "uncertain",
+   "to": "several days",
+   "why": "Provided explicit duration from source S2 for review time.",
+   "src": "S2",
+   "quote": "App review typically takes several days."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "uncertain",
+   "to": "App verification takes several days",
+   "why": "Provided valid wait reason based on review duration.",
+   "src": "S2",
+   "quote": "App review typically takes several days."
+  },
+  {
+   "field": "gates[0].required",
+   "from": "Missing required field",
+   "to": true,
+   "why": "Added required: true as mandated by instructions for gates involving sensitive or restricted scopes.",
+   "src": "S1",
+   "quote": "Apps requesting sensitive or restricted Google API scopes to access consumer data require additional verification and potentially a security assessment."
+  },
+  {
+   "field": "uncertain",
+   "from": "[\"Everything specific to X Twitter, as the provided sources only contain documentation for Google OAuth and Google Workspace Marketplace.\"]",
+   "to": "[]",
+   "why": "Cleared uncertain array since sources fully describe the Google OAuth setup process.",
+   "src": "S3",
+   "quote": "For your app to access and use Google OAuth APIs, it must have a corresponding Google Cloud project."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://console.cloud.google.com/apis?project=give-a-name",
+   "status": 200,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis?project%3Dgive-a-name&followup=https://console.cloud.google.com/apis?project%3Dgive-a-name&osid=1&passive=1209600&service=cloudconsole&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S890431655:1796411355713671",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": ":///.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 19,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "title": "Restricted scope verification  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+   "title": "App review process and requirements for the Google Workspace Marketplace  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://support.google.com/cloud/answer/13461325?hl=en",
+   "title": "Submitting your app for verification - Google Cloud Platform Console Help",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

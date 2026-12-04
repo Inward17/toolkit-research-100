@@ -1,0 +1,135 @@
+{
+ "app": "LinkedIn",
+ "website": "https://developer.linkedin.com/",
+ "summary": "Setting up LinkedIn OAuth is moderate because while app registration is straightforward, product permissions and verifications can involve prolonged reviews.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "days to weeks",
+  "wait_reason": "product permission review or verification"
+ },
+ "developer_portal": "https://developer.linkedin.com/",
+ "authorize_url": "uncertain",
+ "token_url": "uncertain",
+ "stages": [
+  {
+   "title": "Register application and configure redirect URL",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the LinkedIn developer portal",
+    "Add this url http://localhost:3000/auth/linkedin/callback endpoint in the LinkedIn developer under Auth section"
+   ],
+   "src": "S6",
+   "quote": "Add this url http://localhost:3000/auth/linkedin/callback endpoint in the LinkedIn developer under Auth section",
+   "check": "verified"
+  }
+ ],
+ "requirements": [],
+ "gates": [
+  {
+   "name": "Product permission review",
+   "trigger": "applying for product permissions such as marketing developer platform",
+   "wait": "days to weeks or months",
+   "what_they_check": "use case",
+   "src": "S5",
+   "quote": "we applied for marketing developer platform product permission 40 days back, and still our application status is shown as Review in Progress",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Application verification status stuck on Review in Progress",
+   "how_to_proceed": "submitting a message to the LinkedIn Developer Helpdesk",
+   "src": "S5",
+   "quote": "we seem to have been able to expedite our application by submitting a message to the LinkedIn Developer Helpdesk",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Authorized Redirect URLs must match the exact URL route or absolute path used in code handling the authorization callback functions in the backend.",
+   "src": "S6",
+   "quote": "You need to add the exact url route (absolute path) you used in your code, which handles the authorization callback functions in the Backend",
+   "check": "verified"
+  }
+ ],
+ "scopes": [],
+ "agent_can": [
+  "find developer portal URLs",
+  "run a test connection"
+ ],
+ "you_must": [
+  "register the OAuth app in the LinkedIn developer portal",
+  "submit messages to the LinkedIn Developer Helpdesk if reviews stall"
+ ],
+ "uncertain": [
+  "exact authorization endpoint URL",
+  "exact token endpoint URL",
+  "full list of required app assets like privacy policy URLs"
+ ],
+ "slug": "linkedin",
+ "query": "LinkedIn",
+ "generated_at": "2026-12-04T18:22:54+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 25.2,
+  "searches": [
+   "LinkedIn OAuth app create client ID redirect URI developer documentation",
+   "LinkedIn OAuth app review approval verification publish production",
+   "LinkedIn OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "linkedin",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.linkedin.com/",
+   "status": 200,
+   "final_url": "https://developer.linkedin.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": ":///.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 4,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S5",
+   "url": "https://stackoverflow.com/questions/57805498/linkedin-app-verification-status-shows-review-in-progress",
+   "title": "linkedin app verification status shows Review in Progress - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/26105135/linkedin-oauth-2-0-redirect-url",
+   "title": "LinkedIn OAuth 2.0 Redirect URL - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

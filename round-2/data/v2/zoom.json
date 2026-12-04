@@ -1,0 +1,355 @@
+{
+ "app": "Zoom",
+ "website": "https://zoom.us",
+ "summary": "Building a Zoom OAuth app for external users is moderate because it requires creating a General App, configuring redirect URLs and scopes, and undergoing a mandatory Zoom marketplace app review.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "around 3 weeks",
+  "wait_reason": "Marketplace app review team processing time and potential feedback cycles"
+ },
+ "developer_portal": "https://marketplace.zoom.us/develop/create",
+ "authorize_url": "https://zoom.us/oauth/authorize",
+ "token_url": "https://zoom.us/oauth/token",
+ "stages": [
+  {
+   "title": "Create an application",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Visit the Zoom application creation portal and create a General or server-to-server application based on your use case."
+   ],
+   "src": "S6",
+   "quote": "Visit the Zoom application creation portal and create a \"General\" or \"server-to-server\" application based on your use case.",
+   "check": "verified"
+  },
+  {
+   "title": "Access the OAuth credentials",
+   "who": "you",
+   "duration": "2 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to your just-created application.",
+    "Under the Basic Information tab, under App Credentials, you can find the Client ID and Client Secret."
+   ],
+   "src": "S6",
+   "quote": "1. Navigate to your just-created application. 2. Under the Basic Information tab, under App Credentials, you can find the Client ID and Client Secret.",
+   "check": "verified"
+  },
+  {
+   "title": "Set the Authorized Redirect URI",
+   "who": "you",
+   "duration": "3 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add the callback URL https://backend.composio.dev/api/v3/toolkits/auth/callback in the OAuth Information section."
+   ],
+   "src": "S6",
+   "quote": "add the following URL: https://backend.composio.dev/api/v3/toolkits/auth/callback",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Scopes",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Under the Scopes tab, under Build your app, hit the + Add Scopes button to select required scopes."
+   ],
+   "src": "S6",
+   "quote": "Under the Scopes tab, under Build your app, hit the + Add Scopes button to get a list of products with their scopes.",
+   "check": "verified"
+  },
+  {
+   "title": "Test Locally",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to the Local Test page and choose Add App Now to connect your own test account."
+   ],
+   "src": "S4",
+   "quote": "navigate to the Local Test page, and choose Add App Now.",
+   "check": "verified"
+  },
+  {
+   "title": "Submit for Production Review",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Recreate the app under your official Zoom account and submit it for review."
+   ],
+   "src": "S1",
+   "quote": "Once we recreate the app under our official Zoom account and submit it for review",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App descriptions",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "this timeline is highly contingent on app descriptions",
+   "check": "verified"
+  },
+  {
+   "item": "Documentation",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "documentation",
+   "check": "unverified"
+  },
+  {
+   "item": "Screenshot content",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "screenshot content",
+   "check": "unverified"
+  },
+  {
+   "item": "Quality of functional testing",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "the quality of functional testing",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "App review",
+   "trigger": "Submitting the application for production publication",
+   "wait": "around 7 business days or up to 3 weeks if updates/fixes are needed",
+   "what_they_check": "App readiness, compliance with terms and policies, app descriptions, documentation, screenshot content, and functional testing",
+   "required": true,
+   "src": "S2",
+   "quote": "Zoom’s current timeline for app approval is around 7 business days after submission.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Development mode restriction limiting logins to the same Zoom org",
+   "how_to_proceed": "Get your app approved for production access or request an external beta test in the production tab",
+   "src": "S1",
+   "quote": "Zoom apps are limited to user accounts in the same Zoom org as the app while in development mode.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Access tokens expire after one hour and can be refreshed using a refresh token.",
+   "src": "S4",
+   "quote": "Access tokens expire after one hour. After your access token expires, you can follow the refresh flow to get a new one.",
+   "check": "verified"
+  },
+  {
+   "text": "Each upgrade in which new or different scopes are requested requires a unique Submission Review.",
+   "src": "S2",
+   "quote": "Each upgrade (in which new or different scopes are requested) will require a unique Submission Review.",
+   "check": "verified"
+  },
+  {
+   "text": "External beta test is only valid for 30 days.",
+   "src": "S1",
+   "quote": "yes. the external best test is only valid for 30 days.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "meeting:read",
+   "note": "Allows reading meeting details",
+   "src": "S6",
+   "quote": "meeting:read",
+   "check": "unverified"
+  },
+  {
+   "scope": "meeting:write",
+   "note": "Allows creating or modifying meetings",
+   "src": "S6",
+   "quote": "meeting:write",
+   "check": "unverified"
+  },
+  {
+   "scope": "recording:read",
+   "note": "Allows reading cloud recordings",
+   "src": "S6",
+   "quote": "recording:read",
+   "check": "unverified"
+  },
+  {
+   "scope": "recording:write",
+   "note": "Allows managing cloud recordings",
+   "src": "S6",
+   "quote": "recording:write",
+   "check": "unverified"
+  },
+  {
+   "scope": "webinar:read",
+   "note": "Allows reading webinar details",
+   "src": "S6",
+   "quote": "webinar:read",
+   "check": "unverified"
+  },
+  {
+   "scope": "webinar:write:registrant",
+   "note": "Allows managing webinar registrants",
+   "src": "S6",
+   "quote": "webinar:write:registrant",
+   "check": "verified"
+  },
+  {
+   "scope": "report:read:admin",
+   "note": "Allows reading reports as admin",
+   "src": "S6",
+   "quote": "report:read:admin",
+   "check": "verified"
+  },
+  {
+   "scope": "device:read:admin",
+   "note": "Allows reading device information as admin",
+   "src": "S6",
+   "quote": "device:read:admin",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find URLs",
+  "Prepare scope lists and configurations",
+  "Draft review answers and documentation",
+  "Run a test connection via local test configurations"
+ ],
+ "you_must": [
+  "Sign in to the Zoom App Marketplace",
+  "Accept legal terms and policies",
+  "Submit the app for review in the Zoom App Marketplace",
+  "Provide test accounts or reviewer credentials if required"
+ ],
+ "uncertain": [
+  "Exact current business day turnaround time beyond historical forum reports",
+  "Exact list of all mandatory legal URL fields required during app submission"
+ ],
+ "slug": "zoom",
+ "query": "Zoom",
+ "generated_at": "2026-12-04T18:53:48+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 60.7,
+  "searches": [
+   "Zoom OAuth app create client ID redirect URI developer documentation",
+   "Zoom OAuth app review approval verification publish production",
+   "Zoom OAuth scopes access token expiry refresh token",
+   "Zoom app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Zoom OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "zoom",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "around 3 weeks",
+   "wait_reason": "Marketplace app review team processing time and potential feedback cycles"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates.0.required",
+   "from": "missing",
+   "to": "true",
+   "why": "Rule 2: Unreviewed apps are restricted to the same Zoom org, requiring a production/beta review gate for external users.",
+   "src": "S1",
+   "quote": "Zoom apps are limited to user accounts in the same Zoom org as the app while in development mode."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://marketplace.zoom.us/develop/create",
+   "status": 200,
+   "final_url": "https://marketplace.zoom.us/develop/create",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://zoom.us/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to zoom.us for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://zoom.us/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://zoom.us/oauth/token matches the guide",
+   "scopes_supported": [
+    "openid",
+    "email",
+    "profile"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 16,
+  "other_source": 0,
+  "unverified": 7
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://devforum.zoom.us/t/questions-about-oauth-app-testing-production-verification-and-transcript-access/134167",
+   "title": "Questions About OAuth App Testing, Production Verification, and Transcript Access - App Marketplace / App Submission - Zoom Developer Forum",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://devforum.zoom.us/t/oauth-app-publishing-timelines/13132",
+   "title": "Oauth App Publishing Timelines - API and Webhooks - Zoom Developer Forum",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.zoom.us/docs/internal-apps/s2s-oauth/",
+   "title": "Server-to-Server OAuth - Internal Apps - Zoom Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.zoom.us/docs/integrations/oauth/",
+   "title": "OAuth 2.0 - Integrations - Zoom Developer Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://devforum.zoom.us/t/help-with-oauth-and-redirect-uri/95378",
+   "title": "Help with OAuth and redirect uri - API and Webhooks - Zoom Developer Forum",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://composio.dev/auth/zoom",
+   "title": "How to connect Zoom to Composio with your own OAuth app | Composio",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

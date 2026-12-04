@@ -1,0 +1,342 @@
+{
+ "app": "Shopify",
+ "website": "https://www.shopify.com",
+ "summary": "Easy difficulty because you can register a developer account, configure app credentials and redirect URIs, and connect without a listing review.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://shopify.dev",
+ "authorize_url": "https://{shop}/admin/oauth/authorize",
+ "token_url": "https://{shop}/admin/oauth/access_token",
+ "stages": [
+  {
+   "title": "Register Developer Account and App",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign up for a Shopify Partners account.",
+    "Navigate to the Dev Dashboard to create a new app."
+   ],
+   "src": "S2",
+   "quote": "You have your app's client ID and client secret from the Dev Dashboard.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URIs and Scopes",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard.",
+    "Determine and specify the required access scopes needed by your application."
+   ],
+   "src": "S2",
+   "quote": "You've added your app's redirect URI to Allowed redirection URL(s) on an app version in the Dev Dashboard",
+   "check": "verified"
+  },
+  {
+   "title": "Initiate OAuth Authorization Flow",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct the authorization URL with client_id, scope, redirect_uri, and a random state nonce.",
+    "Redirect the merchant to Shopify's authorization page."
+   ],
+   "src": "S2",
+   "quote": "Construct the authorization URL and redirect the merchant to it. Include a randomly generated state value (nonce)",
+   "check": "verified"
+  },
+  {
+   "title": "Validate Callback and Exchange Code",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Validate the state parameter, verify the HMAC signature using your client secret, and validate the shop domain format.",
+    "Send a POST request to Shopify's token endpoint including expiring=1 to exchange the authorization code for an offline access token and refresh token."
+   ],
+   "src": "S2",
+   "quote": "Exchange the authorization code for an offline access token by sending a POST request to Shopify's token endpoint.",
+   "check": "verified"
+  },
+  {
+   "title": "Submit App for Review",
+   "who": "you",
+   "duration": "30 min",
+   "required_for": "production",
+   "steps": [
+    "Fix any issues identified on the Shopify App Store review page while the app is in Draft status.",
+    "Click the Submit your app button to send your app for review."
+   ],
+   "src": "S3",
+   "quote": "You must fix any issues that are identified on the Shopify App Store review page before you can submit your app for review.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Client ID and client secret",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "You have your app's client ID and client secret from the Dev Dashboard.",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "You've added your app's redirect URI to Allowed redirection URL(s)",
+   "check": "verified"
+  },
+  {
+   "item": "Access scopes configuration",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "You know which access scopes your app requires.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "App Store Review",
+   "trigger": "Submitting a public app for listing on the Shopify App Store",
+   "wait": "Days to weeks",
+   "what_they_check": "Requirements for safe, quality apps and listing content",
+   "src": "S3",
+   "quote": "When you submit an app, it goes through an app review process to make sure that it meets Shopify's requirements for safe, quality apps.",
+   "required": false,
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "App fails core requirements during review",
+   "how_to_proceed": "The app moves to Paused status; review the email outlining required changes, make the updates, and click Submit fixes.",
+   "src": "S3",
+   "quote": "If your app doesn't meet core requirements that prevent a reviewer from reviewing your app, then your app moves to the Paused status and then you’ll receive an email that outlines required changes.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "All apps created on or after December 1, 2026 must use expiring offline access tokens by including expiring=1 in the request.",
+   "src": "S1",
+   "quote": "All apps created on or after December 1, 2026 must use expiring offline access tokens.",
+   "check": "verified"
+  },
+  {
+   "text": "Shopify keeps one current expiring offline token per app and store; acquiring a new one retires older expiring offline tokens.",
+   "src": "S1",
+   "quote": "Shopify keeps one current expiring offline token per app and store: when your app acquires a new one... older expiring offline tokens for the same app and store are retired.",
+   "check": "verified"
+  },
+  {
+   "text": "Online access tokens expire after 24 hours or when the user logs out of the Shopify admin.",
+   "src": "S1",
+   "quote": "An online token expires after 24 hours or when the user logs out of the Shopify admin, whichever comes first.",
+   "check": "verified"
+  },
+  {
+   "text": "A write scope includes its matching read scope.",
+   "src": "S2",
+   "quote": "A write_* scope includes its matching read_* scope",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "read_products",
+   "note": "Allows reading product data.",
+   "src": "S2",
+   "quote": "read_products",
+   "check": "unverified"
+  },
+  {
+   "scope": "write_orders",
+   "note": "Allows reading and writing order data.",
+   "src": "S2",
+   "quote": "write_orders",
+   "check": "unverified"
+  },
+  {
+   "scope": "read_all_orders",
+   "note": "Grants access to all relevant orders rather than the default 60-day window when combined with read_orders or write_orders.",
+   "src": "S6",
+   "quote": "All relevant orders rather than the default window of orders created within the last 60 days.",
+   "check": "verified"
+  },
+  {
+   "scope": "read_customers",
+   "note": "Allows reading customer data.",
+   "src": "S6",
+   "quote": "Customer",
+   "check": "unverified"
+  }
+ ],
+ "agent_can": [
+  "Prepare the list of required access scopes and construct the authorization URL.",
+  "Generate and store random state nonces for CSRF protection.",
+  "Validate the callback parameters, HMAC signature, and shop domain format.",
+  "Perform the token exchange request and refresh token flow."
+ ],
+ "you_must": [
+  "Sign up for a Shopify Partners account and create the app in the Dev Dashboard.",
+  "Configure app credentials and allowed redirect URIs in the Dev Dashboard.",
+  "Accept legal terms and submit the app for review to achieve production status."
+ ],
+ "uncertain": [
+  "Exact quantitative review turnaround time in days for public app submission."
+ ],
+ "slug": "shopify",
+ "query": "Shopify",
+ "generated_at": "2026-12-04T19:12:09+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 63.5,
+  "searches": [
+   "Shopify OAuth app create client ID redirect URI developer documentation",
+   "Shopify OAuth app review approval verification publish production",
+   "Shopify OAuth scopes access token expiry refresh token",
+   "Shopify app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Shopify OAuth scopes that require verification security assessment or partner approval",
+   "Shopify developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Shopify OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "shopify",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": false,
+  "managed_schemes": []
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "days to weeks",
+   "wait_reason": "Shopify app review process for public distribution"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "Marketplace / directory / app-store listings are optional; custom apps or distributed apps can be installed without the App Store listing review.",
+   "src": "S4",
+   "quote": "Shopify does not impose a specific limit on the number of custom apps you can create within your Partner account. Custom apps are designed to add features to a client’s Shopify store and are typically developed for individual clients."
+  },
+  {
+   "field": "time.production",
+   "from": "days to weeks",
+   "to": "same day",
+   "why": "Since the App Store listing is optional for custom or distributed deployment, production connection time without a listing review is same day.",
+   "src": "S4",
+   "quote": "Shopify does not impose a specific limit on the number of custom apps you can create within your Partner account."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "Shopify app review process for public distribution",
+   "to": "none",
+   "why": "With marketplace listing treated as optional, there is no mandatory wait reason for non-public distribution.",
+   "src": "S4",
+   "quote": "Custom apps are designed to add features to a client’s Shopify store and are typically developed for individual clients."
+  },
+  {
+   "field": "summary",
+   "from": "Moderate difficulty because you must register a developer account, configure app credentials and redirect URIs, and public distribution requires Shopify app store review.",
+   "to": "Easy difficulty because you can register a developer account, configure app credentials and redirect URIs, and connect without a listing review.",
+   "why": "Updated to reflect easy difficulty and optional listing review.",
+   "src": "S4",
+   "quote": "Shopify does not impose a specific limit on the number of custom apps you can create within your Partner account."
+  },
+  {
+   "field": "gates",
+   "from": "[{\"name\": \"App Store Review\", ...}]",
+   "to": "[{\"name\": \"App Store Review\", ..., \"required\": false}]",
+   "why": "Marked app store review gate as required: false since directory listings are optional.",
+   "src": "S4",
+   "quote": "Custom apps are designed to add features to a client’s Shopify store and are typically developed for individual clients."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://shopify.dev",
+   "status": 200,
+   "final_url": "https://shopify.dev/docs",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://{shop}/admin/oauth/authorize",
+   "result": "fail",
+   "detail": "ConnectionError",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://{shop}/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 15,
+  "other_source": 0,
+  "unverified": 3
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
+   "title": "Access tokens",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps",
+   "title": "Authenticate a standalone or API-only app",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
+   "title": "About the app review process",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://community.shopify.com/t/limit-on-number-of-apps-i-can-create-on-my-shopify-partners-account/398787/2",
+   "title": "Limit on number of apps I can create on my Shopify Partners account.",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://shopify.dev/changelog/posts/expiring-offline-access-tokens-required-for-new-custom-apps-as-of-december-1-2026",
+   "title": "Expiring offline access tokens required for new custom apps as of December 1, 2026 - Shopify developer changelog",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://shopify.dev/docs/api/usage/access-scopes",
+   "title": "Shopify API access scopes",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

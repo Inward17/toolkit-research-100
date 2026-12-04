@@ -1,0 +1,67 @@
+[
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "category": "CRM and Sales",
+  "one_liner": "Marketing, sales, and customer service platform with a comprehensive REST API and MCP support.",
+  "auth_methods": [
+   "oauth2",
+   "bearer_token"
+  ],
+  "auth_note": "HubSpot sunset legacy API keys in 2022. It now uses Private App Access Tokens (bearer tokens) for single-account integrations and OAuth 2.0 for multi-account/marketplace apps.",
+  "access": "self_serve",
+  "access_note": "API access is available on all tiers, including Free. Developers can create free 'Developer Test Accounts' with full feature access for sandboxing.",
+  "api_type": [
+   "rest"
+  ],
+  "api_breadth": "broad",
+  "api_note": "Hundreds of endpoints covering CRM, CMS, Marketing, and Automation. Note: Custom Objects require an Enterprise subscription.",
+  "official_mcp": "beta",
+  "mcp_note": "HubSpot provides an official remote MCP server (mcp.hubspot.com) in public beta for CRM data access.",
+  "verdict": "ready",
+  "blocker": "none",
+  "blocker_note": "none",
+  "evidence": [
+   {
+    "field": "auth_methods",
+    "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/intro-to-auth",
+    "quote": "There are two ways to authenticate calls to HubSpot\u2019s APIs: OAuth, and private app access tokens."
+   },
+   {
+    "field": "access",
+    "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+    "quote": "Product Tier ... Free and Starter ... 250,000 / day"
+   },
+   {
+    "field": "official_mcp",
+    "url": "https://developers.hubspot.com/ai-tools/mcp",
+    "quote": "The HubSpot MCP server enables you to give any MCP-compatible AI tool or agent secure read and write access to your HubSpot CRM data"
+   }
+  ],
+  "confidence": "high",
+  "changes": [
+   {
+    "field": "auth_methods",
+    "from": [
+     "oauth2",
+     "api_key"
+    ],
+    "to": [
+     "oauth2",
+     "bearer_token"
+    ],
+    "reason": "HubSpot officially sunset 'API Keys' in November 2022, replacing them with Private App Access Tokens which use the Bearer authentication scheme.",
+    "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/intro-to-auth"
+   },
+   {
+    "field": "api_note",
+    "from": "Broad API covering CRM objects (contacts, deals, engagements), marketing, sales, and service functionalities. API availability may vary by subscription tier.",
+    "to": "Hundreds of endpoints covering CRM, CMS, Marketing, and Automation. Note: Custom Objects require an Enterprise subscription.",
+    "reason": "Added specific mention of the common 'Custom Objects' enterprise gate which is a frequent blocker for advanced CRM integrations.",
+    "url": "https://developers.hubspot.com/docs/api-reference/latest/crm/objects/custom-objects/guide"
+   }
+  ],
+  "verifier_status": "corrected",
+  "verifier_note": "Updated authentication methods to reflect the 2022 sunset of API keys. Verified the official MCP server status and URL. Added specific tier limitation for Custom Objects to the API note."
+ }
+]

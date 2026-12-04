@@ -1,0 +1,52 @@
+<p class="lede">What the problem is, what I chose to build and why, how the agent works, and how far its guides can be trusted.</p>
+
+<h2>The developer's problem</h2>
+<div class="card small">
+<p>An agent builder wants their users to connect, say, Gmail. Each connection is a token issued to <b>the builder's OAuth app</b>, a client ID and secret registered once with the provider. One OAuth app serves every user, so its status decides who can connect: in testing mode only listed testers can, and with an unverified app users may be capped or warned. Only a reviewed app can serve everyone.</p>
+<p>Registering the app takes minutes. The real uncertainty is the time <i>after</i> that: is there a review, is it required or optional, what does it ask for, and how long is the wait? That is what developers piece together from docs and emails, so it is what each guide puts first: three numbers (hands-on time, first test connection, any user can connect) and a list of approval gates, each marked <b>required</b> or <b>optional</b>.</p>
+<p>Composio already ships managed OAuth apps for 139 toolkits, and 548 OAuth toolkits need the developer's own app (<a href="https://docs.composio.dev/toolkits/managed-auth" target="_blank">managed-auth directory</a>). Developers also move off managed apps for branding, custom scopes or rate limits. Each guide therefore says up front whether a managed app exists, so the developer knows if they can launch today and follow the guide later.</p>
+</div>
+
+<h2>Scope decisions</h2>
+<ul class="clean small">
+<li><b>Path to approval rather than click-by-click screenshots.</b> Composio's existing per-app pages already show the console clicks. What is missing is the time, the gates and the blockers, and that is where developers lose weeks.</li>
+<li><b>Required vs optional gates.</b> The single most common error, for both the agent and the docs a developer skims, was treating a marketplace listing (Slack, GitHub, Notion) as a required review. Every gate now carries that flag.</li>
+<li><b>Agent vs you.</b> Each guide splits steps between those an agent can do (find URLs, prepare scope justifications, draft privacy policy and review answers, run a test connection) and those only the developer can do (accept terms, verify a domain or business, record a demo video, pay).</li>
+<li><b>Progress, not just reading.</b> Steps and requirements can be ticked off (saved in the browser), and a guide can be copied as Markdown or printed to share with a teammate.</li>
+<li><b>16 apps: 11 chosen for different challenges, plus 5 held-out apps (Dropbox, Shopify, Xero, Discord, Jira) for an honest accuracy check.</b> No review: GitHub, Notion, Slack (with a rate-limit catch). Tenant admin consent: Microsoft. Security assessment: Gmail. Required review: Zoom, QuickBooks. Install cap: HubSpot. Packaging: Salesforce. Paid API: X.</li>
+</ul>
+
+<h2>How the agent writes a guide (live, about 1–3 minutes)</h2>
+<ol class="small">
+<li>Runs five web searches (Firecrawl): app registration, review/approval, scopes and tokens, distribution limits, and developers' reported wait times.</li>
+<li>Reads up to 7 pages: up to 5 from the provider's own domain plus at most 2 third-party pages.</li>
+<li>Checks Composio's toolkit API for a managed OAuth app.</li>
+<li><b>Writer:</b> an LLM writes the guide in a fixed schema. Every requirement, gate, blocker and gotcha must cite a source with an exact quote.</li>
+<li><b>Critic:</b> a second LLM pass looks for the known failure modes: optional listings treated as required, missing caps or gates, inconsistent times, and numbers with no source. It fixes them and logs each change, which the guide page shows.</li>
+<li><b>Probes:</b> the agent opens the developer portal and calls the provider's authorize endpoint with a fake client ID; a live endpoint answers with an error or sign-in, not a 404. It also fetches the OpenID discovery document and compares its token URL with the guide's.</li>
+<li><b>Quote check:</b> no LLM involved. Each quote is looked for on the page it cites; anything not found is marked <span class="ev unverified">[unverified]</span> on the page.</li>
+</ol>
+
+<h2>Verification: what was checked and what it found</h2>
+<div id="vtable" class="card small">Loading…</div>
+<div class="card small" style="margin-top:10px">
+<p><b>Lesson 1: a quote check is not a correctness check.</b> Version 1 had nearly 100% of quotes found on their pages, yet got only about one judgment in five right. The quotes were real but described the wrong thing: Marketplace listing rules read as required review, and brand verification read as the whole Gmail story. Real accuracy needs labels a person has checked.</p>
+<p><b>Lesson 2: the biggest facts are often recent changes.</b> Slack's 2025 rate limits for non-Marketplace apps, HubSpot's 25-install cap and the end of legacy public apps (2026), and Salesforce's switch from Connected Apps to External Client Apps (Spring '26). Neither the agent's first draft nor older blog posts had them.</p>
+<p><b>Lesson 2b: prompt fixes move errors, they don't remove them.</b> The critic step lifted accuracy from 21% to 48%. Pushing it to call more gates optional (v3) made it under-call install caps; requiring proof before calling a gate optional (v4) made it over-cautious. On 5 apps it was never tuned on it scored 20–33%. The live agent therefore uses v4, because its errors are conservative, and every library guide is checked by a person, with corrections listed on the guide.</p>
+<p><b>Lesson 3: hands-on attempts find what docs don't say.</b> Google labels the app by its <i>redirect domain</i>: with Composio's callback, users see “composio.dev has not completed the Google verification process”. To verify under your own brand you need a redirect on a domain you own. GitHub's form rejects an empty extra redirect row. Google has a new “Use this client for an AI-powered agent” option. These now appear in the reviewed guides.</p>
+</div>
+
+<h2>What remains uncertain</h2>
+<ul class="clean small">
+<li>Review turnaround times (Zoom, HubSpot, Intuit, Google) come from vendor statements and developer reports, not from submitting a review. No app was submitted for review, and no paid account was used.</li>
+<li>Hands-on attempts covered GitHub and Google; Slack, Microsoft and the others were checked against docs only.</li>
+<li>Guides that are agent-only (not marked “human-checked”) carry the agent's error rate shown above. Use their source links.</li>
+<li>Provider rules change monthly; each guide shows the date it was researched.</li>
+</ul>
+<script>
+fetch('accuracy.json').then(r => r.json()).then(rows => {
+  document.getElementById('vtable').innerHTML = `<table><tr><th>Version</th><th>Judgments right</th><th>Difficulty</th><th>Required gate</th><th>Time to production</th></tr>` +
+    rows.map(r => `<tr><td>${r.label}</td><td><b>${Math.round(100 * r.accuracy)}%</b></td><td>${r.per_field.difficulty}</td><td>${r.per_field.gate}</td><td>${r.per_field.production}</td></tr>`).join('') +
+    `</table><p class="muted">Scored against labels for 11 apps that were checked against official docs (data/gold.json), 3 judgments per app. Human corrections were applied after scoring, so they don't inflate these numbers.</p>`;
+}).catch(() => document.getElementById('vtable').textContent = 'Run agent/score.py to produce accuracy numbers.');
+</script>

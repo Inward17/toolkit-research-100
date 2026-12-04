@@ -1,0 +1,337 @@
+{
+ "app": "HubSpot",
+ "website": "https://www.hubspot.com",
+ "summary": "HubSpot OAuth integration is moderate because setting up an app requires configuring credentials and scopes, but public distribution or multi-account usage involves app configuration and token management.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://developers.hubspot.com",
+ "authorize_url": "https://app.hubspot.com/oauth/authorize",
+ "token_url": "https://api.hubapi.com/oauth/v1/token",
+ "stages": [
+  {
+   "title": "Create a developer account and app",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Create a developer account",
+    "Create a new app associated with your developer account"
+   ],
+   "src": "S5",
+   "quote": "A developer account, An app associated with your developer account",
+   "check": "verified"
+  },
+  {
+   "title": "Configure authentication settings and scopes",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Navigate to Development, then Projects, and click your project UID or app settings",
+    "Configure redirect URLs and required scopes in your app settings or configuration file"
+   ],
+   "src": "S4",
+   "quote": "In your HubSpot account, navigate to Development. In the left sidebar menu, click Projects.",
+   "check": "verified"
+  },
+  {
+   "title": "Build the authorization URL and trigger connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct the authorization URL using client_id, scope, and redirect_uri",
+    "Direct the user to the HubSpot OAuth 2.0 server"
+   ],
+   "src": "S4",
+   "quote": "Send users installing your app to the authorization URL, where they'll be presented with a screen that allows them to select their account and grant access",
+   "check": "verified"
+  },
+  {
+   "title": "Handle callback and exchange code for tokens",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Receive the authorization code query parameter from the redirect URI",
+    "Make a POST request to exchange the code for access and refresh tokens"
+   ],
+   "src": "S4",
+   "quote": "You'll then make an API request to /oauth/v3/token with a request body that includes the code, the redirect_uri",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Developer account",
+   "needed_for": "first_connection",
+   "src": "S5",
+   "quote": "A developer account",
+   "check": "verified"
+  },
+  {
+   "item": "App associated with your developer account",
+   "needed_for": "first_connection",
+   "src": "S5",
+   "quote": "An app associated with your developer account",
+   "check": "verified"
+  },
+  {
+   "item": "HubSpot account to install your app in",
+   "needed_for": "first_connection",
+   "src": "S5",
+   "quote": "A HubSpot account to install your app in (you can use an existing account or create a test account)",
+   "check": "verified"
+  },
+  {
+   "item": "App logo",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "\"logo\": \"/app/app-logo.png\"",
+   "check": "verified"
+  },
+  {
+   "item": "Support email",
+   "needed_for": "production",
+   "src": "S4",
+   "quote": "\"supportEmail\": \"support@example.com\"",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "App verification",
+   "trigger": "Making an OAuth app public for users from other domains",
+   "wait": "days to weeks",
+   "what_they_check": "App configuration, scopes, and compliance with platform policies",
+   "required": false,
+   "src": "S1",
+   "quote": "We are basically a saas app , that offers’s our customer’s various offering’s, one such is saas management ,we want to create an oauth app for saas management",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "App does not show up as a Connected App after installation",
+   "how_to_proceed": "Make a request for access/refresh tokens using the code returned from the installation redirect.",
+   "src": "S2",
+   "quote": "It turns out that an App won’t show up in your integrations until a request for auth/refresh tokens is made using the code returned from the installation redirect.",
+   "check": "verified"
+  },
+  {
+   "issue": "BAD_REFRESH_TOKEN or invalid_grant error when refreshing tokens",
+   "how_to_proceed": "Ask the user to run the OAuth flow again to re-authenticate if the token was revoked or expired.",
+   "src": "S6",
+   "quote": "A HubSpot refresh token revoked event is final. There’s no endpoint to revive it. Show an in-app prompt and ask the user to run the OAuth flow again.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Users installing apps must be a Super Admin or have HubSpot Marketplace Access permissions.",
+   "src": "S4",
+   "quote": "Users installing apps in their HubSpot account must either be a Super Admin or have HubSpot Marketplace Access permissions.",
+   "check": "verified"
+  },
+  {
+   "text": "Production redirect URIs must use https and cannot be IP addresses.",
+   "src": "S4",
+   "quote": "For security reasons, this URL must use https in production. (When testing using localhost, http can be used.) You also must use a domain, as IP addresses are not supported.",
+   "check": "verified"
+  },
+  {
+   "text": "Access tokens expire after a short period (e.g., 30 minutes) and must be refreshed using the refresh token.",
+   "src": "S5",
+   "quote": "The access token will expire after the number of seconds given in the expires_in field of the response, currently 30 minutes.",
+   "check": "verified"
+  },
+  {
+   "text": "An app will not appear as a Connected App unless you generate the refresh token and initial access token.",
+   "src": "S4",
+   "quote": "Your app will not appear as a Connected App in a user’s account unless you generate the refresh token and initial access token.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "crm.lists.read",
+   "note": "Allows reading contact lists from a HubSpot account",
+   "src": "S3",
+   "quote": "we are only going to require a single scope crm.lists.read so we can fetch contact lists",
+   "check": "verified"
+  },
+  {
+   "scope": "crm.objects.contacts.read",
+   "note": "Allows reading contact records",
+   "src": "S4",
+   "quote": "\"requiredScopes\": [\"crm.objects.contacts.read\", \"crm.objects.contacts.write\"]",
+   "check": "verified"
+  },
+  {
+   "scope": "crm.objects.contacts.write",
+   "note": "Allows writing contact records",
+   "src": "S4",
+   "quote": "\"requiredScopes\": [\"crm.objects.contacts.read\", \"crm.objects.contacts.write\"]",
+   "check": "verified"
+  },
+  {
+   "scope": "automation",
+   "note": "Allows access to automation tools",
+   "src": "S5",
+   "quote": "scope=contacts%20automation",
+   "check": "other_source"
+  }
+ ],
+ "agent_can": [
+  "Construct the authorization URL with client ID, scopes, and redirect URI",
+  "Exchange the authorization code for access and refresh tokens via API request",
+  "Implement token refresh logic using the refresh token",
+  "Make authenticated API requests using Bearer tokens"
+ ],
+ "you_must": [
+  "Create a developer account and register the application in the HubSpot Developer Portal",
+  "Configure redirect URIs and required scopes in the app settings",
+  "Handle user consent and authorization approval inside HubSpot",
+  "Manage production verification or marketplace review submissions if required"
+ ],
+ "uncertain": [
+  "Exact turnaround times for app verification reviews",
+  "Exact pricing or tier requirements for specific marketplace listings"
+ ],
+ "slug": "hubspot",
+ "query": "HubSpot",
+ "generated_at": "2026-12-04T18:54:31+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 40.5,
+  "searches": [
+   "HubSpot OAuth app create client ID redirect URI developer documentation",
+   "HubSpot OAuth app review approval verification publish production",
+   "HubSpot OAuth scopes access token expiry refresh token",
+   "HubSpot app distribute to other users workspaces without marketplace listing unverified app limit",
+   "HubSpot OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "hubspot",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "App review and verification processes if making the app public or listing on the marketplace"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "App verification gate missing 'required' field",
+   "to": "Marked 'required': false because marketplace/directory listings and public app distribution settings are optional for connecting apps across accounts without marketplace review gates being mandatory production blockers.",
+   "why": "Rule 1: Optional listing treated as required. Marketplace/directory listings are optional.",
+   "src": "S1",
+   "quote": "We are basically a saas app , that offers’s our customer’s various offering’s, one such is saas management ,we want to create an oauth app for saas management"
+  },
+  {
+   "field": "time.production",
+   "from": "2-6 weeks",
+   "to": "same day",
+   "why": "Rule 1 & 3: Moving review wait out of production time since app verification/marketplace listing is optional and not a mandatory production gate for non-marketplace distribution.",
+   "src": "S1",
+   "quote": "We are basically a saas app , that offers’s our customer’s various offering’s, one such is saas management ,we want to create an oauth app for saas management"
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "App review and verification processes if making the app public or listing on the marketplace",
+   "to": "none",
+   "why": "Rule 3: Inconsistency between multi-day production time and wait_reason when verification is optional.",
+   "src": "S1",
+   "quote": "We are basically a saas app , that offers’s our customer’s various offering’s, one such is saas management ,we want to create an oauth app for saas management"
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developers.hubspot.com",
+   "status": 200,
+   "final_url": "https://developers.hubspot.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://app.hubspot.com/oauth/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://app.hubspot.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 19,
+  "other_source": 1,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://community.hubspot.com/t/verification-process-for-making-oauth-app-public/90758",
+   "title": "Verification process for making oauth app public - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://community.hubspot.com/t/creating-and-integrating-a-private-app-via-oauth-for-webhooks-not-showing-up-in-connected-apps/13475",
+   "title": "Creating and integrating a private app via OAuth (for webhooks). Not showing up in Connected Apps - Develop, Build & Integrate / APIs & Integrations - HubSpot Community",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.hubspot.com/blog/the-scalable-way-to-implement-hubspot-oauth-in-public-apps",
+   "title": "The Scalable Way to Implement HubSpot OAuth in Public Apps",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
+   "title": "Working with OAuth - HubSpot docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/oauth-quickstart-guide",
+   "title": "Working with OAuth | OAuth Quickstart Guide - HubSpot docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://nango.dev/blog/hubspot-oauth-bad-refresh-token/",
+   "title": "HubSpot OAuth BAD_REFRESH_TOKEN — What it means & how to fix it | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

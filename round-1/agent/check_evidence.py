@@ -31,7 +31,7 @@ _cache = {}
 
 
 def load(path):
-    files = sorted(glob.glob(os.path.join(path, "*.json"))) if os.path.isdir(path) else [path]
+    files = sorted(f for f in glob.glob(os.path.join(path, "*.json")) if not f.endswith(".trace.json"))         if os.path.isdir(path) else [path]
     return [r for f in files for r in json.load(open(f, encoding="utf-8"))]
 
 

@@ -1,0 +1,142 @@
+{
+ "summary": {
+  "records": 3,
+  "evidence_rows": 14,
+  "by_result": {
+   "grounded": 14
+  },
+  "records_with_schema_issues": 0,
+  "records_with_dead_or_ungrounded": 0
+ },
+ "records": [
+  {
+   "id": 2,
+   "app": "HubSpot",
+   "schema_issues": [
+    "verdict_derived"
+   ],
+   "evidence": [
+    {
+     "field": "auth_methods",
+     "url": "https://developers.hubspot.com/docs/apps/legacy-apps/authentication/intro-to-auth",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "access",
+     "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "official_mcp",
+     "url": "https://developers.hubspot.com/ai-tools/mcp",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    }
+   ],
+   "dead": 0,
+   "ungrounded": 0
+  },
+  {
+   "id": 14,
+   "app": "Front",
+   "schema_issues": [],
+   "evidence": [
+    {
+     "field": "auth_methods",
+     "url": "https://dev.frontapp.com/docs/authentication",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "access",
+     "url": "https://dev.frontapp.com/docs/welcome",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "api_type",
+     "url": "https://dev.frontapp.com/docs/welcome",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "api_breadth",
+     "url": "https://dev.frontapp.com/docs/welcome",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "official_mcp",
+     "url": "https://dev.frontapp.com/docs/mcp-server",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "verdict",
+     "url": "https://dev.frontapp.com/docs/authentication",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "blocker",
+     "url": "https://dev.frontapp.com/docs/authentication",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    }
+   ],
+   "dead": 0,
+   "ungrounded": 0
+  },
+  {
+   "id": 41,
+   "app": "Shopify",
+   "schema_issues": [
+    "verdict_derived"
+   ],
+   "evidence": [
+    {
+     "field": "auth_methods",
+     "url": "https://shopify.dev/docs/api/usage/authentication",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "access",
+     "url": "https://shopify.dev/docs/api",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "official_mcp",
+     "url": "https://shopify.dev/docs/api/ai-toolkit",
+     "status": 200,
+     "overlap": 1.0,
+     "result": "grounded"
+    },
+    {
+     "field": "api_type",
+     "url": "https://shopify.dev/docs/api/admin-graphql",
+     "status": 200,
+     "overlap": 0.8571428571428571,
+     "result": "grounded"
+    }
+   ],
+   "dead": 0,
+   "ungrounded": 0
+  }
+ ]
+}

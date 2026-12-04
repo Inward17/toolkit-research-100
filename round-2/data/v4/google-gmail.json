@@ -1,0 +1,315 @@
+{
+ "app": "Google Gmail",
+ "website": "https://developers.google.com/identity/protocols/oauth2",
+ "summary": "Hard because Gmail uses restricted scopes requiring strict brand verification, compliance reviews, and potentially a security assessment before general users can connect without warnings.",
+ "difficulty": "hard",
+ "time": {
+  "hands_on": "30-60 min",
+  "first_connection": "same day",
+  "production": "days to weeks",
+  "wait_reason": "Google Trust & Safety verification review for sensitive and restricted scopes"
+ },
+ "developer_portal": "https://console.developers.google.com/",
+ "authorize_url": "https://accounts.google.com/o/oauth2/v2/auth",
+ "token_url": "https://oauth2.googleapis.com/token",
+ "stages": [
+  {
+   "title": "Create project and enable Gmail API",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Google API Console and click Create project, enter a name, and click Create.",
+    "Open the API Library in the Google API Console, search for the Gmail API, and click Enable."
+   ],
+   "src": "S5",
+   "quote": "Go to the Google API Console. Click Create project, enter a name, and click Create.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth consent screen and branding",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Configure your OAuth Consent Screen in the Cloud Console's Branding page.",
+    "Provide a valid app name, logo, home page, privacy policy link, and terms of service."
+   ],
+   "src": "S5",
+   "quote": "App branding information is configured from the OAuth Branding page.",
+   "check": "verified"
+  },
+  {
+   "title": "Create authorization credentials and redirect URIs",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Clients page and click Create Client.",
+    "Select the Web application application type, fill in the form, and specify authorized redirect URIs."
+   ],
+   "src": "S6",
+   "quote": "1. Go to the Clients page. 2. Click Create Client. 3. Select the Web application application type.",
+   "check": "verified"
+  },
+  {
+   "title": "Run first test connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Plug the client ID and secret into your auth layer using your redirect URI.",
+    "Perform an initial sign-in with your test developer account to verify token exchange works."
+   ],
+   "src": "S5",
+   "quote": "Use separate projects for testing and production",
+   "check": "verified"
+  },
+  {
+   "title": "Submit app for verification",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Review your scope use and ensure minimal necessary access is requested.",
+    "Submit your production app that uses sensitive or restricted scopes for verification from the API Console."
+   ],
+   "src": "S3",
+   "quote": "submit for verification from the API Console.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App name",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Provide a valid app name and, optionally, a logo to show to users.",
+   "check": "verified"
+  },
+  {
+   "item": "Application home page",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Application home page requirements",
+   "check": "verified"
+  },
+  {
+   "item": "Privacy policy link",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Application privacy policy link requirements",
+   "check": "verified"
+  },
+  {
+   "item": "OAuth client credentials (client ID and client secret)",
+   "needed_for": "first_connection",
+   "src": "S4",
+   "quote": "obtain OAuth 2.0 credentials such as a client ID and client secret that are known to both Google and your application.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Restricted Scope & Brand Verification",
+   "trigger": "Requesting sensitive or restricted Google API scopes to access consumer data",
+   "wait": "Days to weeks",
+   "what_they_check": "Permitted application type, accurate representation of identity, minimal necessary scope usage, and privacy compliance",
+   "required": true,
+   "src": "S1",
+   "quote": "Apps requesting sensitive or restricted Google API scopes to access consumer data require additional verification and potentially a security assessment.",
+   "check": "verified"
+  },
+  {
+   "name": "Security Assessment",
+   "trigger": "Accessing restricted data from or through a third-party server",
+   "wait": "Annual requirement",
+   "what_they_check": "Data handling and security practices via a Google-approved third party",
+   "required": true,
+   "src": "S1",
+   "quote": "Apps accessing restricted data from or through a third-party server must undergo an annual security assessment by a Google-approved third party.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Group emails not receiving external emails from the verification team causing silent communication loss",
+   "how_to_proceed": "Fix the email configuration and add individual developer emails to ensure messages from verification are not lost",
+   "src": "S2",
+   "quote": "group email (...) was not receiving external emails — all communications from the verification team were silently lost.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions and new installations will be blocked.",
+   "src": "S3",
+   "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions.",
+   "check": "verified"
+  },
+  {
+   "text": "Google's OAuth policies require separate projects for testing and production.",
+   "src": "S5",
+   "quote": "Google's OAuth policies require separate projects for testing and production.",
+   "check": "verified"
+  },
+  {
+   "text": "Production OAuth clients must not contain test environments, redirect URIs, or JavaScript origins available to only you or your development team.",
+   "src": "S5",
+   "quote": "Google OAuth clients used in production must not contain test environments, redirect URIs, or JavaScript origins available to only you or your development team.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://www.googleapis.com/auth/gmail.readonly",
+   "note": "Read access to email data / sensitive or restricted scope",
+   "src": "S1",
+   "quote": "Restricted scopes provide wide access to Google user data and require a scope verification process",
+   "check": "verified"
+  },
+  {
+   "scope": "https://www.googleapis.com/auth/gmail.send",
+   "note": "Send emails on a user's behalf",
+   "src": "S1",
+   "quote": "app that only uses Gmail APIs to occasionally send emails on a user's behalf",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Find API configuration URLs and documentation",
+  "Prepare scope lists and justifications for minimal privilege",
+  "Draft privacy policy text and review answers",
+  "Run test connections using provided credentials"
+ ],
+ "you_must": [
+  "Sign in to the Google API Console and Google Cloud Console",
+  "Submit the app for verification in the API Console",
+  "Handle identity verification, legal terms acceptance, and security assessments",
+  "Maintain project contact lists and valid project owner accounts"
+ ],
+ "uncertain": [
+  "Exact processing duration for Gmail scope verification beyond general guidelines",
+  "Specific cost of the third-party security assessment"
+ ],
+ "slug": "google-gmail",
+ "query": "Google Gmail",
+ "generated_at": "2026-12-04T19:27:11+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 51.3,
+  "searches": [
+   "Google Gmail OAuth app create client ID redirect URI developer documentation",
+   "Google Gmail OAuth app review approval verification publish production",
+   "Google Gmail OAuth scopes access token expiry refresh token",
+   "Google Gmail app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Google Gmail OAuth scopes that require verification security assessment or partner approval",
+   "Google Gmail developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Google Gmail OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "googlegmail",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "days to weeks",
+   "wait_reason": "Google Trust & Safety verification review for sensitive and restricted scopes"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "missing 'required' attribute on gates",
+   "to": "added 'required': true to gates",
+   "why": "All gates must have 'required' set to true or false per instructions.",
+   "src": "S1",
+   "quote": "Apps requesting sensitive or restricted Google API scopes to access consumer data require additional verification and potentially a security assessment."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://console.developers.google.com/",
+   "status": 200,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/dashboard&followup=https://console.cloud.google.com/apis/dashboard&osid=1&passive=1209600&service=cloudconsole&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S-1573736235:1796412431552428",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://accounts.google.com/o/oauth2/v2/auth",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to accounts.google.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://accounts.google.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://oauth2.googleapis.com/token matches the guide",
+   "scopes_supported": [
+    "openid",
+    "email",
+    "profile"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+   "title": "Restricted scope verification  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://discuss.google.dev/t/oauth-data-access-verification-stuck-under-review-for-6-months/339927",
+   "title": "OAuth Data Access Verification stuck \"under review\" for 6+ months - Google Cloud / Cloud Foundations & Onboarding - Google Developer forums",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+   "title": "Authorize unverified third-party apps  |  Apps & integrations  |  Google Workspace Help",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.google.com/identity/protocols/oauth2",
+   "title": "Using OAuth 2.0 to Access Google APIs  |  Authorization  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+   "title": "Comply with OAuth 2.0 policies  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
+   "title": "Using OAuth 2.0 for Web Server Applications  |  Authorization  |  Google for Developers",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

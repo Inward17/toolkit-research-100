@@ -1,0 +1,104 @@
+{
+ "app": "LinkedIn",
+ "website": "https://www.linkedin.com",
+ "summary": "LinkedIn OAuth has moderate difficulty because it requires creating an app and understanding scope and API access rules.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "1-3 weeks",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://developer.linkedin.com",
+ "authorize_url": "https://www.linkedin.com/oauth/v2/authorization",
+ "token_url": "https://www.linkedin.com/oauth/v2/accessToken",
+ "stages": [],
+ "requirements": [],
+ "gates": [],
+ "blockers": [],
+ "nuances": [],
+ "scopes": [],
+ "agent_can": [],
+ "you_must": [],
+ "uncertain": [
+  "Exact LinkedIn developer portal UI steps and specific verification gates for production access were not detailed in the provided sources."
+ ],
+ "slug": "linkedin",
+ "query": "LinkedIn",
+ "generated_at": "2026-12-04T19:05:37+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 58.5,
+  "searches": [
+   "LinkedIn OAuth app create client ID redirect URI developer documentation",
+   "LinkedIn OAuth app review approval verification publish production",
+   "LinkedIn OAuth scopes access token expiry refresh token",
+   "LinkedIn app distribute to other users workspaces without marketplace listing unverified app limit",
+   "LinkedIn OAuth scopes that require verification security assessment or partner approval",
+   "LinkedIn developer changelog 2026 OAuth apps changes deprecation install limit",
+   "LinkedIn OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "linkedin",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "1-3 weeks",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.linkedin.com",
+   "status": 200,
+   "final_url": "https://developer.linkedin.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://www.linkedin.com/oauth/v2/authorization",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://www.linkedin.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 0,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S5",
+   "url": "https://www.linkedin.com/pulse/how-design-oauth-scopes-api-access-dreamfactory-software-pjnte",
+   "title": "How to Design OAuth Scopes for API Access",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

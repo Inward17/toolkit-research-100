@@ -1,0 +1,890 @@
+[
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v1",
+  "n": 11,
+  "per_field": {
+   "difficulty": "2/11",
+   "gate": "5/11",
+   "production": "0/11"
+  },
+  "accuracy": 0.212,
+  "rows": [
+   {
+    "app": "GitHub (OAuth App)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "varies"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Slack",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "hard",
+     "6-10 weeks"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Google Gmail API",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "2-3 business days"
+    ],
+    "gold": [
+     "very_hard",
+     "several weeks to several months (restricted scopes); days-weeks for sensitive-only",
+     "OAuth app verification (sensitive/restricted scopes) + annual CASA security assessment for restricted scopes"
+    ]
+   },
+   {
+    "app": "Microsoft Outlook / Microsoft Graph (Entra multi-tenant)",
+    "difficulty": true,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "days to weeks"
+    ],
+    "gold": [
+     "moderate",
+     "minutes (unverified) / 1-5 days for publisher verification incl. CPP enrollment",
+     "none strictly; publisher verification effectively needed where risk-based step-up consent applies"
+    ]
+   },
+   {
+    "app": "Salesforce (External Client App / Connected App)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "1-3 weeks (2GP packaging + per-org install); longer if AppExchange listing",
+     "Packaging the ECA in a second-generation managed package and having each customer org admin install it"
+    ]
+   },
+   {
+    "app": "LinkedIn",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "days to weeks"
+    ],
+    "gold": [
+     "easy",
+     "minutes (open permissions); weeks+ for partner APIs",
+     "none for open permissions (OpenID Connect profile/email, w_member_social); partner program approval for Marketing/Community Management, Sales (SNAP), Talent APIs"
+    ]
+   },
+   {
+    "app": "QuickBooks Online (Intuit)",
+    "difficulty": true,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "6-10 weeks"
+    ],
+    "gold": [
+     "hard",
+     "days to ~1-2 weeks",
+     "App Assessment Questionnaire (compliance) approval to unlock production keys"
+    ]
+   },
+   {
+    "app": "Zoom",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "about 7 business days"
+    ],
+    "gold": [
+     "hard",
+     "1-4 weeks",
+     "Zoom Marketplace app review (required even for Published-Unlisted apps)"
+    ]
+   },
+   {
+    "app": "HubSpot",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "dependent on review or app distribution setup"
+    ],
+    "gold": [
+     "hard",
+     "2-6 weeks (Marketplace listing review)",
+     "HubSpot Marketplace listing approval (Ecosystem Quality review) to lift the 25-install cap"
+    ]
+   },
+   {
+    "app": "Notion",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "1-3 days"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "X (Twitter)",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     null,
+     null
+    ],
+    "gold": [
+     "very_hard",
+     "minutes (self-serve) once credits are purchased",
+     "none (no review), but prepaid pay-per-use API credits are required"
+    ]
+   }
+  ],
+  "label": "v1: writer only (11 apps used for tuning)"
+ },
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v2",
+  "n": 11,
+  "per_field": {
+   "difficulty": "4/11",
+   "gate": "6/11",
+   "production": "6/11"
+  },
+  "accuracy": 0.485,
+  "rows": [
+   {
+    "app": "GitHub (OAuth App)",
+    "difficulty": true,
+    "gate": false,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Slack",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Google Gmail API",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "2-3 business days"
+    ],
+    "gold": [
+     "very_hard",
+     "several weeks to several months (restricted scopes); days-weeks for sensitive-only",
+     "OAuth app verification (sensitive/restricted scopes) + annual CASA security assessment for restricted scopes"
+    ]
+   },
+   {
+    "app": "Microsoft Outlook / Microsoft Graph (Entra multi-tenant)",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "moderate",
+     "1-3 days"
+    ],
+    "gold": [
+     "moderate",
+     "minutes (unverified) / 1-5 days for publisher verification incl. CPP enrollment",
+     "none strictly; publisher verification effectively needed where risk-based step-up consent applies"
+    ]
+   },
+   {
+    "app": "Salesforce (External Client App / Connected App)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "1-3 weeks (2GP packaging + per-org install); longer if AppExchange listing",
+     "Packaging the ECA in a second-generation managed package and having each customer org admin install it"
+    ]
+   },
+   {
+    "app": "LinkedIn",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "hard",
+     "days to weeks"
+    ],
+    "gold": [
+     "easy",
+     "minutes (open permissions); weeks+ for partner APIs",
+     "none for open permissions (OpenID Connect profile/email, w_member_social); partner program approval for Marketing/Community Management, Sales (SNAP), Talent APIs"
+    ]
+   },
+   {
+    "app": "QuickBooks Online (Intuit)",
+    "difficulty": false,
+    "gate": true,
+    "production": true,
+    "got": [
+     "moderate",
+     "1-2 weeks"
+    ],
+    "gold": [
+     "hard",
+     "days to ~1-2 weeks",
+     "App Assessment Questionnaire (compliance) approval to unlock production keys"
+    ]
+   },
+   {
+    "app": "Zoom",
+    "difficulty": false,
+    "gate": true,
+    "production": true,
+    "got": [
+     "moderate",
+     "around 3 weeks"
+    ],
+    "gold": [
+     "hard",
+     "1-4 weeks",
+     "Zoom Marketplace app review (required even for Published-Unlisted apps)"
+    ]
+   },
+   {
+    "app": "HubSpot",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "2-6 weeks (Marketplace listing review)",
+     "HubSpot Marketplace listing approval (Ecosystem Quality review) to lift the 25-install cap"
+    ]
+   },
+   {
+    "app": "Notion",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "X (Twitter)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "2-6 weeks"
+    ],
+    "gold": [
+     "very_hard",
+     "minutes (self-serve) once credits are purchased",
+     "none (no review), but prepaid pay-per-use API credits are required"
+    ]
+   }
+  ],
+  "label": "v2: + critic step, more searches (same 11)"
+ },
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v3",
+  "n": 11,
+  "per_field": {
+   "difficulty": "3/11",
+   "gate": "6/11",
+   "production": "5/11"
+  },
+  "accuracy": 0.424,
+  "rows": [
+   {
+    "app": "GitHub (OAuth App)",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Slack",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Google Gmail API",
+    "difficulty": false,
+    "gate": true,
+    "production": true,
+    "got": [
+     "hard",
+     "2-6 weeks"
+    ],
+    "gold": [
+     "very_hard",
+     "several weeks to several months (restricted scopes); days-weeks for sensitive-only",
+     "OAuth app verification (sensitive/restricted scopes) + annual CASA security assessment for restricted scopes"
+    ]
+   },
+   {
+    "app": "Microsoft Outlook / Microsoft Graph (Entra multi-tenant)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "moderate",
+     "minutes (unverified) / 1-5 days for publisher verification incl. CPP enrollment",
+     "none strictly; publisher verification effectively needed where risk-based step-up consent applies"
+    ]
+   },
+   {
+    "app": "Salesforce (External Client App / Connected App)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "1-3 weeks (2GP packaging + per-org install); longer if AppExchange listing",
+     "Packaging the ECA in a second-generation managed package and having each customer org admin install it"
+    ]
+   },
+   {
+    "app": "LinkedIn",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "1-3 weeks"
+    ],
+    "gold": [
+     "easy",
+     "minutes (open permissions); weeks+ for partner APIs",
+     "none for open permissions (OpenID Connect profile/email, w_member_social); partner program approval for Marketing/Community Management, Sales (SNAP), Talent APIs"
+    ]
+   },
+   {
+    "app": "QuickBooks Online (Intuit)",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "3-5 business days"
+    ],
+    "gold": [
+     "hard",
+     "days to ~1-2 weeks",
+     "App Assessment Questionnaire (compliance) approval to unlock production keys"
+    ]
+   },
+   {
+    "app": "Zoom",
+    "difficulty": false,
+    "gate": false,
+    "production": true,
+    "got": [
+     "moderate",
+     "self-serve (or days to weeks if public listing review is chosen)"
+    ],
+    "gold": [
+     "hard",
+     "1-4 weeks",
+     "Zoom Marketplace app review (required even for Published-Unlisted apps)"
+    ]
+   },
+   {
+    "app": "HubSpot",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "2-6 weeks (Marketplace listing review)",
+     "HubSpot Marketplace listing approval (Ecosystem Quality review) to lift the 25-install cap"
+    ]
+   },
+   {
+    "app": "Notion",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "X (Twitter)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "several days"
+    ],
+    "gold": [
+     "very_hard",
+     "minutes (self-serve) once credits are purchased",
+     "none (no review), but prepaid pay-per-use API credits are required"
+    ]
+   }
+  ],
+  "label": "v3: + round-robin sources, recency searches (same 11)"
+ },
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v4",
+  "n": 11,
+  "per_field": {
+   "difficulty": "4/11",
+   "gate": "8/11",
+   "production": "2/11"
+  },
+  "accuracy": 0.424,
+  "rows": [
+   {
+    "app": "GitHub (OAuth App)",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Slack",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "2-10 weeks"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "Google Gmail API",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "days to weeks"
+    ],
+    "gold": [
+     "very_hard",
+     "several weeks to several months (restricted scopes); days-weeks for sensitive-only",
+     "OAuth app verification (sensitive/restricted scopes) + annual CASA security assessment for restricted scopes"
+    ]
+   },
+   {
+    "app": "Microsoft Outlook / Microsoft Graph (Entra multi-tenant)",
+    "difficulty": true,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "days to weeks"
+    ],
+    "gold": [
+     "moderate",
+     "minutes (unverified) / 1-5 days for publisher verification incl. CPP enrollment",
+     "none strictly; publisher verification effectively needed where risk-based step-up consent applies"
+    ]
+   },
+   {
+    "app": "Salesforce (External Client App / Connected App)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "1-3 weeks (2GP packaging + per-org install); longer if AppExchange listing",
+     "Packaging the ECA in a second-generation managed package and having each customer org admin install it"
+    ]
+   },
+   {
+    "app": "LinkedIn",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "unknown"
+    ],
+    "gold": [
+     "easy",
+     "minutes (open permissions); weeks+ for partner APIs",
+     "none for open permissions (OpenID Connect profile/email, w_member_social); partner program approval for Marketing/Community Management, Sales (SNAP), Talent APIs"
+    ]
+   },
+   {
+    "app": "QuickBooks Online (Intuit)",
+    "difficulty": true,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "3-5 business days"
+    ],
+    "gold": [
+     "hard",
+     "days to ~1-2 weeks",
+     "App Assessment Questionnaire (compliance) approval to unlock production keys"
+    ]
+   },
+   {
+    "app": "Zoom",
+    "difficulty": true,
+    "gate": true,
+    "production": true,
+    "got": [
+     "hard",
+     "days to weeks"
+    ],
+    "gold": [
+     "hard",
+     "1-4 weeks",
+     "Zoom Marketplace app review (required even for Published-Unlisted apps)"
+    ]
+   },
+   {
+    "app": "HubSpot",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "days to weeks"
+    ],
+    "gold": [
+     "hard",
+     "2-6 weeks (Marketplace listing review)",
+     "HubSpot Marketplace listing approval (Ecosystem Quality review) to lift the 25-install cap"
+    ]
+   },
+   {
+    "app": "Notion",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "dependent on marketplace review"
+    ],
+    "gold": [
+     "easy",
+     "minutes",
+     "none"
+    ]
+   },
+   {
+    "app": "X (Twitter)",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     "hard",
+     "uncertain"
+    ],
+    "gold": [
+     "very_hard",
+     "minutes (self-serve) once credits are purchased",
+     "none (no review), but prepaid pay-per-use API credits are required"
+    ]
+   }
+  ],
+  "label": "v4: critic must prove a gate is optional (same 11)"
+ },
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v3",
+  "n": 5,
+  "per_field": {
+   "difficulty": "0/5",
+   "gate": "2/5",
+   "production": "1/5"
+  },
+  "accuracy": 0.2,
+  "rows": [
+   {
+    "app": "Dropbox",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "moderate",
+     "same day for first 50 users; production approval review after that (duration not published, typically days)",
+     "Production status approval (Apply for production in App Console)"
+    ]
+   },
+   {
+    "app": "Shopify",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "hard",
+     "App Store review, typically one to several weeks; may be rejected",
+     "Shopify App Store review (public distribution)"
+    ]
+   },
+   {
+    "app": "Xero",
+    "difficulty": false,
+    "gate": true,
+    "production": true,
+    "got": [
+     "moderate",
+     "self-serve immediately (up to 5 uncertified app connections per org; Xero App Store publishing review takes days to weeks)"
+    ],
+    "gold": [
+     "very_hard",
+     "Core tier same day (50 connections, paid); unlimited scale needs App Partner certification, weeks to months",
+     "Paid developer tier + Xero App Certification (Plus tier and above)"
+    ]
+   },
+   {
+    "app": "Discord",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "easy",
+     "same day"
+    ],
+    "gold": [
+     "moderate",
+     "self-serve up to 100 servers; App Verification (Stripe ID check) to grow beyond, usually days",
+     "App Verification (required past 100 servers)"
+    ]
+   },
+   {
+    "app": "Atlassian Jira (Cloud)",
+    "difficulty": false,
+    "gate": true,
+    "production": false,
+    "got": [
+     null,
+     null
+    ],
+    "gold": [
+     "moderate",
+     "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+     "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning"
+    ]
+   }
+  ],
+  "label": "v3 on 5 held-out apps (clean: never tuned on)"
+ },
+ {
+  "folder": "E:\\composio round 2\\oauth-guides\\data/v4",
+  "n": 5,
+  "per_field": {
+   "difficulty": "2/5",
+   "gate": "2/5",
+   "production": "1/5"
+  },
+  "accuracy": 0.333,
+  "rows": [
+   {
+    "app": "Dropbox",
+    "difficulty": true,
+    "gate": false,
+    "production": false,
+    "got": [
+     "moderate",
+     "self-serve"
+    ],
+    "gold": [
+     "moderate",
+     "same day for first 50 users; production approval review after that (duration not published, typically days)",
+     "Production status approval (Apply for production in App Console)"
+    ]
+   },
+   {
+    "app": "Shopify",
+    "difficulty": false,
+    "gate": true,
+    "production": true,
+    "got": [
+     "moderate",
+     "days to weeks"
+    ],
+    "gold": [
+     "hard",
+     "App Store review, typically one to several weeks; may be rejected",
+     "Shopify App Store review (public distribution)"
+    ]
+   },
+   {
+    "app": "Xero",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     null,
+     null
+    ],
+    "gold": [
+     "very_hard",
+     "Core tier same day (50 connections, paid); unlimited scale needs App Partner certification, weeks to months",
+     "Paid developer tier + Xero App Certification (Plus tier and above)"
+    ]
+   },
+   {
+    "app": "Discord",
+    "difficulty": true,
+    "gate": true,
+    "production": false,
+    "got": [
+     "moderate",
+     "2-6 weeks"
+    ],
+    "gold": [
+     "moderate",
+     "self-serve up to 100 servers; App Verification (Stripe ID check) to grow beyond, usually days",
+     "App Verification (required past 100 servers)"
+    ]
+   },
+   {
+    "app": "Atlassian Jira (Cloud)",
+    "difficulty": false,
+    "gate": false,
+    "production": false,
+    "got": [
+     "hard",
+     "3-4 weeks"
+    ],
+    "gold": [
+     "moderate",
+     "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+     "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning"
+    ]
+   }
+  ],
+  "label": "v4 on the same 5 held-out apps (after seeing v3's held-out errors)"
+ }
+]

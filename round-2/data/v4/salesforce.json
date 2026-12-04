@@ -1,0 +1,319 @@
+{
+ "app": "Salesforce",
+ "website": "https://www.salesforce.com",
+ "summary": "Salesforce OAuth integration is moderate difficulty because it requires configuring connected apps or external client apps with precise scope permissions and redirect URIs, plus managing token expiry and concurrency limits.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://developer.salesforce.com/",
+ "authorize_url": "https://login.salesforce.com/services/oauth2/authorize",
+ "token_url": "https://login.salesforce.com/services/oauth2/token",
+ "stages": [
+  {
+   "title": "Configure Server-Side App",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Define scope permissions in an external client app or connected app on the Salesforce server.",
+    "Configure OAuth settings to include at least refresh_token, web, and api."
+   ],
+   "src": "S1",
+   "quote": "Define scope permissions in an external client app or connected app on the Salesforce server.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Client-Side App Requests",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Specify scope requests in your Mobile SDK app ensuring they are a subset of the server configuration."
+   ],
+   "src": "S1",
+   "quote": "Specify scope requests in your Mobile SDK app. Client scope requests must be a subset of the external client app or connected app’s scope permissions.",
+   "check": "verified"
+  },
+  {
+   "title": "Initiate Web Server Flow",
+   "who": "agent",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Post an authorization code request to the Salesforce authorization endpoint using client_id and redirect_uri.",
+    "Handle user login and approval to receive the authorization code callback."
+   ],
+   "src": "S2",
+   "quote": "The external client app posts an authorization code request to the Salesforce authorization endpoint.",
+   "check": "verified"
+  },
+  {
+   "title": "Exchange Code for Access Token",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Pass the authorization code to the Salesforce token endpoint requesting an access token."
+   ],
+   "src": "S2",
+   "quote": "The Order Status app passes the authorization code to the Salesforce token endpoint, requesting an access token.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Client ID (Consumer Key)",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "The consumer key of the external client app.",
+   "check": "verified"
+  },
+  {
+   "item": "Callback URL (Redirect URI)",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "The URL where users are redirected after a successful authentication.",
+   "check": "verified"
+  }
+ ],
+ "gates": [],
+ "blockers": [
+  {
+   "issue": "Getting invalid_scope or missing refresh tokens due to incorrect redirect URI or scope settings",
+   "how_to_proceed": "Ensure requested scopes are a subset of server configuration and verify redirect URI parameters match exactly.",
+   "src": "S1",
+   "quote": "Client scope requests must be a subset of the external client app or connected app’s scope permissions.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "For most apps, refresh_token, web, and api are sufficient minimum scopes.",
+   "src": "S1",
+   "quote": "For most apps, refresh_token, web, and api are sufficient.",
+   "check": "verified"
+  },
+  {
+   "text": "Starting in Mobile SDK 13.2, apps no longer need to define OAuth scopes in the boot config.",
+   "src": "S1",
+   "quote": "Starting in Mobile SDK 13.2, apps no longer need to define OAuth scopes in the boot config.",
+   "check": "verified"
+  },
+  {
+   "text": "Full access scope doesn't return a refresh token; you must explicitly request the refresh_token scope.",
+   "src": "S1",
+   "quote": "full doesn’t return a refresh token. You must explicitly request the refresh_token scope to get a refresh token.",
+   "check": "verified"
+  },
+  {
+   "text": "Salesforce access tokens typically expire in 2 hours.",
+   "src": "S8",
+   "quote": "Salesforce Access Tokens typically expire in 2 hours (7,200 seconds)",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "api",
+   "note": "Manage user data via APIs",
+   "src": "S1",
+   "quote": "Manage user data via APIs",
+   "check": "verified"
+  },
+  {
+   "scope": "web",
+   "note": "Manage user data via Web browsers",
+   "src": "S1",
+   "quote": "Manage user data via Web browsers",
+   "check": "verified"
+  },
+  {
+   "scope": "refresh_token",
+   "note": "Perform requests at any time (offline access)",
+   "src": "S1",
+   "quote": "Perform requests at any time",
+   "check": "verified"
+  },
+  {
+   "scope": "full",
+   "note": "Full access to all data accessible by the logged-in user",
+   "src": "S1",
+   "quote": "Full access",
+   "check": "unverified"
+  },
+  {
+   "scope": "openid",
+   "note": "Access unique user identifiers for OpenID Connect apps",
+   "src": "S1",
+   "quote": "Access unique user identifiers",
+   "check": "verified"
+  },
+  {
+   "scope": "chatter_api",
+   "note": "Access Connect REST API resources",
+   "src": "S1",
+   "quote": "Access Connect REST API resources",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Specify scope requests in the Mobile SDK app configuration",
+  "Post authorization code requests to the Salesforce authorization endpoint",
+  "Pass authorization codes to the token endpoint to request access tokens",
+  "Query token introspection endpoints to check expiration"
+ ],
+ "you_must": [
+  "Define scope permissions in an external client app or connected app on the Salesforce server",
+  "Configure client ID and client secret securely on the server hosting the web app",
+  "Protect external client app identity parameters"
+ ],
+ "uncertain": [
+  "Exact app store review turnaround times for fully managed vs binary upload distribution methods."
+ ],
+ "slug": "salesforce",
+ "query": "Salesforce",
+ "generated_at": "2026-12-04T19:28:32+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 80.1,
+  "searches": [
+   "Salesforce OAuth app create client ID redirect URI developer documentation",
+   "Salesforce OAuth app review approval verification publish production",
+   "Salesforce OAuth scopes access token expiry refresh token",
+   "Salesforce app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Salesforce OAuth scopes that require verification security assessment or partner approval",
+   "Salesforce developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Salesforce OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "salesforce",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "same day",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developer.salesforce.com/",
+   "status": 403,
+   "final_url": "https://developer.salesforce.com/",
+   "result": "fail",
+   "detail": "HTTP 403",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.salesforce.com/services/oauth2/authorize",
+   "status": 400,
+   "result": "pass",
+   "detail": "HTTP 400 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.salesforce.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://login.salesforce.com/services/oauth2/token matches the guide",
+   "scopes_supported": [
+    "cdp_ingest_api",
+    "custom_permissions",
+    "cdp_segment_api",
+    "content",
+    "cdp_api",
+    "chatbot_api",
+    "cdp_identityresolution_api",
+    "interaction_api",
+    "wave_api",
+    "web",
+    "cdp_calculated_insight_api",
+    "einstein_gpt_api",
+    "offline_access",
+    "id",
+    "api",
+    "data_cloud_user_claims",
+    "eclair_api",
+    "email",
+    "pardot_api",
+    "lightning"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 16,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developer.salesforce.com/docs/platform/mobile-sdk/guide/oauth-scope-parameter-values.html",
+   "title": "Scope Parameter Values | Authentication, Security, and Identity in Mobile Apps | Mobile SDK Development Guide | Salesforce Developers",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=remoteaccess_oauth_web_server_flow.htm&type=5",
+   "title": "OAuth 2.0 Web Server Flow for Web App Integration | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.s1_branded_apps_distribution_scope.htm&type=5",
+   "title": "App Distribution Methods | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://help.salesforce.com/s/articleView?language=en_US&id=sf.remoteaccess_authenticate.htm&type=5",
+   "title": "Authorize Apps with OAuth | Salesforce Help",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://help.salesforce.com/s/articleView?id=005388592&language=es&type=1",
+   "title": "Salesforce Retirement of OAuth 2.0 Username-Password Flow and Impact on Own from Salesforce Products | Ayuda de Salesforce",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://trailhead.salesforce.com/trailblazer-community/feed/0D54V00007T48BXSAZ",
+   "title": "Can I have refresh token with | Salesforce Trailblazer Community",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/10455031/salesforce-refresh-token-oauth",
+   "title": "Salesforce Refresh Token OAuth - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S8",
+   "url": "https://dev.to/xkit/when-do-salesforce-access-tokens-expire-1ih9?comments_sort=oldest",
+   "title": "When do Salesforce access tokens expire? - DEV Community",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "app": "Notion",
+ "website": "https://www.notion.so/developers",
+ "summary": "Notion OAuth integration setup is moderate because you must create an integration in the Developer portal, configure installation scopes and redirect URIs, and handle token exchange and rotation carefully to avoid invalid_grant errors.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "1-3 days",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://app.notion.com/developers/connections",
+ "authorize_url": "https://api.notion.com/v1/oauth/authorize",
+ "token_url": "https://api.notion.com/v1/oauth/token",
+ "stages": [
+  {
+   "title": "Create an OAuth integration",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to Developer connections in the Developer portal and select New connection.",
+    "Enter the connection name.",
+    "Under Authentication method, choose OAuth, and add your redirect URIs.",
+    "In Installable in, choose Or select 1 or more workspaces and select the workspaces, then select Create connection."
+   ],
+   "src": "S2",
+   "quote": "Go to Developer connections in the Developer portal and select New connection.",
+   "check": "verified"
+  },
+  {
+   "title": "Get your OAuth credentials and configure capabilities",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Choose the capabilities your app needs on the Configuration tab.",
+    "Copy your OAuth client ID and OAuth client secret from the same tab."
+   ],
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab. Then copy your OAuth client ID and OAuth client secret from the same tab.",
+   "check": "verified"
+  },
+  {
+   "title": "Deploy your worker and set redirect URLs",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Deploy your worker using ntn workers deploy.",
+    "Get your redirect URL using ntn workers oauth show-redirect-url."
+   ],
+   "src": "S1",
+   "quote": "Deploy your worker. If you haven’t deployed at least once already, do so first.",
+   "check": "verified"
+  },
+  {
+   "title": "Store OAuth credentials and run test connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Store your OAuth credentials using ntn workers env set.",
+    "Redeploy your worker so it picks up the credentials.",
+    "Start the OAuth flow using ntn workers oauth start."
+   ],
+   "src": "S1",
+   "quote": "Store your OAuth credentials... Redeploy again... Start the OAuth flow",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Connection name",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "Enter the connection name.",
+   "check": "verified"
+  },
+  {
+   "item": "Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "add your redirect URIs",
+   "check": "verified"
+  },
+  {
+   "item": "OAuth client ID",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "OAuth client ID",
+   "check": "verified"
+  },
+  {
+   "item": "OAuth client secret",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "OAuth client secret",
+   "check": "verified"
+  },
+  {
+   "item": "Installation scope selection",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "Choose Or select 1 or more workspaces when creating your integration. Only those workspaces can install it, and it cannot be listed on the Marketplace. To make your app available to any workspace, create a public integration.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace listing",
+   "trigger": "Listing your app publicly on the Marketplace",
+   "wait": "not stated",
+   "what_they_check": "Marketplace listing details such as descriptions, categories, and images are managed separately through the Listings section.",
+   "src": "S3",
+   "quote": "Marketplace listing details (such as descriptions, categories, and images) are managed separately through the Listings section.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Redirect URI mismatch during code exchange",
+   "how_to_proceed": "Ensure the redirect_uri sent in the token request exactly matches the redirect URI used in the authorize request.",
+   "src": "S6",
+   "quote": "The redirect_uri you send when exchanging the authorization code must exactly match the redirect URI used in the authorize request.",
+   "check": "verified"
+  },
+  {
+   "issue": "Refresh token invalid_grant error due to token rotation",
+   "how_to_proceed": "Always persist and use the latest refresh token returned by Notion on every refresh, and avoid concurrent refresh races.",
+   "src": "S6",
+   "quote": "Notion rotates refresh tokens: each successful refresh returns a new access token and a new refresh token, and the previous refresh token is invalidated.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Installation scope cannot be changed after creation. If you later need to make the app available to any workspace, create a new integration.",
+   "src": "S2",
+   "quote": "Installation scope cannot be changed after creation. If you later need to make the app available to any workspace, create a new integration.",
+   "check": "verified"
+  },
+  {
+   "text": "The page picker only displays pages or databases to which a user has full access.",
+   "src": "S3",
+   "quote": "The page picker only displays pages or databases to which a user has full access, because a user needs full access to a resource in order to be able to share it with a connection.",
+   "check": "verified"
+  },
+  {
+   "text": "Notion rotates refresh tokens on every refresh, invalidating the previous refresh token.",
+   "src": "S6",
+   "quote": "Notion rotates refresh tokens: each successful refresh returns a new access token and a new refresh token, and the previous refresh token is invalidated.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "Capabilities",
+   "note": "Notion uses capabilities configured on the Configuration tab to define what the app can do in the user's workspace.",
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Deploy the Notion worker using ntn workers deploy",
+  "Retrieve the OAuth redirect URL using ntn workers oauth show-redirect-url",
+  "Store OAuth environment variables using ntn workers env set",
+  "Initiate the test connection flow using ntn workers oauth start"
+ ],
+ "you_must": [
+  "Create the OAuth integration inside Developer connections in the Notion Developer portal",
+  "Select the installation scope (workspaces or any workspace) during app creation",
+  "Copy the OAuth client ID and OAuth client secret from the Configuration tab",
+  "Manually select pages or workspaces during the OAuth authorization prompt using the page picker"
+ ],
+ "uncertain": [
+  "Exact review turnaround times or approval criteria for public Marketplace integrations are not stated in the sources."
+ ],
+ "slug": "notion",
+ "query": "Notion",
+ "generated_at": "2026-12-04T18:19:46+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 31.0,
+  "searches": [
+   "Notion OAuth app create client ID redirect URI developer documentation",
+   "Notion OAuth app review approval verification publish production",
+   "Notion OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "notion",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://app.notion.com/developers/connections",
+   "status": 200,
+   "final_url": "https://app.notion.com/developers/connections",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://api.notion.com/v1/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to app.notion.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://api.notion.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 16,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.notion.com/workers/guides/oauth",
+   "title": "OAuth - Notion Docs",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+   "title": "Create a Notion OAuth integration for selected workspaces",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.notion.com/guides/authorization/overview",
+   "title": "Notion API authorization",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.notionapps.com/automation/worked-examples/worked-example-purchase-approval-workflow/",
+   "title": "Worked Example: Purchase Approval Workflow | NotionApps Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://stackoverflow.com/questions/70239143/notion-api-oauth-authentication-with-mobile-app",
+   "title": "Notion API: OAuth authentication with mobile app - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S6",
+   "url": "https://nango.dev/blog/notion-oauth-refresh-token-invalid-grant/",
+   "title": "Notion OAuth refresh token invalid_grant — What it means & how to fix it | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

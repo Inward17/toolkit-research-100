@@ -1,0 +1,348 @@
+{
+ "app": "Microsoft Outlook",
+ "website": "https://developer.microsoft.com/graph",
+ "summary": "Moderate difficulty because registering a multi-tenant app requires publisher verification using a Microsoft AI Cloud Partner Program (CPP) account, and gallery submissions are currently paused due to SFI.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "30-60 min",
+  "first_connection": "same day",
+  "production": "1-5 days (publisher verification, including Partner Program enrollment)",
+  "wait_reason": "Publisher verification: a verified Microsoft AI Cloud Partner Program ID, free"
+ },
+ "developer_portal": "https://go.microsoft.com/fwlink/?linkid=2083908",
+ "authorize_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+ "token_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+ "stages": [
+  {
+   "title": "Register App",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign in to the Microsoft Entra admin center.",
+    "Select App registrations and create a new registration."
+   ],
+   "src": "S3",
+   "quote": "1. Sign in to the Microsoft Entra Admin Center. 2. Select App registrations, choose your app, and then select Branding & properties.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URI",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to your app registration in the Microsoft Entra admin center.",
+    "Add your redirect URI and ensure SPAs use the spa redirect type or correct platform."
+   ],
+   "src": "S2",
+   "quote": "visit your app registration and update the redirect URI for your app to use the spa type.",
+   "check": "verified"
+  },
+  {
+   "title": "Enroll in Partner Program and Get MPN ID",
+   "who": "you",
+   "duration": "1-3 days",
+   "required_for": "production",
+   "steps": [
+    "Enroll in the Microsoft Cloud Partner Program to receive an MPN ID, or Partner ID."
+   ],
+   "src": "S3",
+   "quote": "After enrolling in the Microsoft Cloud Partner Program, you will receive an MPN ID, or Partner ID.",
+   "check": "verified"
+  },
+  {
+   "title": "Link Partner ID and Complete Publisher Verification",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Select App registrations, choose your app, and then select Branding & properties.",
+    "Select Add Partner ID to verify the publisher and review the listed requirements.",
+    "Enter your Partner One ID, then select Verify and Save."
+   ],
+   "src": "S3",
+   "quote": "1. Sign in to the Microsoft Entra Admin Center. 2. Select App registrations, choose your app, and then select Branding & properties. 3. Select Add Partner ID to verify the publisher and review the listed requirements. 4. Enter your Partner One ID, then select Verify and Save.",
+   "check": "verified"
+  },
+  {
+   "title": "Run First Test Connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Direct the test user to the /authorize endpoint with required client_id, redirect_uri, and scope parameters."
+   ],
+   "src": "S2",
+   "quote": "The authorization code flow begins with the client directing the user to the /authorize endpoint.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Microsoft AI Cloud Partner Program (CPP) account (Partner Global Account)",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "The developer must have a Partner One ID for a valid Microsoft AI Cloud Partner Program account that has completed the verification process.",
+   "check": "verified"
+  },
+  {
+   "item": "Publisher domain set on the app registration",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "The app must be registered in a Microsoft Entra tenant and have a publisher domain set.",
+   "check": "verified"
+  },
+  {
+   "item": "Work or school account for app registration",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "Apps that are registered by using a Microsoft account can't be publisher verified.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Verified Publisher Requirement for Multi-Tenant Apps",
+   "trigger": "Registering a multi-tenant app for granting consent for other users",
+   "wait": "Minutes to days",
+   "what_they_check": "Microsoft AI Cloud Partner Program account verification status and Partner One ID linkage",
+   "required": true,
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher.",
+   "check": "verified"
+  },
+  {
+   "name": "Microsoft Entra Application Gallery Submission Pause",
+   "trigger": "Submitting app to the Microsoft Entra application gallery",
+   "wait": "Paused indefinitely",
+   "what_they_check": "Gallery listing requirements and security standards",
+   "required": false,
+   "src": "S3",
+   "quote": "Currently, the submission of apps to the Microsoft Entra gallery is paused due to SFI (Security Future Initiatives), which may prevent apps from being published at this time.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Using a personal Microsoft account (MSA) to access Partner Center or register a publisher-verified app",
+   "how_to_proceed": "Sign in using a work account instead, as MSA logins have been retired from the partner website.",
+   "src": "S3",
+   "quote": "Microsoft account (MSA) logins (e.g. @outlook, @google, @yahoo) have been retired from the partner website.",
+   "check": "verified"
+  },
+  {
+   "issue": "CORS policy blocking token requests from single-page applications",
+   "how_to_proceed": "Update your redirect URI type to spa in the Microsoft Entra admin center.",
+   "src": "S2",
+   "quote": "If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Publisher verification needs a verified AI Cloud Partner Program (formerly MPN) ID and an app registered with a work or school account, not a personal Microsoft account. It costs nothing.",
+   "src": "H1",
+   "quote": "",
+   "check": "human"
+  },
+  {
+   "text": "Query parameters are not allowed in redirect URIs for app registrations configured to sign in users with personal Microsoft accounts such as Outlook.com.",
+   "src": "S4",
+   "quote": "Query parameters are not allowed in redirect URIs for any app registration configured to sign in users with personal Microsoft accounts such as Outlook.com",
+   "check": "verified"
+  },
+  {
+   "text": "Risk-based step-up consent prevents users from consenting to newly registered multi-tenant apps that are not publisher verified if they request permissions beyond basic sign-in.",
+   "src": "S6",
+   "quote": "users can't consent to most newly registered multientanant apps that aren't publisher verified.",
+   "check": "verified"
+  },
+  {
+   "text": "Location Partner One IDs are not supported for publisher verification; you must use the Partner Global Account (PGA).",
+   "src": "S6",
+   "quote": "The CPP account you use for publisher verification can't be your partner location Partner One ID.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://graph.microsoft.com/mail.read",
+   "note": "Allows reading mail messages in the user's mailbox.",
+   "src": "S2",
+   "quote": "requests the openid, offline_access, and https://graph.microsoft.com/mail.read permissions from the user.",
+   "check": "verified"
+  },
+  {
+   "scope": "Directory.ReadWrite.All",
+   "note": "Admin-restricted scope for writing data to an organization's directory.",
+   "src": "S2",
+   "quote": "Some permissions are admin-restricted, for example, writing data to an organization's directory by using Directory.ReadWrite.All.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Prepare the list of required scopes such as https://graph.microsoft.com/mail.read",
+  "Construct the authorization URL with required parameters like client_id and redirect_uri",
+  "Run a test connection flow using the authorization code grant"
+ ],
+ "you_must": [
+  "Sign in to the Microsoft Entra Admin Center to register the application",
+  "Enroll in the Microsoft Cloud Partner Program and obtain a Partner One ID",
+  "Link the Partner One ID in Branding & properties to achieve publisher verification",
+  "Accept the Microsoft identity platform for developers Terms of Use"
+ ],
+ "uncertain": [
+  "Exact turnaround time for partner business verification review",
+  "When the Microsoft Entra application gallery submission pause due to SFI will be lifted"
+ ],
+ "slug": "microsoft-outlook",
+ "query": "Microsoft Outlook",
+ "generated_at": "2026-12-04T19:34:27+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 68.9,
+  "searches": [
+   "Microsoft Outlook OAuth app create client ID redirect URI developer documentation",
+   "Microsoft Outlook OAuth app review approval verification publish production",
+   "Microsoft Outlook OAuth scopes access token expiry refresh token",
+   "Microsoft Outlook app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Microsoft Outlook OAuth scopes that require verification security assessment or partner approval",
+   "Microsoft Outlook developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Microsoft Outlook OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "outlook",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ],
+  "managed_oauth": true
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "days to weeks",
+   "wait_reason": "waiting for Microsoft Cloud Partner Program verification and publisher verification completion"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "missing 'required' field on gates",
+   "to": "added 'required': true and 'required': false to gates",
+   "why": "Every gate must have 'required' set to true or false based on the provider's verification and listing requirements.",
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://go.microsoft.com/fwlink/?linkid=2083908",
+   "status": 200,
+   "final_url": "https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1519673/is-there-a-review-process-for-publishing-web-apps",
+   "title": "Is There a Review Process for Publishing Web Apps Developed with Microsoft Graph API? - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2142972/how-to-verify-publish-outlook-app",
+   "title": "how to verify & publish outlook app - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url",
+   "title": "Redirect URI (reply URL) best practices and limitations - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://learn.microsoft.com/en-gb/answers/questions/988621/how-to-rovke-oauth-token",
+   "title": " - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+   "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/61152489/how-do-i-get-refresh-token-from-microsoft-graph",
+   "title": "javascript - How do I get refresh token from microsoft graph - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "H1",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+   "title": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+   "official": true
+  }
+ ],
+ "review": {
+  "status": "human_reviewed",
+  "date": "2026-12-05",
+  "corrections": [
+   {
+    "field": "time.production",
+    "change": "days to weeks → 1-5 days (publisher verification, including Partner Program enrollment)",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "time.wait_reason",
+    "change": "waiting for Microsoft Cloud Partner Program verification and publisher verification completion → Publisher verification: a verified Microsoft AI Cloud Partner Program ID, free",
+    "why": "",
+    "source": ""
+   },
+   {
+    "field": "nuances",
+    "change": "added 1 gotchas",
+    "why": "Found in vendor docs or hands-on attempt."
+   }
+  ]
+ }
+}

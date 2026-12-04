@@ -1,0 +1,313 @@
+{
+ "app": "Google Gmail",
+ "website": "https://developers.google.com/identity/protocols/oauth2",
+ "summary": "Hard production approval because accessing Gmail restricted scopes requires brand verification, domain ownership checks, and potentially a demo video or manual review.",
+ "difficulty": "hard",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "2-3 business days",
+  "wait_reason": "Automated or manual brand verification by the Google review team"
+ },
+ "developer_portal": "https://console.developers.google.com/",
+ "authorize_url": "https://accounts.google.com/o/oauth2/auth",
+ "token_url": "https://accounts.google.com/o/oauth2/token",
+ "stages": [
+  {
+   "title": "Configure OAuth Consent Screen",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Go to the Google Cloud Console and select your project",
+    "Navigate to APIs & Services > OAuth consent screen",
+    "Configure the branding information including app name, user support email, home page URI, privacy policy URI, and terms of service URI"
+   ],
+   "src": "S3",
+   "quote": "The content you configure on the OAuth Branding page in the Cloud Console populates the following components: 1. Your app name and logo... 2. Your user support email... 3. Links to your privacy policy and terms of service",
+   "check": "verified"
+  },
+  {
+   "title": "Verify Authorized Domains in Search Console",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Verify ownership of your project's authorized domains within the Google Search Console using a Google Account with owner or editor permissions"
+   ],
+   "src": "S3",
+   "quote": "Verify the ownership of your authorized domains using the Google Search Console. A Google Account with owner permissions for a domain must be associated with the API Console project",
+   "check": "verified"
+  },
+  {
+   "title": "Submit for Brand Verification",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Click the Verify Branding button in the Verification Centre"
+   ],
+   "src": "S3",
+   "quote": "The automated brand verification process typically takes a few minutes after you click the Verify Branding button.",
+   "check": "verified"
+  },
+  {
+   "title": "Test First Connection",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Fully sign out of your app or use a fresh account to trigger the permissions page and complete a test connection"
+   ],
+   "src": "S6",
+   "quote": "In order to see this screen, I had to fully sign out of the app. For example, you can do this at the page: https://myaccount.google.com/permissions?hl=en Then, the next time you sign-in to the app, you will see the Permissions Page.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Privacy policy URL",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Links to your privacy policy and terms of service",
+   "check": "verified"
+  },
+  {
+   "item": "Terms of service URL",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Links to your privacy policy and terms of service",
+   "check": "verified"
+  },
+  {
+   "item": "App name and logo",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app name and logo",
+   "check": "verified"
+  },
+  {
+   "item": "User support email",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your user support email, which appears after your app name is selected",
+   "check": "verified"
+  },
+  {
+   "item": "Authorized domains verification via Search Console",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Verify the ownership of your authorized domains using the Google Search Console.",
+   "check": "verified"
+  },
+  {
+   "item": "YouTube demo video showing login, permissions page, and scope usage",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "To proceed with the approval process, please reply to this email and provide a YouTube link to a demo video, in English, that showcases in detail: 1. How to log into your project... 2. How to request an OAuth token... 3. How your project's functionality utilizes the requested scopes",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Brand Verification",
+   "trigger": "Configuring app status as External and Published while displaying a logo or display name",
+   "wait": "2-3 business days if manual review is required",
+   "what_they_check": "App identity, authorized domains ownership in Search Console, privacy policy compliance, and scope usage via demo video",
+   "src": "S3",
+   "quote": "In some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days.",
+   "required": true,
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Unchecked group email configuration leading to silently lost communications from the verification team",
+   "how_to_proceed": "Ensure group emails can receive external mail or use individual developer emails in the console",
+   "src": "S2",
+   "quote": "our group email (...) was not receiving external emails — all communications from the verification team were silently lost.",
+   "check": "verified"
+  },
+  {
+   "issue": "Inadequate privacy policy that does not thoroughly disclose data practices",
+   "how_to_proceed": "Update the privacy policy hosted within your domain to fully detail how data is accessed, used, stored, or shared",
+   "src": "S6",
+   "quote": "Your privacy policy and in-product privacy notifications must thoroughly disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Unverified apps accessing Gmail with more than 100 users worldwide are subject to strict blocking restrictions.",
+   "src": "S5",
+   "quote": "Unverified third-party apps that access Gmail data and have more than 100 users worldwide are subject to restrictions.",
+   "check": "verified"
+  },
+  {
+   "text": "All domains associated with the OAuth consent screen and credentials must be verified top private domains using Google Search Console.",
+   "src": "S3",
+   "quote": "As part of the brand verification process, Google requires verification of all domains that are associated with an application's OAuth consent screen and credentials.",
+   "check": "verified"
+  },
+  {
+   "text": "Gmail restricted scopes require thorough verification and adherence to the API Services User Data Policy.",
+   "src": "S1",
+   "quote": "gmail.readonly and gmail.modify are restricted scopes. An app that accesses Gmail data for other users has to go through verification and a security assessment.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://www.googleapis.com/auth/gmail.readonly",
+   "note": "Allows reading email messages and metadata; restricted scope requiring verification",
+   "src": "S1",
+   "quote": "gmail.readonly and gmail.modify are restricted scopes.",
+   "check": "verified"
+  },
+  {
+   "scope": "https://www.googleapis.com/auth/gmail.modify",
+   "note": "Allows reading, composing, and modifying mail; restricted scope requiring verification",
+   "src": "S1",
+   "quote": "gmail.readonly and gmail.modify are restricted scopes.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Draft the privacy policy text and terms of service documentation",
+  "Prepare scope lists and API data flow descriptions for the review submission",
+  "Generate configuration parameters and redirect URIs"
+ ],
+ "you_must": [
+  "Verify domain ownership in the Google Search Console using an owner account",
+  "Record and upload a YouTube demo video showing login and the permissions consent page",
+  "Submit the app for brand verification in the Google Cloud Console"
+ ],
+ "uncertain": [
+  "Exact manual review timelines if automated verification fails completely",
+  "Specific security assessment requirements for high-volume third-party Gmail apps beyond standard brand verification"
+ ],
+ "slug": "google-gmail",
+ "query": "Google Gmail",
+ "generated_at": "2026-12-04T18:48:48+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 267.6,
+  "searches": [
+   "Google Gmail OAuth app create client ID redirect URI developer documentation",
+   "Google Gmail OAuth app review approval verification publish production",
+   "Google Gmail OAuth scopes access token expiry refresh token",
+   "Google Gmail app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Google Gmail OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "googlegmail",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-3 business days",
+   "wait_reason": "Automated or manual brand verification by the Google review team"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "missing 'required' field in gate objects",
+   "to": "added 'required': true to the gate",
+   "why": "Every gate must have 'required' set to true or false per instructions.",
+   "src": "S3",
+   "quote": "In some cases, where a result cannot be automatically determined, your app may undergo a manual review process that usually takes 2-3 business days."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://console.developers.google.com/",
+   "status": 200,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/apis/dashboard&followup=https://console.cloud.google.com/apis/dashboard&osid=1&passive=1209600&service=cloudconsole&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S890431655:1796410128500191",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://accounts.google.com/o/oauth2/auth",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to accounts.google.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://accounts.google.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://oauth2.googleapis.com/token (differs from the guide's token URL: check it)",
+   "scopes_supported": [
+    "openid",
+    "email",
+    "profile"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 18,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://discuss.google.dev/t/commercial-distribution-of-a-personal-gmail-apps-script-oauth-verification-requirements/413546",
+   "title": "Commercial distribution of a personal Gmail Apps Script — OAuth verification requirements? - Google Workspace Developers / Q&A - Google Developer forums",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://discuss.google.dev/t/oauth-data-access-verification-stuck-under-review-for-6-months/339927",
+   "title": "OAuth Data Access Verification stuck \"under review\" for 6+ months - Google Cloud / Cloud Foundations & Onboarding - Google Developer forums",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "title": "Submit for brand verification  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://developers.google.com/identity/protocols/oauth2/scopes",
+   "title": "OAuth 2.0 Scopes for Google APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://knowledge.workspace.google.com/admin/apps/authorize-unverified-third-party-apps",
+   "title": "Authorize unverified third-party apps  |  Apps & integrations  |  Google Workspace Help",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://crspybits.medium.com/the-google-oauth-review-process-9d1b05f53aea",
+   "title": "The Google OAuth Review Process. Picture the scenario: You’ve spent an… | by Christopher G. Prince | Medium",
+   "official": false
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/65270735/add-redirect-uri-to-automatically-generated-google-oauth-2-0-client-id",
+   "title": "Add Redirect URI To Automatically Generated Google OAuth 2.0 Client ID - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "model": "gemini-2.5-flash",
+ "seconds": 46,
+ "tool_calls": [
+  {
+   "tool": "web_search",
+   "arg": "Front API documentation"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front API authentication"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front API pricing"
+  },
+  {
+   "tool": "web_search",
+   "arg": "Front MCP server"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/welcome"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/authentication"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://front.com/pricing"
+  },
+  {
+   "tool": "read_page",
+   "arg": "https://dev.frontapp.com/docs/mcp-server"
+  }
+ ]
+}

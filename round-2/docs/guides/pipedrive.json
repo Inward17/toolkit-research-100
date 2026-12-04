@@ -1,0 +1,346 @@
+{
+ "app": "Pipedrive",
+ "website": "https://www.pipedrive.com",
+ "summary": "Moderate difficulty because public marketplace distribution requires passing a manual app review process and checklist guidelines.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "2-6 weeks",
+  "wait_reason": "Pipedrive marketplace app review process"
+ },
+ "developer_portal": "https://developers.pipedrive.com/",
+ "authorize_url": "https://oauth.pipedrive.com/oauth/authorize",
+ "token_url": "https://oauth.pipedrive.com/oauth/token",
+ "stages": [
+  {
+   "title": "Register Developer Account and Access Developer Hub",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Request a developer sandbox account at developers.pipedrive.com",
+    "Log into your Pipedrive account and go to Settings > (company name) Developer Hub"
+   ],
+   "src": "S3",
+   "quote": "Request a developer sandbox account to get access to the Developer Hub",
+   "check": "verified"
+  },
+  {
+   "title": "Create the App Listing",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Fill out the form for registering a new app",
+    "Provide app name, short summary, full description, and icons"
+   ],
+   "src": "S3",
+   "quote": "Create the app listing by filling out the form for registering a new app",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth Redirect URI and Credentials",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Retrieve your client ID and client secret from the Pipedrive Marketplace registration",
+    "Configure your server-side logic and callback URL"
+   ],
+   "src": "S2",
+   "quote": "The client ID provided to you by the Pipedrive Marketplace when you register your app",
+   "check": "verified"
+  },
+  {
+   "title": "Install and Test First Connection",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Install and test your app to see how it works",
+    "Preview your app listing and check that the information is accurate"
+   ],
+   "src": "S3",
+   "quote": "Install and test your app to see how it works",
+   "check": "verified"
+  },
+  {
+   "title": "Submit App for Marketplace Review",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Ensure app meets all guidelines in the checklist",
+    "Click on Send to review"
+   ],
+   "src": "S3",
+   "quote": "Click on “Send to review”",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "App name",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app name is unique and isn’t similar to another app in the Marketplace",
+   "check": "verified"
+  },
+  {
+   "item": "App short summary",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "The app short summary contains a value proposition for the customer and clearly conveys what your app does",
+   "check": "verified"
+  },
+  {
+   "item": "Full description",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "The app full description is specific to your integration, well-written and has a comprehensive overview",
+   "check": "verified"
+  },
+  {
+   "item": "App icon",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app has a distinctive icon that does not resemble Pipedrive’s or any other on the Marketplace",
+   "check": "verified"
+  },
+  {
+   "item": "3-5 high-quality images",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app listing includes 3-5 high-quality images that are easily readable and include assistive cues",
+   "check": "verified"
+  },
+  {
+   "item": "Terms of Service webpage",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app has a Terms of Service webpage with clearly stated rules that users must agree to",
+   "check": "verified"
+  },
+  {
+   "item": "Privacy Policy webpage",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Your app has a Privacy Policy webpage of a legal document with most or all the information",
+   "check": "verified"
+  },
+  {
+   "item": "Company name, full contact name, and legal address",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Provide our team with company name, full contact name and legal address",
+   "check": "verified"
+  },
+  {
+   "item": "Demo video",
+   "needed_for": "production",
+   "src": "S3",
+   "quote": "Provide our team with a demo video in which you explain the usage of permissio",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace App Review",
+   "trigger": "Submitting a new public app to the Pipedrive Marketplace",
+   "wait": "Days to weeks",
+   "what_they_check": "App installation flows, actual functionality, media content, legal requirements, and technical guidelines",
+   "required": true,
+   "src": "S3",
+   "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "App reviews take longer due to marketplace changes",
+   "howto": "Publish your app as a private app to use and distribute it with your customers immediately",
+   "src": "S3",
+   "quote": "Heads up! Pipedrive marketplace is going through some changes so app reviews take longer. We recommend publishing your app as a private app to use and distribute it with your customers immediately.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "The access_token has a lifetime (expires_in seconds, typically 3599) and must be refreshed using the refresh_token.",
+   "src": "S2",
+   "quote": "The access_token has a lifetime. After a period of time, which was returned to you in expires_in JSON property, the access_token will be invalid",
+   "check": "verified"
+  },
+  {
+   "text": "Refresh tokens expire after 60 days if they have not been refreshed.",
+   "src": "S5",
+   "quote": "the refresh_token expires after 60 days if it hasn’t been refreshed.",
+   "check": "verified"
+  },
+  {
+   "text": "An app in draft status can only be seen and installed by users in the same company where it was created.",
+   "src": "S6",
+   "quote": "An app in draft status can only be seen and installed by users in the same company where it was created.",
+   "check": "verified"
+  },
+  {
+   "text": "Private apps can be transitioned to Live status to allow other companies to install via a direct installation link without Marketplace review.",
+   "src": "S6",
+   "quote": "A private app can be transitioned to \"Live\" status, which allows other companies to install it as well, but it won’t be listed in Marketplace and does not need to go through the review process.",
+   "check": "verified"
+  },
+  {
+   "text": "When a scope is added to the app, users need to reinstall it in order to have access to the new scope.",
+   "src": "S6",
+   "quote": "When a scope is added to the app, users need to reinstall it in order to have access to the new scope.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "base",
+   "note": "Base access scope returned upon token exchange",
+   "src": "S2",
+   "quote": "\"scope\":\"base\"",
+   "check": "unverified"
+  }
+ ],
+ "agent_can": [
+  "Draft configuration files and server code for handling OAuth callbacks, token exchange, and token refresh",
+  "Prepare project structure and database schemas using tools like create-pipedrive-app",
+  "Review codebase for Marketplace requirements and best practices before submission"
+ ],
+ "you_must": [
+  "Log into the Pipedrive Developer Hub and register the app",
+  "Accept the Pipedrive Developer Partner Agreement",
+  "Provide company name, full contact name, and legal address",
+  "Record and provide a demo video explaining permission usage"
+ ],
+ "uncertain": [
+  "The exact complete list of available API scopes beyond 'base'",
+  "The precise duration in days for public marketplace review queues"
+ ],
+ "slug": "pipedrive",
+ "query": "pipedrive.com",
+ "generated_at": "2026-12-04T19:48:16+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 41.2,
+  "searches": [
+   "site:pipedrive.com OAuth",
+   "Pipedrive OAuth app create client ID redirect URI developer documentation",
+   "Pipedrive OAuth app review approval verification publish production",
+   "Pipedrive OAuth scopes access token expiry refresh token",
+   "Pipedrive app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Pipedrive OAuth scopes that require verification security assessment or partner approval",
+   "Pipedrive developer changelog 2026 OAuth apps changes deprecation install limit",
+   "Pipedrive OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "pipedrive",
+  "checked": true,
+  "exists": true,
+  "managed_schemes": [],
+  "managed_oauth": false
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "Pipedrive marketplace app review process"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "Missing required field 'required' in gate objects.",
+   "to": "\"required\": true",
+   "why": "Every gate must have an explicit 'required' boolean property according to schema rules.",
+   "src": "S3",
+   "quote": "Each new public app submitted to the Pipedrive Marketplace has to pass our approval process to ensure the standards of quality"
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://developers.pipedrive.com/",
+   "status": 200,
+   "final_url": "https://developers.pipedrive.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://oauth.pipedrive.com/oauth/authorize",
+   "status": 401,
+   "result": "pass",
+   "detail": "HTTP 401 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://oauth.pipedrive.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 21,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://devcommunity.pipedrive.com/t/error-exchange-of-client-id-oauth/698",
+   "title": "Error exchange of client_id OAuth - App Development - Pipedrive Developers' Community",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.pipedrive.com/docs/api/v1/Oauth",
+   "title": "Pipedrive API v1 Dev References (Oauth) - Learn - Test - Try Now",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+   "title": "App approval process",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://support.pipedrive.com/en/article/adding-apps-to-other-users",
+   "title": "Adding apps to other users - Knowledge Base | Pipedrive",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://devcommunity.pipedrive.com/t/refresh-token-expiration/7753",
+   "title": "Refresh token expiration - API - Pipedrive Developers' Community",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://devcommunity.pipedrive.com/t/is-app-review-required-for-oauth-app-to-be-found-by-any-user/7555",
+   "title": "Is app review required for OAuth app to be found by any user? - App Development - Pipedrive Developers' Community",
+   "official": true
+  },
+  {
+   "id": "S8",
+   "url": "https://medium.com/pipedrive-engineering/building-a-pipedrive-integration-in-seconds-instead-of-days-5309071f9639",
+   "title": "Building a Pipedrive Integration in Seconds Instead of Days | by Denis Dmitriev | Pipedrive R&D Blog | Medium",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

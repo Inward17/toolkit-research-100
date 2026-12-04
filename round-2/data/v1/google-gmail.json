@@ -1,0 +1,331 @@
+{
+ "app": "Google Gmail",
+ "website": "https://developers.google.com/identity/protocols/oauth2",
+ "summary": "Getting Google Gmail OAuth apps into production is hard because it requires domain ownership verification, a detailed privacy policy, adding allowed scopes, and submitting a YouTube demo video showing the consent and permission screens for manual review.",
+ "difficulty": "hard",
+ "time": {
+  "hands_on": "30-45 min",
+  "first_connection": "same day",
+  "production": "2-3 business days",
+  "wait_reason": "manual review or automated brand verification process by Google"
+ },
+ "developer_portal": "https://console.cloud.google.com/",
+ "authorize_url": "https://accounts.google.com/o/oauth2/auth",
+ "token_url": "https://accounts.google.com/o/oauth2/token",
+ "stages": [
+  {
+   "title": "Sign in and Create Project",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Google Cloud console and sign in",
+    "Locate and click the Select a project button",
+    "Click NEW PROJECT in the upper right corner",
+    "Give the project a meaningful label for both the project name and project ID, then click CREATE"
+   ],
+   "src": "S4",
+   "quote": "Go to the Google Cloud console and sign in: https://console.cloud.google.com/",
+   "check": "verified"
+  },
+  {
+   "title": "Enable Gmail API",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Click on APIs & Services and then on Enabled APIs & services",
+    "Click on + ENABLE APIS AND SERVICES",
+    "Search for the Gmail API and select it",
+    "Click ENABLE"
+   ],
+   "src": "S4",
+   "quote": "Click on “APIs & Services” and then on “Enabled APIs & services”.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth Consent Screen",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Click on OAuth consent screen within APIs & Services",
+    "Select the External user type and click CREATE",
+    "Enter App name and User support email",
+    "Provide Developer contact information, then click SAVE AND CONTINUE"
+   ],
+   "src": "S4",
+   "quote": "Select the “External” user type, then click “CREATE”.",
+   "check": "verified"
+  },
+  {
+   "title": "Add Scopes",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Click ADD OR REMOVE SCOPES",
+    "Select non-sensitive scopes including .../auth/userinfo.email, .../auth/userinfo.profile, and openid",
+    "Use the Filter feature to find and select the desired Gmail API scopes, then click UPDATE",
+    "Scroll down to the bottom and click SAVE AND CONTINUE"
+   ],
+   "src": "S4",
+   "quote": "Click “ADD OR REMOVE SCOPES”.",
+   "check": "verified"
+  },
+  {
+   "title": "Add Test Users",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Click on + ADD USERS",
+    "Enter your email address and click ADD",
+    "Save and continue through the remaining test configuration"
+   ],
+   "src": "S4",
+   "quote": "Click on “+ ADD USERS”.",
+   "check": "verified"
+  },
+  {
+   "title": "Verify Domain Ownership",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Verify ownership of your project's authorized domains within the Google Search Console",
+    "Use a Google Account that's associated with your API Console project as an Owner or an Editor"
+   ],
+   "src": "S1",
+   "quote": "Verify ownership of your project's authorized domains within the Google Search Console.",
+   "check": "verified"
+  },
+  {
+   "title": "Submit for Brand Verification",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Set your app's configuration to External user type and published status to Published in the Google API Console",
+    "Ensure all branding information on the OAuth consent screen accurately represents the app's identity",
+    "Provide a YouTube demo video link showcasing how to log in, request an OAuth token, and utilize the requested scopes"
+   ],
+   "src": "S1",
+   "quote": "Your app requires verification if it meets all the following criteria",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Privacy policy URL",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "Your Privacy policy must be: Hosted within the domain of your website Accessible from the app’s home page Visible to users Linked to the OAuth consent screen on the GoogleAPI Console",
+   "check": "verified"
+  },
+  {
+   "item": "Terms of service URL",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Links to your privacy policy and terms of service",
+   "check": "verified"
+  },
+  {
+   "item": "App name and logo",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Your app name and logo",
+   "check": "verified"
+  },
+  {
+   "item": "User support email",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Your user support email, which appears after your app name is selected",
+   "check": "verified"
+  },
+  {
+   "item": "Authorized domains verification",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "Verify the ownership of your authorized domains using the Google Search Console.",
+   "check": "verified"
+  },
+  {
+   "item": "YouTube demo video",
+   "needed_for": "production",
+   "src": "S5",
+   "quote": "provide a YouTube link to a demo video, in English, that showcases in detail: How to log into your project... How to request an OAuth token... How your project's functionality utilizes the requested scopes",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Brand Verification & App Review",
+   "trigger": "Configured for external users and published status set to Published, displaying a logo or display name on the OAuth consent screen",
+   "wait": "2-3 business days",
+   "what_they_check": "Identity, intent, privacy policy compliance, authorized domains, and demo video showing permission screens and scope usage",
+   "src": "S1",
+   "quote": "Your app requires verification if it meets all the following criteria",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Inadequate or non-compliant privacy policy that does not thoroughly disclose data practices",
+   "how_to_proceed": "Update the privacy policy to thoroughly disclose how your application accesses, uses, stores, or shares Google user data and host it within your domain.",
+   "src": "S5",
+   "quote": "Your privacy policy and in-product privacy notifications must thoroughly disclose the manner in which your application accesses, uses, stores, or shares Google user data.",
+   "check": "verified"
+  },
+  {
+   "issue": "Demo video fails to clearly show the permissions page and scope usage",
+   "how_to_proceed": "Provide an updated YouTube video showing how users install the application, grant permissions on the permission page, and utilize the requested scopes.",
+   "src": "S5",
+   "quote": "still we are unable to see the permission page for the project... and scope usage in your application.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "An individual Google user operating outside of Google Workspace must choose external user type.",
+   "src": "S4",
+   "quote": "An individual Google user, operating outside of Google Workspace, must choose external.",
+   "check": "verified"
+  },
+  {
+   "text": "Unverified apps might result in decreased user trust and more revocations later.",
+   "src": "S1",
+   "quote": "If your app's branding information remains unverified, it might result in decreased user trust",
+   "check": "verified"
+  },
+  {
+   "text": "Authorized domains section needs to contain the top private domains used in the URIs of the App domain section.",
+   "src": "S1",
+   "quote": "The Authorized domains section of the OAuth consent screen editor needs to contain the top private domains that are used in the URIs",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://www.googleapis.com/auth/userinfo.email",
+   "note": "Nonsensitive scope to identify the user email address",
+   "src": "S4",
+   "quote": ".../auth/userinfo.email",
+   "check": "verified"
+  },
+  {
+   "scope": "https://www.googleapis.com/auth/userinfo.profile",
+   "note": "Nonsensitive scope to identify user profile information",
+   "src": "S4",
+   "quote": ".../auth/userinfo.profile",
+   "check": "verified"
+  },
+  {
+   "scope": "openid",
+   "note": "Nonsensitive OpenID scope",
+   "src": "S4",
+   "quote": "openid",
+   "check": "unverified"
+  }
+ ],
+ "agent_can": [
+  "Search for and select the Gmail API in the console",
+  "Prepare scope lists and configuration parameters",
+  "Draft privacy policy text or review answers"
+ ],
+ "you_must": [
+  "Sign in to the Google Cloud console and agree to Terms of Service",
+  "Verify ownership of authorized domains in Google Search Console",
+  "Record and upload a YouTube demo video showing login, permission screens, and scope usage",
+  "Submit the app for brand verification"
+ ],
+ "uncertain": [
+  "Specific precise API endpoints for token and authorization are standard Google OAuth endpoints, but exact URLs were not explicitly provided in full within the source text snippet."
+ ],
+ "slug": "google-gmail",
+ "query": "Google Gmail",
+ "generated_at": "2026-12-04T18:22:27+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 73.6,
+  "searches": [
+   "Google Gmail OAuth app create client ID redirect URI developer documentation",
+   "Google Gmail OAuth app review approval verification publish production",
+   "Google Gmail OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "googlegmail",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://console.cloud.google.com/",
+   "status": 200,
+   "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/&followup=https://console.cloud.google.com/&osid=1&passive=1209600&service=cloudconsole&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1208402641:1796408548230719",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://accounts.google.com/o/oauth2/auth",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to accounts.google.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://accounts.google.com/.well-known/openid-configuration",
+   "result": "pass",
+   "detail": "token_endpoint https://oauth2.googleapis.com/token (differs from the guide's token URL: check it)",
+   "scopes_supported": [
+    "openid",
+    "email",
+    "profile"
+   ],
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 21,
+  "other_source": 0,
+  "unverified": 1
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+   "title": "Submit for brand verification  |  App verification to use Google Authorization APIs  |  Google for Developers",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://gmailr.r-lib.org/articles/oauth-client.html",
+   "title": "Set up an OAuth client • gmailr",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://crspybits.medium.com/the-google-oauth-review-process-9d1b05f53aea",
+   "title": "Medium",
+   "official": false
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/65270735/add-redirect-uri-to-automatically-generated-google-oauth-2-0-client-id",
+   "title": "Add Redirect URI To Automatically Generated Google OAuth 2.0 Client ID - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

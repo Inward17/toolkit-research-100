@@ -1,0 +1,348 @@
+{
+ "app": "Notion",
+ "website": "https://www.notion.so/developers",
+ "summary": "Notion OAuth setup is easy because it is self-serve and does not require a mandatory review or Marketplace listing for production use.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": null,
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://www.notion.com/my-integrations",
+ "authorize_url": "https://api.notion.com/v1/oauth/authorize",
+ "token_url": "https://api.notion.com/v1/oauth/token",
+ "stages": [
+  {
+   "title": "Create a new connection",
+   "who": "you",
+   "duration": null,
+   "required_for": "first_connection",
+   "steps": [
+    "Go to Developer connections in the Developer portal",
+    "Select New connection",
+    "Enter the connection name",
+    "Select the development workspace"
+   ],
+   "src": "S2",
+   "quote": "Go to Developer connections in the Developer portal and select New connection. Enter the connection name.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure OAuth settings",
+   "who": "you",
+   "duration": null,
+   "required_for": "first_connection",
+   "steps": [
+    "Under Authentication method, choose OAuth",
+    "Add your redirect URIs (e.g., https://backend.composio.dev/api/v3/toolkits/auth/callback)"
+   ],
+   "src": "S2",
+   "quote": "Under Authentication method, choose OAuth, and add your redirect URIs. In Installable in, choose Or select 1 or more workspaces.",
+   "check": "verified"
+  },
+  {
+   "title": "Set installation scope",
+   "who": "you",
+   "duration": null,
+   "required_for": "production",
+   "steps": [
+    "In Installable in, choose Any workspace to allow any user to connect",
+    "Note: This cannot be changed after creation"
+   ],
+   "src": "S2",
+   "quote": "To make your app available to any workspace, create a public integration. Installation scope cannot be changed after creation.",
+   "check": "verified"
+  },
+  {
+   "title": "Select capabilities",
+   "who": "you",
+   "duration": null,
+   "required_for": "first_connection",
+   "steps": [
+    "Navigate to the Configuration tab",
+    "Choose the capabilities (scopes) your app needs"
+   ],
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab. Then copy your OAuth client ID and OAuth client secret.",
+   "check": "verified"
+  },
+  {
+   "title": "Retrieve credentials",
+   "who": "you",
+   "duration": null,
+   "required_for": "first_connection",
+   "steps": [
+    "Copy the OAuth client ID",
+    "Copy the OAuth client secret"
+   ],
+   "src": "S2",
+   "quote": "Copy your OAuth client ID and OAuth client secret from the same tab. Use them to implement the OAuth authorization flow.",
+   "check": "verified"
+  },
+  {
+   "title": "Run first connection",
+   "who": "you",
+   "duration": null,
+   "required_for": "first_connection",
+   "steps": [
+    "Visit the authorization URL provided in the portal",
+    "Select pages to grant access to using the page picker"
+   ],
+   "src": "S2",
+   "quote": "The user visits the connection’s authorization URL. Find this URL in the Configuration tab of your connection in the Developer portal.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Connection name",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "Enter the connection name. Under Authentication method, choose OAuth, and add your redirect URIs.",
+   "check": "verified"
+  },
+  {
+   "item": "HTTPS Redirect URI",
+   "needed_for": "first_connection",
+   "src": "S6",
+   "quote": "The Notion website is not allowing anything but an HTTPS protocol to be used.",
+   "check": "verified"
+  },
+  {
+   "item": "Development workspace",
+   "needed_for": "first_connection",
+   "src": "S2",
+   "quote": "The workspace you’re in becomes the integration’s development workspace. It’s always one of the workspaces that can install the integration.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace Listing",
+   "required": false,
+   "trigger": "Wanting to be discoverable in the Notion Marketplace",
+   "wait": "uncertain",
+   "what_they_check": "Descriptions, categories, and images for the public listing",
+   "src": "S3",
+   "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Redirect URI mismatch",
+   "how_to_proceed": "Ensure the redirect_uri in the token request exactly matches the one used in the authorize URL",
+   "src": "S7",
+   "quote": "The redirect_uri you send when exchanging the authorization code must exactly match the redirect URI used in the authorize request.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Notion rotates refresh tokens; each successful refresh returns a new access token and a new refresh token.",
+   "src": "S7",
+   "quote": "Notion rotates refresh tokens: each successful refresh returns a new access token and a new refresh token.",
+   "check": "verified"
+  },
+  {
+   "text": "Installation scope (scoped vs public) cannot be changed after the connection is created.",
+   "src": "S2",
+   "quote": "Installation scope cannot be changed after creation. If you later need to make the app available to any workspace, create a new integration.",
+   "check": "verified"
+  },
+  {
+   "text": "Users must manually select which pages to share via a page picker during the OAuth flow.",
+   "src": "S2",
+   "quote": "The user selects which pages to grant the connection access to using the page picker.",
+   "check": "verified"
+  },
+  {
+   "text": "Marketplace submission is not required to start using the OAuth integration in production.",
+   "src": "S3",
+   "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required.",
+   "check": "verified"
+  },
+  {
+   "text": "The authorization URL must include specific parameters: client_id, redirect_uri, response_type=code, and owner=user.",
+   "src": "S3",
+   "quote": "The URL begins with https://api.notion.com/v1/oauth/authorize and has the following parameters: client_id, redirect_uri, response_type, owner.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "Read content",
+   "note": "Allows the agent to read pages and databases",
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab.",
+   "check": "verified"
+  },
+  {
+   "scope": "Update content",
+   "note": "Allows the agent to edit existing content",
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab.",
+   "check": "verified"
+  },
+  {
+   "scope": "Insert content",
+   "note": "Allows the agent to create new pages or entries",
+   "src": "S2",
+   "quote": "Choose the capabilities your app needs on the Configuration tab.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Draft the list of required capabilities based on the agent's intended functions",
+  "Generate the correctly formatted authorization URL with required parameters like client_id and redirect_uri",
+  "Identify the correct token and authorization endpoints for the developer"
+ ],
+ "you_must": [
+  "Create the connection manually in the Notion Developer portal",
+  "Select the correct development workspace before creating the connection",
+  "Securely copy and store the OAuth client secret from the Configuration tab"
+ ],
+ "uncertain": [
+  "The sources do not specify the exact duration for Marketplace listing approval if the developer chooses to list it.",
+  "The sources do not list the full exhaustive names of every capability checkbox in the portal.",
+  "The exact hands-on time and individual stage durations are not specified in the sources."
+ ],
+ "slug": "notion",
+ "query": "Notion",
+ "generated_at": "2026-12-04T18:37:11+00:00",
+ "generator": {
+  "model": "gemini-3-flash-preview",
+  "seconds": 140.3,
+  "searches": [
+   "Notion OAuth app create client ID redirect URI developer documentation",
+   "Notion OAuth app review approval verification publish production",
+   "Notion OAuth scopes access token expiry refresh token",
+   "Notion app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Notion OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "notion",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "easy",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "same day",
+   "wait_reason": "none"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates[0].required",
+   "from": "undefined",
+   "to": "false",
+   "why": "Marketplace listing is explicitly stated as not required for authorization or production use.",
+   "src": "S3",
+   "quote": "You can start authorization as soon as you configure the integration’s client credentials and redirect URI; Marketplace submission or review is not required."
+  },
+  {
+   "field": "time.hands_on",
+   "from": "15-30 min",
+   "to": "null",
+   "why": "No source quote specifies the exact hands-on time; moving to uncertain per rule 4.",
+   "src": "S2",
+   "quote": "Go to Developer connections in the Developer portal and select New connection. Enter the connection name."
+  },
+  {
+   "field": "stages[].duration",
+   "from": "5 min / 2 min",
+   "to": "null",
+   "why": "No source quotes specify the duration for individual setup steps; moving to uncertain per rule 4.",
+   "src": "S2",
+   "quote": "Go to Developer connections in the Developer portal and select New connection. Enter the connection name."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://www.notion.com/my-integrations",
+   "status": 200,
+   "final_url": "https://app.notion.com/developers/connections",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://api.notion.com/v1/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to app.notion.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://api.notion.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 19,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://developers.notion.com/workers/guides/oauth",
+   "title": "OAuth - Notion Docs",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview",
+   "title": "Create a Notion OAuth integration for selected workspaces",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://developers.notion.com/guides/authorization/overview",
+   "title": "Notion API authorization",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.notionapps.com/automation/worked-examples/worked-example-purchase-approval-workflow/",
+   "title": "Worked Example: Purchase Approval Workflow | NotionApps Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://community.notionapps.com/t/some-difficulties-with-sharing-between-users/157",
+   "title": "Some difficulties with sharing between users - Ask for Help from Community - NotionApps Community",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/70239143/notion-api-oauth-authentication-with-mobile-app",
+   "title": "Notion API: OAuth authentication with mobile app - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S7",
+   "url": "https://nango.dev/blog/notion-oauth-refresh-token-invalid-grant/",
+   "title": "Notion OAuth refresh token invalid_grant — What it means & how to fix it | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

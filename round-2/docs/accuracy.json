@@ -1,0 +1,56 @@
+[
+ {
+  "label": "v1: writer only (11 apps used for tuning)",
+  "accuracy": 0.212,
+  "per_field": {
+   "difficulty": "2/11",
+   "gate": "5/11",
+   "production": "0/11"
+  }
+ },
+ {
+  "label": "v2: + critic step, more searches (same 11)",
+  "accuracy": 0.485,
+  "per_field": {
+   "difficulty": "4/11",
+   "gate": "6/11",
+   "production": "6/11"
+  }
+ },
+ {
+  "label": "v3: + round-robin sources, recency searches (same 11)",
+  "accuracy": 0.424,
+  "per_field": {
+   "difficulty": "3/11",
+   "gate": "6/11",
+   "production": "5/11"
+  }
+ },
+ {
+  "label": "v4: critic must prove a gate is optional (same 11)",
+  "accuracy": 0.424,
+  "per_field": {
+   "difficulty": "4/11",
+   "gate": "8/11",
+   "production": "2/11"
+  }
+ },
+ {
+  "label": "v3 on 5 held-out apps (clean: never tuned on)",
+  "accuracy": 0.2,
+  "per_field": {
+   "difficulty": "0/5",
+   "gate": "2/5",
+   "production": "1/5"
+  }
+ },
+ {
+  "label": "v4 on the same 5 held-out apps (after seeing v3's held-out errors)",
+  "accuracy": 0.333,
+  "per_field": {
+   "difficulty": "2/5",
+   "gate": "2/5",
+   "production": "1/5"
+  }
+ }
+]

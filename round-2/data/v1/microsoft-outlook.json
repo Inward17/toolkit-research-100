@@ -1,0 +1,241 @@
+{
+ "app": "Microsoft Outlook",
+ "website": "https://developer.microsoft.com/graph",
+ "summary": "Moderate difficulty because multi-tenant apps require publisher verification, and admin-restricted scopes require administrator consent.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "days to weeks",
+  "wait_reason": "verified publisher review and admin consent"
+ },
+ "developer_portal": "https://go.microsoft.com/fwlink/?linkid=2083908",
+ "authorize_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+ "token_url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/token",
+ "stages": [
+  {
+   "title": "Register App",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to the Microsoft Entra admin center – App registrations experience",
+    "Register a new application to obtain an Application (client) ID"
+   ],
+   "src": "S3",
+   "quote": "The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URI",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add a redirect URI that supports auth code flow with PKCE and cross-origin resource sharing (CORS)",
+    "Set the redirect URI's type to spa by using the application manifest editor in the Microsoft Entra admin center if using single-page applications"
+   ],
+   "src": "S3",
+   "quote": "Set the redirect URI's type to spa by using the application manifest editor in the Microsoft Entra admin center.",
+   "check": "verified"
+  },
+  {
+   "title": "Become a Verified Publisher",
+   "who": "you",
+   "duration": "1-3 days",
+   "required_for": "production",
+   "steps": [
+    "Complete publisher verification for multi-tenant app registration so other users can grant consent"
+   ],
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher.",
+   "check": "verified"
+  },
+  {
+   "title": "Request Admin Consent",
+   "who": "agent",
+   "duration": "10 min",
+   "required_for": "production",
+   "steps": [
+    "Redirect the user to the Microsoft identity platform adminconsent endpoint to request permissions from a directory admin"
+   ],
+   "src": "S4",
+   "quote": "When you're ready to request permissions from the organization's admin, you can redirect the user to the Microsoft identity platform admin consent endpoint.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Application (client) ID",
+   "needed_for": "first_connection",
+   "src": "S3",
+   "quote": "The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.",
+   "check": "verified"
+  },
+  {
+   "item": "Verified publisher status",
+   "needed_for": "production",
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher.",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Verified Publisher Review",
+   "trigger": "Registering a multi-tenant app for granting consent for other users",
+   "wait": "varies",
+   "what_they_check": "publisher verification details",
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher.",
+   "check": "verified"
+  },
+  {
+   "name": "Admin-Restricted Permissions Review",
+   "trigger": "Requesting access to admin-restricted permissions from an organizational user",
+   "wait": "immediate (requires admin sign-in)",
+   "what_they_check": "permissions and scopes",
+   "src": "S3",
+   "quote": "If your application requests access to one of these permissions from an organizational user, the user receives an error message that says they're not authorized to consent to your app's permissions.",
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "CORS policy blocking token requests from single-page apps",
+   "how_to_proceed": "Visit your app registration and update the redirect URI for your app to use the spa type",
+   "src": "S3",
+   "quote": "If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Redirect URI must exactly match the registered value except for URL encoding.",
+   "src": "S3",
+   "quote": "It must exactly match one of the redirect URIs you registered in the Microsoft Entra admin center, except it must be URL-encoded.",
+   "check": "verified"
+  },
+  {
+   "text": "Access tokens expire after a short period of time, typically one hour.",
+   "src": "S5",
+   "quote": "access token expire in one hour for security reasons.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://graph.microsoft.com/mail.read",
+   "note": "Allows reading mail messages",
+   "src": "S3",
+   "quote": "requests the openid, offline_access, and https://graph.microsoft.com/mail.read permissions from the user.",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Required to maintain access / use refresh mechanisms",
+   "src": "S3",
+   "quote": "requests the openid, offline_access, and https://graph.microsoft.com/mail.read permissions from the user.",
+   "check": "verified"
+  },
+  {
+   "scope": "Directory.ReadWrite.All",
+   "note": "Admin-restricted scope for writing data to an organization's directory",
+   "src": "S3",
+   "quote": "Some permissions are admin-restricted, for example, writing data to an organization's directory by using Directory.ReadWrite.All.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Draft configuration parameters like scopes and redirect URIs",
+  "Construct authorization and admin consent endpoint URLs"
+ ],
+ "you_must": [
+  "Register the application in the Microsoft Entra admin center",
+  "Complete verified publisher requirements",
+  "Grant admin consent for restricted scopes"
+ ],
+ "uncertain": [
+  "Exact turnaround time for publisher verification approval"
+ ],
+ "slug": "microsoft-outlook",
+ "query": "Microsoft Outlook",
+ "generated_at": "2026-12-04T18:20:51+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 34.6,
+  "searches": [
+   "Microsoft Outlook OAuth app create client ID redirect URI developer documentation",
+   "Microsoft Outlook OAuth app review approval verification publish production",
+   "Microsoft Outlook OAuth scopes access token expiry refresh token"
+  ]
+ },
+ "composio": {
+  "toolkit": "microsoftoutlook",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://go.microsoft.com/fwlink/?linkid=2083908",
+   "status": 200,
+   "final_url": "https://portal.azure.com/#blade/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 14,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1519673/is-there-a-review-process-for-publishing-web-apps",
+   "title": "Is There a Review Process for Publishing Web Apps Developed with Microsoft Graph API? - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+   "title": "OAuth 2.0 client credentials flow on the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://stackoverflow.com/questions/61152489/how-do-i-get-refresh-token-from-microsoft-graph",
+   "title": "javascript - How do I get refresh token from microsoft graph - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

@@ -1,0 +1,342 @@
+[
+ {
+  "slug": "atlassian-jira",
+  "app": "Atlassian Jira",
+  "summary": "No blocking gate, so any user can connect once sharing is enabled: bucket 0. Difficulty kept moderate because of the unreviewed-app warning.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+   "wait_reason": "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning"
+  },
+  "generated_at": "2026-12-04T19:41:30+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 21,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "discord",
+  "app": "Discord",
+  "summary": "Integrating Discord OAuth is moderately difficult because standard app setup is self-serve, but certain sensitive scopes and discovery features require verification or approval.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "self-serve up to 100 servers; App Verification (Stripe ID check) to grow beyond, usually days",
+   "wait_reason": "App Verification (required past 100 servers)"
+  },
+  "generated_at": "2026-12-04T19:40:05+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 17,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "dropbox",
+  "app": "Dropbox",
+  "summary": "Setting up Dropbox OAuth requires registering an app in the Developer Console, selecting permissions, and choosing content access, which is moderately easy with self-serve configuration.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "same day for first 50 users; production approval review after that (duration not published, typically days)",
+   "wait_reason": "Production status approval (Apply for production in App Console)"
+  },
+  "generated_at": "2026-12-04T19:35:39+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 11,
+   "other_source": 0,
+   "unverified": 1
+  }
+ },
+ {
+  "slug": "github",
+  "app": "GitHub",
+  "summary": "Easy self-serve app registration for OAuth apps on GitHub with no initial review required for basic connection.",
+  "difficulty": "easy",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "minutes",
+   "wait_reason": "none (an organization may require its owner to approve the app before it can read that org's data)"
+  },
+  "generated_at": "2026-12-04T19:25:02+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 20,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "google-gmail",
+  "app": "Google Gmail",
+  "summary": "gmail.readonly / modify / compose are restricted scopes: OAuth verification plus an annual third-party security assessment (CASA) if restricted data touches your servers.",
+  "difficulty": "very_hard",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "several weeks to several months",
+   "wait_reason": "OAuth app verification (sensitive/restricted scopes) and, for restricted scopes, a CASA security assessment"
+  },
+  "generated_at": "2026-12-04T19:27:11+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 17,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "hubspot",
+  "app": "HubSpot",
+  "summary": "Legacy public apps can't be created since June 23, 2026. New marketplace-distribution apps are capped at 25 installs until HubSpot reviews and lists them.",
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "Marketplace listing review (lifts the 25-install cap)"
+  },
+  "generated_at": "2026-12-04T19:32:46+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 16,
+   "other_source": 0,
+   "unverified": 1
+  }
+ },
+ {
+  "slug": "linkedin",
+  "app": "LinkedIn",
+  "summary": "For the open permissions an agent typically uses (profile, email, posting via w_member_social) access is self-serve. Advertising, Community Management and other APIs need LinkedIn's approval, which is hard.",
+  "difficulty": "easy",
+  "time": {
+   "hands_on": "unknown",
+   "first_connection": "unknown",
+   "production": "minutes for open permissions; weeks or more for partner APIs",
+   "wait_reason": "none for open permissions; partner approval for Marketing / Community Management APIs"
+  },
+  "generated_at": "2026-12-04T19:30:17+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 0,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "microsoft-outlook",
+  "app": "Microsoft Outlook",
+  "summary": "Moderate difficulty because registering a multi-tenant app requires publisher verification using a Microsoft AI Cloud Partner Program (CPP) account, and gallery submissions are currently paused due to SFI.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "1-5 days (publisher verification, including Partner Program enrollment)",
+   "wait_reason": "Publisher verification: a verified Microsoft AI Cloud Partner Program ID, free"
+  },
+  "generated_at": "2026-12-04T19:34:27+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 17,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "notion",
+  "app": "Notion",
+  "summary": "A public integration with installation scope 'Any workspace' works for any user as soon as the client credentials and redirect URI are set. Marketplace listing is optional.",
+  "difficulty": "easy",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "minutes",
+   "wait_reason": "none"
+  },
+  "generated_at": "2026-12-04T19:24:12+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 17,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "pipedrive",
+  "app": "Pipedrive",
+  "summary": "Moderate difficulty because public marketplace distribution requires passing a manual app review process and checklist guidelines.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "Pipedrive marketplace app review process"
+  },
+  "generated_at": "2026-12-04T19:48:16+00:00",
+  "managed": false,
+  "review": "agent_only",
+  "evidence": {
+   "verified": 21,
+   "other_source": 0,
+   "unverified": 1
+  }
+ },
+ {
+  "slug": "quickbooks",
+  "app": "QuickBooks",
+  "summary": "Getting QuickBooks to production is hard because it requires completing an app assessment questionnaire before production credentials and API access are granted.",
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "days to about 2 weeks",
+   "wait_reason": "App assessment questionnaire review by Intuit Developer Support"
+  },
+  "generated_at": "2026-12-04T19:29:19+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 15,
+   "other_source": 1,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "salesforce",
+  "app": "Salesforce",
+  "summary": "Since Spring '26 new Connected Apps can't be created without Support; External Client Apps are closed by default and must be packaged (2GP managed package) and installed in each customer org.",
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "1-3 weeks",
+   "wait_reason": "Packaging the External Client App and having each customer org's admin install it"
+  },
+  "generated_at": "2026-12-04T19:28:32+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 16,
+   "other_source": 0,
+   "unverified": 1
+  }
+ },
+ {
+  "slug": "shopify",
+  "app": "Shopify",
+  "summary": "Shopify App Store review (public distribution)",
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "30-45 min",
+   "first_connection": "same day",
+   "production": "App Store review, typically one to several weeks; may be rejected",
+   "wait_reason": "Shopify App Store review (public distribution)"
+  },
+  "generated_at": "2026-12-04T19:36:56+00:00",
+  "managed": false,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 19,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "slack",
+  "app": "Slack",
+  "summary": "Moderate difficulty due to self-serve app registration for private/unlisted distribution taking days, and a hard marketplace review taking weeks if public listing is desired.",
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "minutes to install anywhere; weeks if you need Marketplace-level rate limits for reading messages",
+   "wait_reason": "none to distribute; Marketplace review if your agent reads channel history at volume"
+  },
+  "generated_at": "2026-12-04T19:26:17+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 23,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "x-twitter",
+  "app": "X Twitter",
+  "summary": "No review, but there is no free tier: API credits must be bought upfront and are charged per request.",
+  "difficulty": "very_hard",
+  "time": {
+   "hands_on": "uncertain",
+   "first_connection": "uncertain",
+   "production": "minutes once credits are purchased",
+   "wait_reason": "none; the blocker is cost"
+  },
+  "generated_at": "2026-12-04T19:33:16+00:00",
+  "managed": false,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 0,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "xero",
+  "app": "Xero",
+  "summary": "Paid developer tier + Xero App Certification (Plus tier and above)",
+  "difficulty": "very_hard",
+  "time": {
+   "hands_on": "30-60 min",
+   "first_connection": "same day",
+   "production": "Core tier same day (50 connections, paid); unlimited scale needs App Partner certification, weeks to months",
+   "wait_reason": "Paid developer tier + Xero App Certification (Plus tier and above)"
+  },
+  "generated_at": "2026-12-04T19:13:12+00:00",
+  "managed": false,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 26,
+   "other_source": 0,
+   "unverified": 0
+  }
+ },
+ {
+  "slug": "zoom",
+  "app": "Zoom",
+  "summary": "Setting up Zoom OAuth for production use is hard because it requires a mandatory review and full verification process before external users can connect.",
+  "difficulty": "hard",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "1-4 weeks",
+   "wait_reason": "waiting on Zoom reviewer to evaluate the app and verify compliance"
+  },
+  "generated_at": "2026-12-04T19:31:43+00:00",
+  "managed": true,
+  "review": "human_reviewed",
+  "evidence": {
+   "verified": 21,
+   "other_source": 0,
+   "unverified": 3
+  }
+ }
+]

@@ -16,9 +16,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ["auth_methods", "access", "api_type", "official_mcp", "verdict", "blocker"]
 
 
-def load_pass(name):
+def load_pass(name, base="data"):
     out = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, "data", name, "*.json"))):
+    for f in sorted(glob.glob(os.path.join(ROOT, base, name, "*.json"))):
+        if f.endswith(".trace.json"):
+            continue
         for r in json.load(open(f, encoding="utf-8")):
             out[r["id"]] = r
     return out
@@ -36,13 +38,15 @@ def judge(field, rec, g):
     return v in g[field]
 
 
-def main(gold_file="data/gold.json", out_file="data/accuracy.json"):
-    gold = {g["id"]: g for g in json.load(open(os.path.join(ROOT, gold_file), encoding="utf-8"))}
+def main(gold_file="data/gold.json", out_file="data/accuracy.json", base="data"):
+    gold_all = {g["id"]: g for g in json.load(open(os.path.join(ROOT, gold_file), encoding="utf-8"))}
     report = {}
     for p in ["pass1", "pass2", "pass3"]:
-        recs = load_pass(p)
+        recs = load_pass(p, base)
         if not recs:
             continue
+        # a partial run (runs/...) is scored only on the gold apps it covers
+        gold = gold_all if base == "data" else {i: g for i, g in gold_all.items() if i in recs}
         per_field = {f: [0, 0] for f in FIELDS}
         misses = []
         for i, g in gold.items():
@@ -66,7 +70,13 @@ def main(gold_file="data/gold.json", out_file="data/accuracy.json"):
 
 
 if __name__ == "__main__":
-    print("-- vs adjudicated gold --")
-    main()
-    print("-- vs raw gold (before any human ruling) --")
-    main("data/gold_raw.json", "data/accuracy_raw_gold.json")
+    import sys
+    if len(sys.argv) > 1:          # python agent/score.py runs/smoke  -> scores a live run
+        run = sys.argv[1].rstrip("/\\")
+        print(f"-- {run} vs adjudicated gold --")
+        main(out_file=os.path.join(run, "accuracy.json"), base=run)
+    else:
+        print("-- vs adjudicated gold --")
+        main()
+        print("-- vs raw gold (before any human ruling) --")
+        main("data/gold_raw.json", "data/accuracy_raw_gold.json")

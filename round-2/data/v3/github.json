@@ -1,0 +1,334 @@
+{
+ "app": "GitHub",
+ "website": "https://github.com",
+ "summary": "GitHub OAuth app setup is easy and self-serve for initial connections, and marketplace publishing is optional.",
+ "difficulty": "easy",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "same day",
+  "wait_reason": "none"
+ },
+ "developer_portal": "https://github.com/settings/apps",
+ "authorize_url": "https://github.com/login/oauth/authorize",
+ "token_url": "https://github.com/login/oauth/access_token",
+ "stages": [
+  {
+   "title": "Navigate to developer settings",
+   "who": "you",
+   "duration": "2 min",
+   "required_for": "first_connection",
+   "steps": [
+    "In the upper-right corner of any page on GitHub, click your profile picture.",
+    "Navigate to your account settings.",
+    "In the left sidebar, click Developer settings."
+   ],
+   "src": "S4",
+   "quote": "In the upper-right corner of any page on GitHub, click your profile picture.",
+   "check": "verified"
+  },
+  {
+   "title": "Register an OAuth app",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Go to https://github.com/settings/apps",
+    "Register a new OAuth app and supply the required application details and callback URL."
+   ],
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure callback URL without fragments",
+   "who": "you",
+   "duration": "5 min",
+   "required_for": "production",
+   "steps": [
+    "Ensure your redirect URI does not contain a URL fragment before February 1, 2027."
+   ],
+   "src": "S3",
+   "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "check": "verified"
+  },
+  {
+   "title": "Test your first connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Run a test authorization flow and verify token exchange."
+   ],
+   "src": "S1",
+   "quote": "Your OAuth app can request the scopes in the initial authorization request.",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Redirect URL",
+   "needed_for": "first_connection",
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL.",
+   "check": "verified"
+  },
+  {
+   "item": "Technical or security contact email",
+   "needed_for": "production",
+   "src": "S6",
+   "quote": "technical or security contact emails specified in your application checklist",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Marketplace app review",
+   "trigger": "Submitting an application for publication on the GitHub Marketplace",
+   "wait": "2 to 4 weeks",
+   "what_they_check": "Icon dimensions, permission scopes, or public terms/privacy links",
+   "src": "S6",
+   "quote": "Marketplace reviews typically take around 2 to 4 weeks.",
+   "required": false,
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Submissions stalling due to missing small tweaks like icon dimensions or privacy links without notice",
+   "how_to_proceed": "Check spam and secondary contact emails for messages from the onboarding and security team, or contact GitHub Support.",
+   "src": "S6",
+   "quote": "Double-check the spam and junk folders for the technical contact email listed on your app, as reviewers often pause submissions if they are waiting for small tweaks",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "src": "S3",
+   "quote": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment.",
+   "check": "verified"
+  },
+  {
+   "text": "When requesting multiple scopes, the token is saved with a normalized list of scopes, discarding those that are implicitly included by another requested scope.",
+   "src": "S1",
+   "quote": "When requesting multiple scopes, the token is saved with a normalized list of scopes, discarding those that are implicitly included by another requested scope.",
+   "check": "verified"
+  },
+  {
+   "text": "Users can edit their scopes or token scopes after the OAuth flow is completed, effectively granting less access.",
+   "src": "S1",
+   "quote": "However, users can edit their scopes, effectively granting your application less access than you originally requested.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "repo",
+   "note": "Grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks.",
+   "src": "S1",
+   "quote": "Grants full access to public and private repositories including read and write access to code, commit statuses, repository invitations, collaborators, deployment statuses, and repository webhooks.",
+   "check": "verified"
+  },
+  {
+   "scope": "user",
+   "note": "Grants read/write access to profile info only. Includes user:email and user:follow.",
+   "src": "S1",
+   "quote": "Grants read/write access to profile info only. Note that this scope includes user:email and user:follow.",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Requests an expiring access token and a refresh token for testing and gradual rollout.",
+   "src": "S1",
+   "quote": "Requests an expiring access token and a refresh token, even if your OAuth app is not configured to use expiring tokens.",
+   "check": "verified"
+  },
+  {
+   "scope": "admin:org",
+   "note": "Fully manage the organization and its teams, projects, and memberships.",
+   "src": "S1",
+   "quote": "Fully manage the organization and its teams, projects, and memberships.",
+   "check": "verified"
+  },
+  {
+   "scope": "notifications",
+   "note": "Grants read access to a user's notifications, mark as read access to threads, watch and unwatch access to a repository, and thread subscriptions.",
+   "src": "S1",
+   "quote": "Grants read access to a user's notifications",
+   "check": "verified"
+  },
+  {
+   "scope": "gist",
+   "note": "Grants write access to gists.",
+   "src": "S1",
+   "quote": "Grants write access to gists.",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Run a test authorization flow to verify token exchange",
+  "Prepare scope lists and parameter configurations"
+ ],
+ "you_must": [
+  "Register the OAuth app in the GitHub developer settings at https://github.com/settings/apps",
+  "Configure redirect URIs without URL fragments",
+  "Submit any Marketplace applications and handle support inquiries"
+ ],
+ "uncertain": [
+  "Exact review timelines outside of standard Marketplace submissions"
+ ],
+ "slug": "github",
+ "query": "GitHub",
+ "generated_at": "2026-12-04T19:00:05+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 55.5,
+  "searches": [
+   "GitHub OAuth app create client ID redirect URI developer documentation",
+   "GitHub OAuth app review approval verification publish production",
+   "GitHub OAuth scopes access token expiry refresh token",
+   "GitHub app distribute to other users workspaces without marketplace listing unverified app limit",
+   "GitHub OAuth scopes that require verification security assessment or partner approval",
+   "GitHub developer changelog 2026 OAuth apps changes deprecation install limit",
+   "GitHub OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "github",
+  "checked": true,
+  "exists": true,
+  "managed_oauth": true,
+  "managed_schemes": [
+   "OAUTH2"
+  ]
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-4 weeks",
+   "wait_reason": "Marketplace reviews typically take around 2 to 4 weeks"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates.0.required",
+   "from": "undefined",
+   "to": "false",
+   "why": "Marketplace listing is optional; any user can connect an OAuth app without being listed in the Marketplace.",
+   "src": "S6",
+   "quote": "Marketplace reviews typically take around 2 to 4 weeks."
+  },
+  {
+   "field": "difficulty",
+   "from": "moderate",
+   "to": "easy",
+   "why": "Since the Marketplace review is optional and initial connections are self-serve with no mandatory review gates, difficulty is easy.",
+   "src": "S7",
+   "quote": "In the registration of the application (https://github.com/settings/apps), there is need a redirect URL."
+  },
+  {
+   "field": "time.production",
+   "from": "2-4 weeks",
+   "to": "same day",
+   "why": "Removed Marketplace review duration from production time because listing is optional and not a production gate.",
+   "src": "S6",
+   "quote": "Marketplace reviews typically take around 2 to 4 weeks."
+  },
+  {
+   "field": "time.wait_reason",
+   "from": "Marketplace reviews typically take around 2 to 4 weeks",
+   "to": "none",
+   "why": "Inconsistency fixed: wait reason must be 'none' when production time is immediate and optional gates are bypassed.",
+   "src": "S6",
+   "quote": "Marketplace reviews typically take around 2 to 4 weeks."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://github.com/settings/apps",
+   "status": 200,
+   "final_url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fapps",
+   "result": "pass",
+   "detail": "redirects to sign-in: you need an account",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://github.com/login/oauth/authorize",
+   "status": 302,
+   "result": "pass",
+   "detail": "HTTP 302, redirects to github.com for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://github.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 17,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+   "title": "Scopes for OAuth apps - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps",
+   "title": "Reviewing your authorized OAuth apps - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/",
+   "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps - GitHub Changelog",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+   "title": "Refreshing user access tokens - GitHub Docs",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://docs.github.com/en/enterprise-server@3.22/apps/sharing-github-apps",
+   "title": "Sharing GitHub Apps - GitHub Enterprise Server 3.22 Docs",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://github.com/orgs/community/discussions/210534",
+   "title": "How long does the GitHub Marketplace app review process typically take? · community · Discussion #210534 · GitHub",
+   "official": true
+  },
+  {
+   "id": "S7",
+   "url": "https://stackoverflow.com/questions/54262925/what-redirect-url-to-use-when-logging-in-with-github-with-oauth2",
+   "title": "ios - What redirect URL to use when logging in with GitHUB with OAuth2? - Stack Overflow",
+   "official": false
+  },
+  {
+   "id": "S8",
+   "url": "https://nango.dev/blog/github-app-vs-github-oauth/",
+   "title": "GitHub App vs. GitHub OAuth: When to Use Which? | Nango Blog",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

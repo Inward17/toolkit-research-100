@@ -1,0 +1,318 @@
+{
+ "app": "Microsoft Outlook",
+ "website": "https://www.microsoft.com/en-us/microsoft-365/outlook/email-and-calendar-software",
+ "summary": "Moderate difficulty because multi-tenant apps require a verified publisher status, custom domain verification, and an MPN ID before non-test users can connect without warnings, though store listing is optional.",
+ "difficulty": "moderate",
+ "time": {
+  "hands_on": "15-30 min",
+  "first_connection": "same day",
+  "production": "1-3 days",
+  "wait_reason": "waiting on MPN ID verification and publisher status"
+ },
+ "developer_portal": "https://entra.microsoft.com",
+ "authorize_url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+ "token_url": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+ "stages": [
+  {
+   "title": "Register App in Entra Admin Center",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Sign in to the Microsoft Entra Admin Center.",
+    "Select App registrations, choose your app, and then select Branding & properties."
+   ],
+   "src": "S2",
+   "quote": "1. Sign in to the Microsoft Entra Admin Center. 2. Select App registrations, choose your app, and then select Branding & properties.",
+   "check": "verified"
+  },
+  {
+   "title": "Configure Redirect URIs and SPA settings",
+   "who": "you",
+   "duration": "10 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Add a redirect URI that supports auth code flow with PKCE and cross-origin resource sharing (CORS)",
+    "Set the redirect URI's type to spa by using the application manifest editor in the Microsoft Entra admin center."
+   ],
+   "src": "S4",
+   "quote": "Add a redirect URI that supports auth code flow with PKCE and cross-origin resource sharing (CORS): Follow the steps in How to add a redirect URI to your application. • Update a redirect URI: Set the redirect URI's type to spa by using the application manifest editor in the Microsoft Entra admin center.",
+   "check": "verified"
+  },
+  {
+   "title": "Complete Domain Verification",
+   "who": "you",
+   "duration": "15 min",
+   "required_for": "production",
+   "steps": [
+    "Verify your custom domain in Azure Active Directory."
+   ],
+   "src": "S2",
+   "quote": "Our custom domain (deposyt.com) has been verified in Azure Active Directory.",
+   "check": "verified"
+  },
+  {
+   "title": "Link Partner ID and Publisher Verification",
+   "who": "you",
+   "duration": "1-3 days",
+   "required_for": "production",
+   "steps": [
+    "Select Add Partner ID to verify the publisher and review the listed requirements.",
+    "Enter your Partner One ID, then select Verify and Save."
+   ],
+   "src": "S2",
+   "quote": "3. Select Add Partner ID to verify the publisher and review the listed requirements. 4. Enter your Partner One ID, then select Verify and Save.",
+   "check": "verified"
+  },
+  {
+   "title": "Test First Connection",
+   "who": "agent",
+   "duration": "5 min",
+   "required_for": "first_connection",
+   "steps": [
+    "Construct authorization request pointing to the authorize endpoint with client_id, redirect_uri, response_type=code, and requested scopes."
+   ],
+   "src": "S4",
+   "quote": "https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize? client_id=00001111-aaaa-2222-bbbb-3333cccc4444 &response_type=code",
+   "check": "verified"
+  }
+ ],
+ "requirements": [
+  {
+   "item": "Verified custom domain",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "Our custom domain (`deposyt.com`) has been verified in Azure Active Directory.",
+   "check": "verified"
+  },
+  {
+   "item": "MPN ID (Partner ID)",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "After enrolling in the Microsoft Cloud Partner Program, you will receive an MPN ID, or Partner ID.",
+   "check": "verified"
+  },
+  {
+   "item": "Microsoft Cloud Partner Program account",
+   "needed_for": "production",
+   "src": "S2",
+   "quote": "Please follow the steps mentioned in the document to enroll in the Microsoft Cloud Partner Program",
+   "check": "verified"
+  }
+ ],
+ "gates": [
+  {
+   "name": "Verified Publisher Status",
+   "trigger": "Registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users",
+   "wait": "1-3 days",
+   "what_they_check": "Publisher identity, MPN ID association, and custom domain matching",
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher.",
+   "required": true,
+   "check": "verified"
+  },
+  {
+   "name": "Microsoft Entra Application Gallery Review",
+   "wait": "Days to weeks",
+   "trigger": "Submitting app to the Microsoft Entra Application Gallery",
+   "what_they_check": "Certification process, permissions, and reasons for using Graph API scopes",
+   "src": "S2",
+   "quote": "To submit your app for Microsoft's certification process, refer to the following documentation: Submit your app for the Microsoft Entra Application Gallery",
+   "required": false,
+   "check": "verified"
+  }
+ ],
+ "blockers": [
+  {
+   "issue": "Submission of apps to the Microsoft Entra gallery is paused due to SFI (Security Future Initiatives)",
+   "how_to_proceed": "Monitor official announcements regarding the resumption of Entra Application Gallery submissions.",
+   "src": "S2",
+   "quote": "Currently, the submission of apps to the Microsoft Entra gallery is paused due to SFI (Security Future Initiatives), which may prevent apps from being published at this time.",
+   "check": "verified"
+  }
+ ],
+ "nuances": [
+  {
+   "text": "If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see a CORS policy error in the console.",
+   "src": "S4",
+   "quote": "If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console",
+   "check": "verified"
+  },
+  {
+   "text": "Microsoft accounts (MSA) logins (e.g. @outlook, @google, @yahoo) have been retired from the partner website.",
+   "src": "S2",
+   "quote": "Microsoft account (MSA) logins (e.g. @outlook, @google, @yahoo) have been retired from the partner website.",
+   "check": "verified"
+  },
+  {
+   "text": "Some permissions are admin-restricted, and requesting them from an organizational user without admin consent returns an error.",
+   "src": "S4",
+   "quote": "Some permissions are admin-restricted, for example, writing data to an organization's directory by using Directory.ReadWrite.All.",
+   "check": "verified"
+  }
+ ],
+ "scopes": [
+  {
+   "scope": "https://graph.microsoft.com/mail.read",
+   "note": "Allows reading mail in user mailboxes",
+   "src": "S4",
+   "quote": "https%3A%2F%2Fgraph.microsoft.com%2Fmail.read",
+   "check": "verified"
+  },
+  {
+   "scope": "offline_access",
+   "note": "Required to obtain refresh tokens for maintaining session access",
+   "src": "S4",
+   "quote": "openid, offline_access, and https://graph.microsoft.com/mail.read",
+   "check": "verified"
+  },
+  {
+   "scope": "https://graph.microsoft.com/mail.readwrite",
+   "note": "Allows reading and writing mail in user mailboxes",
+   "src": "S6",
+   "quote": "https://graph.microsoft.com/Mail.ReadWrite",
+   "check": "verified"
+  },
+  {
+   "scope": "https://graph.microsoft.com/mail.send",
+   "note": "Allows sending mail on behalf of the user",
+   "src": "S6",
+   "quote": "https://graph.microsoft.com/mail.send",
+   "check": "verified"
+  }
+ ],
+ "agent_can": [
+  "Construct authorization code flow URLs with correct parameters like client_id, redirect_uri, scope, and code_challenge.",
+  "Prepare scope lists and parameter configurations for application registration."
+ ],
+ "you_must": [
+  "Sign in to the Microsoft Entra Admin Center and configure Branding & properties.",
+  "Enroll in the Microsoft Cloud Partner Program to obtain an MPN ID.",
+  "Verify your custom domain in Azure Active Directory."
+ ],
+ "uncertain": [
+  "Exact current timeline for when SFI pauses on the Entra Application Gallery will be lifted.",
+  "Exact fee structure for the Microsoft Cloud Partner Program business verification."
+ ],
+ "slug": "microsoft-outlook",
+ "query": "Microsoft Outlook",
+ "generated_at": "2026-12-04T18:56:25+00:00",
+ "generator": {
+  "model": "gemini-2.5-flash",
+  "seconds": 65.5,
+  "searches": [
+   "Microsoft Outlook OAuth app create client ID redirect URI developer documentation",
+   "Microsoft Outlook OAuth app review approval verification publish production",
+   "Microsoft Outlook OAuth scopes access token expiry refresh token",
+   "Microsoft Outlook app distribute to other users workspaces without marketplace listing unverified app limit",
+   "Microsoft Outlook OAuth app review how long did approval take"
+  ]
+ },
+ "composio": {
+  "toolkit": "microsoftoutlook",
+  "checked": true,
+  "exists": false,
+  "managed_oauth": false,
+  "error": "NotFoundError"
+ },
+ "composio_callback": "https://backend.composio.dev/api/v3/toolkits/auth/callback",
+ "draft": {
+  "difficulty": "moderate",
+  "time": {
+   "hands_on": "15-30 min",
+   "first_connection": "same day",
+   "production": "2-6 weeks",
+   "wait_reason": "waiting on MPN ID verification and business setup"
+  }
+ },
+ "critic_changes": [
+  {
+   "field": "gates",
+   "from": "listing the Microsoft Entra Application Gallery Review without 'required': false and Verified Publisher Status without 'required': true",
+   "to": "Added 'required': true to Verified Publisher Status and 'required': false to Microsoft Entra Application Gallery Review",
+   "why": "Source S1 indicates marketplace/gallery listings are optional (no verification process required beyond publisher verification for multi-tenant usage), while publisher verification is a required production gate.",
+   "src": "S1",
+   "quote": "If you are registering a multi-tenant app in Microsoft Azure's App registration for granting consent for other users, you must be verified publisher. otherwise, generally no verification process required to use Microsoft Graph API."
+  },
+  {
+   "field": "time.production",
+   "from": "2-6 weeks",
+   "to": "1-3 days",
+   "why": "The gallery review wait time (weeks) was incorrectly driving production time, but the marketplace listing is optional. The actual required production gate (publisher verification via MPN ID) takes 1-3 days.",
+   "src": "S2",
+   "quote": "3. Select Add Partner ID to verify the publisher and review the listed requirements. 4. Enter your Partner One ID, then select Verify and Save."
+  }
+ ],
+ "tests": [
+  {
+   "check": "Developer portal reachable",
+   "url": "https://entra.microsoft.com",
+   "status": 200,
+   "final_url": "https://entra.microsoft.com/",
+   "result": "pass",
+   "detail": "HTTP 200",
+   "by": "agent probe"
+  },
+  {
+   "check": "Authorize endpoint answers",
+   "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+   "status": 200,
+   "result": "pass",
+   "detail": "HTTP 200 for a fake client_id (expected: an error or sign-in, not a 404)",
+   "by": "agent probe"
+  },
+  {
+   "check": "OIDC discovery document",
+   "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+   "result": "none",
+   "detail": "no OpenID discovery document (normal for plain OAuth 2.0 providers)",
+   "by": "agent probe"
+  }
+ ],
+ "evidence": {
+  "verified": 18,
+  "other_source": 0,
+  "unverified": 0
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/1519673/is-there-a-review-process-for-publishing-web-apps",
+   "title": "Is There a Review Process for Publishing Web Apps Developed with Microsoft Graph API? - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S2",
+   "url": "https://learn.microsoft.com/en-us/answers/questions/2142972/how-to-verify-publish-outlook-app",
+   "title": "how to verify & publish outlook app - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S3",
+   "url": "https://learn.microsoft.com/en-us/questions/6048874/im-seeing-unauthorised-oauth-app-consent-activity",
+   "title": "I'm seeing unauthorised OAuth/app-consent activity and mailbox modification despite having already recovered the account. - Microsoft Q&A",
+   "official": true
+  },
+  {
+   "id": "S4",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+   "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S5",
+   "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+   "title": "OAuth 2.0 client credentials flow on the Microsoft identity platform - Microsoft identity platform | Microsoft Learn",
+   "official": true
+  },
+  {
+   "id": "S6",
+   "url": "https://stackoverflow.com/questions/61152489/how-do-i-get-refresh-token-from-microsoft-graph",
+   "title": "javascript - How do I get refresh token from microsoft graph - Stack Overflow",
+   "official": false
+  }
+ ],
+ "review": {
+  "status": "agent_only"
+ }
+}

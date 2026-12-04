@@ -1,0 +1,171 @@
+[
+ {
+  "app": "Dropbox",
+  "slug": "dropbox",
+  "difficulty": "moderate",
+  "production_time": "same day for first 50 users; production approval review after that (duration not published, typically days)",
+  "production_bucket": 1,
+  "required_gate": "Production status approval (Apply for production in App Console)",
+  "gate_required": true,
+  "optional_listing": "None required; Dropbox App Center/partner listing is separate and optional",
+  "paid_required": false,
+  "key_facts": [
+   "New apps start in development status; only the owner can link until additional users are enabled, up to 500 total users",
+   "Once the app links 50 users, there is a two-week window to apply for production; otherwise new linking is frozen",
+   "Review normally happens only after 50 linked users; early review can be requested with justification",
+   "Must add an app icon (Branding tab), follow branding guidelines, and request least-privilege scopes (e.g. files.content.read/write)",
+   "After approval any number of users can link; app name can no longer be changed"
+  ],
+  "sources": [
+   {
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+    "quote": "500 total Dropbox users"
+   },
+   {
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+    "quote": "once your app links 50 Dropbox users, you will have two weeks to apply"
+   },
+   {
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide",
+    "quote": "the only way to unfreeze your app is to apply for and receive production status"
+   }
+  ],
+  "uncertain": "Official docs give no review SLA; bucket 1 is an estimate. Could be argued 'easy' for small deployments (<50 users need no review)."
+ },
+ {
+  "app": "Shopify",
+  "slug": "shopify",
+  "difficulty": "hard",
+  "production_time": "App Store review, typically one to several weeks; may be rejected",
+  "production_bucket": 2,
+  "required_gate": "Shopify App Store review (public distribution)",
+  "gate_required": true,
+  "optional_listing": "After approval the listing can be kept at limited visibility (not searchable, install via direct link)",
+  "paid_required": true,
+  "key_facts": [
+   "Two distribution methods: public (App Store, approval required) and custom (no approval)",
+   "Custom distribution is limited to a single store, stores in the same Plus organization, or development stores - not arbitrary merchants",
+   "Distribution method cannot be changed after selection",
+   "Before approval a public app can only be installed on development stores",
+   "Registering for the Shopify App Store has a one-time fee",
+   "From Nov 20, 2026 custom apps need an IP allowlist to install on a store outside your organization",
+   "App Review team can reject apps at its discretion"
+  ],
+  "sources": [
+   {
+    "url": "https://shopify.dev/docs/apps/launch/distribution",
+    "quote": "Installed on a single Shopify store, on multiple stores that belong to the same Plus organization, or on development stores"
+   },
+   {
+    "url": "https://shopify.dev/docs/apps/launch/distribution",
+    "quote": "has a one-time fee"
+   },
+   {
+    "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
+    "quote": "The Shopify App Review team can reject an app at their discretion"
+   }
+  ],
+  "uncertain": "Review duration not stated on official pages read; 'dev stores only before approval' comes from Shopify community forum, not a docs page. Fee amount (commonly $19 one-time) not confirmed on a fetched page; paid_required=true reflects only this small one-time registration fee."
+ },
+ {
+  "app": "Xero",
+  "slug": "xero",
+  "difficulty": "very_hard",
+  "production_time": "Core tier same day (50 connections, paid); unlimited scale needs App Partner certification, weeks to months",
+  "production_bucket": 3,
+  "required_gate": "Paid developer tier + Xero App Certification (Plus tier and above)",
+  "gate_required": true,
+  "optional_listing": "Xero App Store listing (required only for Enterprise tier)",
+  "paid_required": true,
+  "key_facts": [
+   "Developer pricing tiers (AUD/month): Starter free 5 connections; Core $35 50 connections; Plus $245 1,000; Advanced $1,445 10,000; Enterprise POA unlimited",
+   "Plus requires App Certification; Advanced/Enterprise also require initial and annual security assessment",
+   "Each Xero organisation can connect at most five uncertified apps",
+   "Free plans get 1,000 API calls/day per tenant; paid tiers 5,000",
+   "Journals endpoint needs Advanced tier+ for multi-org apps"
+  ],
+  "sources": [
+   {
+    "url": "https://developer.xero.com/pricing",
+    "quote": "No charge"
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "quote": "limited to connecting a maximum of five uncertified apps"
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/limits/",
+    "quote": "If you need more than 1000 calls a day, you will need to move to a paid plan."
+   }
+  ],
+  "uncertain": "Pricing page shows no effective date. Certification timeline (third-party sources say months) and prerequisite connection counts not confirmed on an official page. Older '25 connection' uncertified cap is superseded by tier caps."
+ },
+ {
+  "app": "Discord",
+  "slug": "discord",
+  "difficulty": "moderate",
+  "production_time": "self-serve up to 100 servers; App Verification (Stripe ID check) to grow beyond, usually days",
+  "production_bucket": 1,
+  "required_gate": "App Verification (required past 100 servers)",
+  "gate_required": true,
+  "optional_listing": "App Directory / Discovery (requires verification, optional)",
+  "paid_required": false,
+  "key_facts": [
+   "Verification is required for an app to scale past 100 servers",
+   "Team owner must verify identity through Stripe; may need periodic re-verification",
+   "Since June 10, 2026 privileged intent review is user-based: apps under 10,000 unique users can toggle Message Content intent in the portal; above that they must apply",
+   "Verification and privileged intent review are now separate; apps keep joining servers while intent review is pending",
+   "Reading server messages requires a bot token (bot scope) + Message Content intent; user OAuth tokens do not expose channel messages"
+  ],
+  "sources": [
+   {
+    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified",
+    "quote": "Verification is required for your app to scale past 100 servers."
+   },
+   {
+    "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review",
+    "quote": "If that number exceeds 10,000, your app needs to apply for Privileged Intent access."
+   },
+   {
+    "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review",
+    "quote": "As of June 10th, 2026"
+   }
+  ],
+  "uncertain": "No official verification SLA. Intent review (>10k users) duration unpublished and can reject; that could push it to 'hard' for large-scale message reading."
+ },
+ {
+  "app": "Atlassian Jira (Cloud)",
+  "slug": "atlassian-jira",
+  "difficulty": "moderate",
+  "production_time": "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning",
+  "production_bucket": 0,
+  "required_gate": "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning",
+  "gate_required": false,
+  "optional_listing": "Atlassian Marketplace informational listing (not needed for approval)",
+  "paid_required": false,
+  "key_facts": [
+   "OAuth 2.0 (3LO) apps are private by default - only the developer can use them",
+   "Developer console > Distribution > Enable sharing lets any Atlassian user authorize via the authorization URL",
+   "Users installing an unapproved integration are warned it has not been reviewed by Atlassian",
+   "Approval follows the 'list a third party integration' process; an informative Marketplace listing is not needed",
+   "Marketplace approvals take 10-15 business days; partner verification ticket is a prerequisite",
+   "No documented user or tenant cap"
+  ],
+  "sources": [
+   {
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "quote": "only you can install and use it"
+   },
+   {
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+    "quote": "are warned that the app has not yet been reviewed by Atlassian"
+   },
+   {
+    "url": "https://developer.atlassian.com/platform/marketplace/app-approval-guidelines/",
+    "quote": "Approvals take 10-15 business days"
+   }
+  ],
+  "uncertain": "Community reports conflict on whether the unreviewed warning actually appears for shared 3LO apps; the 10-15 day figure is for Marketplace approvals generally, not 3LO specifically. If warnings are tolerated, bucket is 0 and difficulty near easy.",
+  "adjudication": "No blocking gate, so any user can connect once sharing is enabled: bucket 0. Difficulty kept moderate because of the unreviewed-app warning."
+ }
+]

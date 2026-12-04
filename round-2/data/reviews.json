@@ -1,0 +1,592 @@
+{
+ "github": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "easy",
+    "why": "Registration is immediate and any GitHub user can authorize; no review exists.",
+    "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes",
+    "why": "Confirmed hands-on: consent screen worked for an external account straight after registration."
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none (an organization may require its owner to approve the app before it can read that org's data)",
+    "why": "Org OAuth app access policy is per-org, not a GitHub review.",
+    "source": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/approving-oauth-apps-for-your-organization"
+   }
+  ],
+  "gates_not_required": [
+   "Organization OAuth App Access Restrictions",
+   "Publisher Verification"
+  ],
+  "add_nuances": [
+   {
+    "text": "The registration form rejects an empty extra redirect-URI row with 'Callback URL can't be blank'. Delete unused rows. Up to 10 redirect URIs are allowed.",
+    "url": "https://github.com/settings/applications/new"
+   },
+   {
+    "text": "New apps show users 'Created less than a day ago' and 'Fewer than 10 GitHub users' on the consent screen, which can lower conversion; a recognizable name and homepage help.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+   },
+   {
+    "text": "GitHub recommends GitHub Apps over OAuth apps (fine-grained permissions, short-lived tokens). OAuth app scopes like 'repo' grant all private repositories.",
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps"
+   }
+  ],
+  "attempt": {
+   "summary": "Registered an OAuth app ('Guide test (delete me)') in a personal account with Composio's redirect URI, then opened the authorize URL with repo + read:user scopes. Total about 2 minutes, no review, no payment.",
+   "steps": [
+    {
+     "step": "Open Settings > Developer settings > OAuth Apps > New OAuth app",
+     "result": "pass",
+     "note": "Required: app name, homepage URL, at least one redirect URI."
+    },
+    {
+     "step": "Register with an empty second redirect row",
+     "result": "fail",
+     "note": "'Callback URL can't be blank'. Deleting the empty row fixed it."
+    },
+    {
+     "step": "Register application",
+     "result": "pass",
+     "note": "Client ID issued immediately; Marketplace listing offered as optional."
+    },
+    {
+     "step": "Open authorize URL with the real client ID",
+     "result": "pass",
+     "note": "Consent screen shown at once: 'Authorize Guide test (delete me)', redirect to backend.composio.dev, trust warnings for a new app. Authorization not completed (no token needed)."
+    }
+   ]
+  }
+ },
+ "slack": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "moderate",
+    "why": "Any workspace can install once Public Distribution is activated, with no review. But unlisted commercial apps are limited to 1 request per minute on conversations.history and conversations.replies, which matters for agents that read messages; lifting it needs Marketplace approval.",
+    "source": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes to install anywhere; weeks if you need Marketplace-level rate limits for reading messages"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none to distribute; Marketplace review if your agent reads channel history at volume"
+   }
+  ],
+  "add_gates": [
+   {
+    "name": "Marketplace approval for message-reading rate limits",
+    "required": false,
+    "trigger": "Your agent calls conversations.history / conversations.replies for workspaces outside your own",
+    "wait": "not stated; Marketplace review is multi-stage",
+    "what_they_check": "Functional and security review for Marketplace listing",
+    "src": "H1",
+    "quote": ""
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Since May 29, 2025, new commercially distributed apps that are not Marketplace-approved get conversations.history and conversations.replies limited to 1 request per minute and 15 messages per request. Plan around it or apply to the Marketplace.",
+    "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps"
+   },
+   {
+    "text": "Workspace admins can require approval before any app is installed. That is a per-workspace setting, not a Slack review.",
+    "url": "https://docs.slack.dev/app-management/distribution"
+   }
+  ]
+ },
+ "google-gmail": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "very_hard",
+    "why": "gmail.readonly / modify / compose are restricted scopes: OAuth verification plus an annual third-party security assessment (CASA) if restricted data touches your servers.",
+    "source": "https://support.google.com/cloud/answer/13463073"
+   },
+   {
+    "field": "time.production",
+    "value": "several weeks to several months",
+    "why": "Google's own guidance says verification of restricted scopes can take months; the agent's '2-3 business days' is brand verification only."
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "OAuth app verification (sensitive/restricted scopes) and, for restricted scopes, a CASA security assessment"
+   }
+  ],
+  "add_gates": [
+   {
+    "name": "Restricted-scope verification + CASA security assessment",
+    "required": true,
+    "trigger": "Requesting gmail.readonly, gmail.modify or gmail.compose for users outside your test list",
+    "wait": "weeks to months; reassessed annually",
+    "what_they_check": "Domain ownership, privacy policy, demo video of the consent flow, scope justification, and a security assessment by a Google-empanelled assessor (assessor fees may apply)",
+    "src": "H1",
+    "quote": ""
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Google names your app on the consent and error screens by the redirect URI's domain. With Composio's callback as the redirect, users see 'composio.dev has not completed the Google verification process'. To verify under your brand, register a redirect on a domain you own that 302-forwards to Composio's callback, and verify that domain in Search Console.",
+    "url": "https://composio.dev/auth/googleapps"
+   },
+   {
+    "text": "Unverified external apps are capped at 100 users counted over the app's whole lifetime, and in Testing mode only listed test users can sign in (others get Error 403 access_denied).",
+    "url": "https://support.google.com/cloud/answer/7454865"
+   },
+   {
+    "text": "'Internal' audience (no verification) is only available to Google Workspace organizations; personal accounts must choose External.",
+    "url": "https://support.google.com/cloud/answer/10311615"
+   },
+   {
+    "text": "Uploading a logo to the consent screen triggers verification unless the app is Internal or in Testing.",
+    "url": "https://support.google.com/cloud/answer/10311615"
+   },
+   {
+    "text": "gmail.send is sensitive (verification, no security assessment). If your agent only needs to send, requesting just gmail.send avoids the CASA assessment.",
+    "url": "https://developers.google.com/workspace/gmail/api/auth/scopes"
+   },
+   {
+    "text": "The OAuth client form now has 'Use this client for an AI-powered agent' for clients that use Google MCP tools; Google says to use separate clients for agent and non-agent features. Client settings can take 5 minutes to a few hours to apply.",
+    "url": "https://console.cloud.google.com/auth/clients/create"
+   }
+  ],
+  "attempt": {
+   "summary": "Created a free Google Cloud project, configured the Google Auth Platform (External audience), added gmail.readonly and gmail.send, created a Web OAuth client with Composio's redirect URI, then tried to sign in as a non-test user. About 15 minutes, no billing requested.",
+   "steps": [
+    {
+     "step": "Create project and start Google Auth Platform setup",
+     "result": "pass",
+     "note": "Asks for app name, support email, audience, developer contact, and agreement to the Google API Services User Data Policy (accepted by the account owner)."
+    },
+    {
+     "step": "Choose audience",
+     "result": "partial",
+     "note": "'Internal' is disabled for accounts outside a Workspace organization; External starts in Testing mode."
+    },
+    {
+     "step": "Add Gmail scopes",
+     "result": "pass",
+     "note": "Console classified gmail.send as sensitive and gmail.readonly as restricted."
+    },
+    {
+     "step": "Check Audience page",
+     "result": "pass",
+     "note": "'Allowed user cap prior to app verification is 100, and is counted over the entire lifetime of the app.' Publishing requires completing Branding first."
+    },
+    {
+     "step": "Create Web OAuth client with Composio redirect URI",
+     "result": "pass",
+     "note": "Redirect domain is auto-added to authorized domains. New 'AI-powered agent' option. Note: settings take 5 min to hours to apply."
+    },
+    {
+     "step": "Sign in as a user not on the test list",
+     "result": "fail",
+     "note": "'Access blocked: composio.dev has not completed the Google verification process', Error 403: access_denied. This is the expected block before verification, and shows the app is named after the redirect domain."
+    }
+   ]
+  }
+ },
+ "microsoft-outlook": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "moderate",
+    "why": "Registration is self-serve and users in other tenants can consent by default, but tenants using Microsoft's recommended 'verified publishers only' policy, or risk-based step-up consent, block unverified multitenant apps.",
+    "source": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent"
+   },
+   {
+    "field": "time.production",
+    "value": "1-5 days (publisher verification, including Partner Program enrollment)"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Publisher verification: a verified Microsoft AI Cloud Partner Program ID, free"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Publisher verification needs a verified AI Cloud Partner Program (formerly MPN) ID and an app registered with a work or school account, not a personal Microsoft account. It costs nothing.",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+   }
+  ]
+ },
+ "salesforce": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "hard",
+    "why": "Since Spring '26 new Connected Apps can't be created without Support; External Client Apps are closed by default and must be packaged (2GP managed package) and installed in each customer org.",
+    "source": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1"
+   },
+   {
+    "field": "time.production",
+    "value": "1-3 weeks",
+    "why": "Packaging, a Dev Hub and per-org install; longer if you list on AppExchange (security review)."
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Packaging the External Client App and having each customer org's admin install it"
+   }
+  ],
+  "add_gates": [
+   {
+    "name": "Package the External Client App and install it per org",
+    "required": true,
+    "trigger": "Any customer org other than yours",
+    "wait": "your own packaging time plus each admin's install",
+    "what_they_check": "Subscriber org admins control the app's policies (allowed users, IP relaxation)",
+    "src": "H1",
+    "quote": ""
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Spring '26: new Connected Apps can't be created unless Salesforce Support enables it. Use External Client Apps, which are closed by default: they don't work in another org until installed there. Existing Connected Apps keep working.",
+    "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1"
+   }
+  ]
+ },
+ "linkedin": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "easy",
+    "why": "For the open permissions an agent typically uses (profile, email, posting via w_member_social) access is self-serve. Advertising, Community Management and other APIs need LinkedIn's approval, which is hard.",
+    "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes for open permissions; weeks or more for partner APIs"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none for open permissions; partner approval for Marketing / Community Management APIs"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Every LinkedIn app must be associated with a LinkedIn company Page.",
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+   }
+  ]
+ },
+ "quickbooks": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "hard",
+    "why": "Production keys stay hidden until Intuit approves the App Assessment Questionnaire; development keys only reach sandbox companies.",
+    "source": "https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app"
+   },
+   {
+    "field": "time.production",
+    "value": "days to about 2 weeks"
+   }
+  ]
+ },
+ "zoom": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "hard",
+    "why": "Unpublished apps only work in your own Zoom account. Even Published (Unlisted) apps go through app review before external users can install them.",
+    "source": "https://developers.zoom.us/docs/build-flow/before-you-build/"
+   },
+   {
+    "field": "time.production",
+    "value": "1-4 weeks"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Beta sharing lets a limited number of external users install an unpublished app for 4 weeks (extendable twice), useful for pilots while review runs.",
+    "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/"
+   }
+  ]
+ },
+ "hubspot": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "hard",
+    "why": "Legacy public apps can't be created since June 23, 2026. New marketplace-distribution apps are capped at 25 installs until HubSpot reviews and lists them.",
+    "source": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+   },
+   {
+    "field": "time.production",
+    "value": "2-6 weeks"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Marketplace listing review (lifts the 25-install cap)"
+   }
+  ],
+  "add_gates": [
+   {
+    "name": "Marketplace review to lift the 25-install cap",
+    "required": true,
+    "trigger": "More than 25 installs",
+    "wait": "weeks",
+    "what_they_check": "Listing requirements incl. at least 3 active installs from unaffiliated production accounts",
+    "src": "H1",
+    "quote": ""
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Unreviewed apps show an 'unverified' warning and users must type 'I accept the risk' to continue. Domain verification softens the banner but doesn't remove it.",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
+   }
+  ]
+ },
+ "notion": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "easy",
+    "why": "A public integration with installation scope 'Any workspace' works for any user as soon as the client credentials and redirect URI are set. Marketplace listing is optional.",
+    "source": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none"
+   }
+  ]
+ },
+ "x-twitter": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "very_hard",
+    "why": "No review, but there is no free tier: API credits must be bought upfront and are charged per request.",
+    "source": "https://docs.x.com/x-api/getting-started/pricing"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes once credits are purchased"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none; the blocker is cost"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "X API v2 is pay-per-usage with credits bought upfront in the Developer Console. OAuth 1.0a is disabled for new apps, so use OAuth 2.0.",
+    "url": "https://docs.x.com/x-api/getting-started/about-x-api"
+   }
+  ]
+ },
+ "dropbox": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "moderate",
+    "why": "Production status approval (Apply for production in App Console)",
+    "source": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+   },
+   {
+    "field": "time.production",
+    "value": "same day for first 50 users; production approval review after that (duration not published, typically days)"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Production status approval (Apply for production in App Console)"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "New apps start in development status; only the owner can link until additional users are enabled, up to 500 total users",
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+   },
+   {
+    "text": "Once the app links 50 users, there is a two-week window to apply for production; otherwise new linking is frozen",
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+   },
+   {
+    "text": "Review normally happens only after 50 linked users; early review can be requested with justification",
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+   },
+   {
+    "text": "Must add an app icon (Branding tab), follow branding guidelines, and request least-privilege scopes (e.g. files.content.read/write)",
+    "url": "https://docs.dropboxapi.com/dropbox-api/docs/developer-resources/developer-guide"
+   }
+  ],
+  "uncertain_add": "Official docs give no review SLA; bucket 1 is an estimate. Could be argued 'easy' for small deployments (<50 users need no review)."
+ },
+ "shopify": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "hard",
+    "why": "Shopify App Store review (public distribution)",
+    "source": "https://shopify.dev/docs/apps/launch/distribution"
+   },
+   {
+    "field": "time.production",
+    "value": "App Store review, typically one to several weeks; may be rejected"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Shopify App Store review (public distribution)"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Two distribution methods: public (App Store, approval required) and custom (no approval)",
+    "url": "https://shopify.dev/docs/apps/launch/distribution"
+   },
+   {
+    "text": "Custom distribution is limited to a single store, stores in the same Plus organization, or development stores - not arbitrary merchants",
+    "url": "https://shopify.dev/docs/apps/launch/distribution"
+   },
+   {
+    "text": "Distribution method cannot be changed after selection",
+    "url": "https://shopify.dev/docs/apps/launch/distribution"
+   },
+   {
+    "text": "Before approval a public app can only be installed on development stores",
+    "url": "https://shopify.dev/docs/apps/launch/distribution"
+   }
+  ],
+  "uncertain_add": "Review duration not stated on official pages read; 'dev stores only before approval' comes from Shopify community forum, not a docs page. Fee amount (commonly $19 one-time) not confirmed on a fetched page; paid_required=true reflects only this small one-time registration fee."
+ },
+ "xero": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "very_hard",
+    "why": "Paid developer tier + Xero App Certification (Plus tier and above)",
+    "source": "https://developer.xero.com/pricing"
+   },
+   {
+    "field": "time.production",
+    "value": "Core tier same day (50 connections, paid); unlimited scale needs App Partner certification, weeks to months"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "Paid developer tier + Xero App Certification (Plus tier and above)"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Developer pricing tiers (AUD/month): Starter free 5 connections; Core $35 50 connections; Plus $245 1,000; Advanced $1,445 10,000; Enterprise POA unlimited",
+    "url": "https://developer.xero.com/pricing"
+   },
+   {
+    "text": "Plus requires App Certification; Advanced/Enterprise also require initial and annual security assessment",
+    "url": "https://developer.xero.com/pricing"
+   },
+   {
+    "text": "Each Xero organisation can connect at most five uncertified apps",
+    "url": "https://developer.xero.com/pricing"
+   },
+   {
+    "text": "Free plans get 1,000 API calls/day per tenant; paid tiers 5,000",
+    "url": "https://developer.xero.com/pricing"
+   }
+  ],
+  "uncertain_add": "Pricing page shows no effective date. Certification timeline (third-party sources say months) and prerequisite connection counts not confirmed on an official page. Older '25 connection' uncertified cap is superseded by tier caps."
+ },
+ "discord": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "moderate",
+    "why": "App Verification (required past 100 servers)",
+    "source": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "field": "time.production",
+    "value": "self-serve up to 100 servers; App Verification (Stripe ID check) to grow beyond, usually days"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "App Verification (required past 100 servers)"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "Verification is required for an app to scale past 100 servers",
+    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "text": "Team owner must verify identity through Stripe; may need periodic re-verification",
+    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "text": "Since June 10, 2026 privileged intent review is user-based: apps under 10,000 unique users can toggle Message Content intent in the portal; above that they must apply",
+    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   },
+   {
+    "text": "Verification and privileged intent review are now separate; apps keep joining servers while intent review is pending",
+    "url": "https://support-dev.discord.com/hc/en-us/articles/23926564536471-How-Do-I-Get-My-App-Verified"
+   }
+  ],
+  "uncertain_add": "No official verification SLA. Intent review (>10k users) duration unpublished and can reject; that could push it to 'hard' for large-scale message reading."
+ },
+ "atlassian-jira": {
+  "date": "2026-12-05",
+  "fixes": [
+   {
+    "field": "difficulty",
+    "value": "moderate",
+    "why": "No blocking gate, so any user can connect once sharing is enabled: bucket 0. Difficulty kept moderate because of the unreviewed-app warning.",
+    "source": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "field": "time.production",
+    "value": "minutes (sharing toggle); 10-15 business days only to remove the unreviewed-app warning"
+   },
+   {
+    "field": "time.wait_reason",
+    "value": "none (Enable sharing toggle in Distribution); integration approval only removes the unreviewed warning"
+   }
+  ],
+  "add_nuances": [
+   {
+    "text": "OAuth 2.0 (3LO) apps are private by default - only the developer can use them",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "text": "Developer console > Distribution > Enable sharing lets any Atlassian user authorize via the authorization URL",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "text": "Users installing an unapproved integration are warned it has not been reviewed by Atlassian",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   },
+   {
+    "text": "Approval follows the 'list a third party integration' process; an informative Marketplace listing is not needed",
+    "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+   }
+  ],
+  "uncertain_add": "Community reports conflict on whether the unreviewed warning actually appears for shared 3LO apps; the 10-15 day figure is for Marketplace approvals generally, not 3LO specifically. If warnings are tolerated, bucket is 0 and difficulty near easy."
+ }
+}
